@@ -159,7 +159,7 @@
     .pin-lock-screen {
       position: fixed;
       inset: 0;
-      z-index: 300;
+      z-index: 320;
       background: var(--bg-app);
       color: var(--text-primary);
       display: none;
@@ -737,6 +737,14 @@
       letter-spacing: -0.03em;
       color: var(--card-ink);
       font-variant-numeric: tabular-nums;
+      text-shadow: var(--card-shadow-text);
+    }
+
+    .card-reserved-sub {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--card-sub-ink);
+      margin-top: 2px;
       text-shadow: var(--card-shadow-text);
     }
 
@@ -1774,15 +1782,37 @@
       gap: 9px;
     }
 
+    .goal-custody-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 800;
+      background: var(--bg-input);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+    }
+
     .goal-action-box {
       background: var(--bg-input);
       border: 1px solid var(--border-color);
       border-radius: 14px;
-      padding: 10px;
+      padding: 11px;
       margin-top: 4px;
       display: flex;
       flex-direction: column;
       gap: 8px;
+    }
+
+    .goal-lock-notice {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--danger);
+      background: var(--danger-bg);
+      padding: 7px 10px;
+      border-radius: 10px;
     }
 
     /* Analytics, Charts & Month-over-Month Comparison Styles */
@@ -2375,7 +2405,7 @@
 
     <div class="cat-strip" id="catStrip"></div>
 
-    <!-- Live Budget Tracker Banner During Expense Entry -->
+    <!-- Live Budget & Spendable Reserve Warning Banner -->
     <div class="live-budget-banner" id="liveBudgetBanner"></div>
 
     <div class="transfer-bar" id="transferBar">
@@ -2641,14 +2671,18 @@
             <div id="budgetsListContainer" style="display:flex;flex-direction:column;gap:8px;"></div>
           </div>
 
-          <!-- Savings Goals Sub-Section (Currency-Wise From Any Card) -->
+          <!-- Savings Goals Sub-Section (Custody: Cash vs Card, Reserve Protection & PIN Permission) -->
           <div id="goalsSubPanel" style="display:none;">
             <div style="background:var(--bg-subtle);padding:13px;border-radius:18px;margin-bottom:12px;">
               <div style="font-size:13.5px;font-weight:800;margin-bottom:8px;" data-i18n="createGoalTitle">+ Create Savings Goal</div>
               <div class="form-group" style="margin-bottom:8px;">
                 <input type="text" class="form-input" id="newGoalNameInput" placeholder="Goal name (e.g., Dhaka Trip, Emergency...)" style="font-size:13px;padding:9px 12px;" />
               </div>
-              <div class="form-row form-group" style="gap:8px;margin-bottom:10px;">
+              <div class="form-row form-group" style="gap:8px;margin-bottom:8px;">
+                <select class="form-select" id="newGoalCustodySelect" style="max-width:128px;font-size:13px;padding:9px 10px;">
+                  <option value="card">💳 Card Reserve</option>
+                  <option value="cash">💵 Cash Vault</option>
+                </select>
                 <select class="form-select" id="newGoalCurrencySelect" style="max-width:112px;font-size:13px;padding:9px 10px;">
                   <option value="EUR">EUR (€)</option>
                   <option value="USD">USD ($)</option>
@@ -2657,7 +2691,7 @@
                   <option value="JPY">JPY (¥)</option>
                   <option value="CHF">CHF</option>
                 </select>
-                <input type="number" step="any" class="form-input" id="newGoalTargetInput" placeholder="Target amount" style="font-size:13px;padding:9px 12px;" />
+                <input type="number" step="any" class="form-input" id="newGoalTargetInput" placeholder="Target" style="font-size:13px;padding:9px 10px;" />
               </div>
               <button type="button" class="pill-btn pill-add" style="width:100%;padding:10px 14px;" id="createGoalBtn" data-i18n="saveGoalBtn">Save Goal</button>
             </div>
@@ -2990,7 +3024,7 @@
         designBtnLabel: '🎨 Design',
         removeBtnLabel: 'Remove',
         pinLockTitle: '4-Digit App PIN',
-        pinEnabledStatus: 'Enabled — PIN required on launch',
+        pinEnabledStatus: 'Enabled — PIN required on launch & goal unlock',
         pinDisabledStatus: 'Disabled — Open without PIN',
         recoveryKeyLabel: 'Secret Recovery Code (Only if you forget PIN)',
         saveKeyBtn: 'Save',
@@ -3001,7 +3035,7 @@
         changePinBtn: '🔑 Change 4-Digit PIN',
         lockNowBtn: '🔒 Lock App Now',
         pinEnterTitle: 'Enter Passcode',
-        pinEnterSub: 'Enter your 4-digit PIN to unlock',
+        pinEnterSub: 'Enter your 4-digit PIN to continue',
         pinCreateTitle: 'Create 4-Digit PIN',
         pinCreateSub: 'Choose 4 numbers like your iPhone passcode',
         pinConfirmTitle: 'Confirm 4-Digit PIN',
@@ -3099,7 +3133,7 @@
         designBtnLabel: '🎨 Design',
         removeBtnLabel: 'Rimuovi',
         pinLockTitle: 'PIN App a 4 Cifre',
-        pinEnabledStatus: 'Attivo — PIN richiesto all’avvio',
+        pinEnabledStatus: 'Attivo — PIN richiesto all’avvio e sblocco obiettivi',
         pinDisabledStatus: 'Disattivato',
         recoveryKeyLabel: 'Codice Segreto di Recupero (se dimentichi il PIN)',
         saveKeyBtn: 'Salva',
@@ -3208,7 +3242,7 @@
         designBtnLabel: '🎨 Diseño',
         removeBtnLabel: 'Quitar',
         pinLockTitle: 'PIN de 4 Dígitos',
-        pinEnabledStatus: 'Activado — PIN al abrir',
+        pinEnabledStatus: 'Activado — PIN al abrir y retirar metas',
         pinDisabledStatus: 'Desactivado',
         recoveryKeyLabel: 'Código Secreto de Recuperación (si olvidas el PIN)',
         saveKeyBtn: 'Guardar',
@@ -3317,7 +3351,7 @@
         designBtnLabel: '🎨 ডিজাইন',
         removeBtnLabel: 'মুছুন',
         pinLockTitle: '৪ সংখ্যার অ্যাপ পিন',
-        pinEnabledStatus: 'চালু আছে — ওপেন করলে পিন চাইবে',
+        pinEnabledStatus: 'চালু আছে — ওপেন করলে ও গোল তুলতে পিন লাগবে',
         pinDisabledStatus: 'বন্ধ আছে',
         recoveryKeyLabel: 'গোপন রিকভারি কোড (শুধু পিন ভুলে গেলে)',
         saveKeyBtn: 'সেভ',
@@ -3328,7 +3362,7 @@
         changePinBtn: '🔑 ৪ সংখ্যার পিন বদলান',
         lockNowBtn: '🔒 এখনই লক করুন',
         pinEnterTitle: 'পিন দিন',
-        pinEnterSub: 'অ্যাপ খুলতে আপনার ৪ সংখ্যার পিন দিন',
+        pinEnterSub: 'অনুমোদনের জন্য ৪ সংখ্যার পিন দিন',
         pinCreateTitle: 'নতুন ৪ সংখ্যার পিন সেট করুন',
         pinCreateSub: 'iPhone-এর পাসকোডের মতো ৪টি সংখ্যা দিন',
         pinConfirmTitle: 'পিন নিশ্চিত করুন',
@@ -3420,7 +3454,7 @@
       { id: 'salary', name: 'Salary', icon: '💰' }
     ];
 
-    const STORAGE_KEY = 'pocketflow_wallet_v13';
+    const STORAGE_KEY = 'pocketflow_wallet_v14';
     const BACKUP_CIPHER_PREFIX = 'PFENC1:';
     const BACKUP_KEY_BYTES = [0x50, 0x6f, 0x63, 0x6b, 0x65, 0x74, 0x46, 0x6c, 0x6f, 0x77, 0x32, 0x30, 0x32, 0x36, 0x21, 0x23];
 
@@ -3571,6 +3605,8 @@
         ? state.cards.map(c => ({ ...c, balance: 0 }))
         : getDefaultState().cards.map(c => ({ ...c, balance: 0 }));
 
+      const zeroedGoals = (state.goals || []).map(g => ({ ...g, saved: 0, cardReserves: {} }));
+
       return {
         theme: state.theme || 'light',
         lang: state.lang || 'en',
@@ -3582,7 +3618,7 @@
         cards: zeroedCards,
         categories: Array.isArray(state.categories) && state.categories.length > 0 ? [...state.categories] : [...DEFAULT_CATEGORIES],
         budgets: Array.isArray(state.budgets) ? [...state.budgets] : [],
-        goals: Array.isArray(state.goals) ? [...state.goals] : [],
+        goals: zeroedGoals,
         transactions: []
       };
     }
@@ -3608,6 +3644,7 @@
     let activeBgSubTab = 'budgets';
     let activeGoalActionId = null;
     let activeGoalActionType = 'deposit';
+    let pendingGoalWithdraw = null;
 
     // Analytics state (strictly per-currency, never mixed)
     let analyticsCardScope = 'all';
@@ -3631,6 +3668,7 @@
       try {
         const raw =
           localStorage.getItem(STORAGE_KEY) ||
+          localStorage.getItem('pocketflow_wallet_v13') ||
           localStorage.getItem('pocketflow_wallet_v12') ||
           localStorage.getItem('pocketflow_wallet_v11') ||
           localStorage.getItem('pocketflow_wallet_v10') ||
@@ -3651,7 +3689,13 @@
             parsed.pinEnabled = Boolean(parsed.pinEnabled && parsed.pinHash);
             parsed.recoveryHash = parsed.recoveryHash || hashSecret('0000');
             parsed.budgets = Array.isArray(parsed.budgets) ? parsed.budgets : [];
-            parsed.goals = Array.isArray(parsed.goals) ? parsed.goals : [];
+            parsed.goals = Array.isArray(parsed.goals)
+              ? parsed.goals.map(g => ({
+                  ...g,
+                  custody: g.custody === 'cash' ? 'cash' : 'card',
+                  cardReserves: g.cardReserves && typeof g.cardReserves === 'object' ? g.cardReserves : {}
+                }))
+              : [];
             delete parsed.pinCode;
             return parsed;
           }
@@ -3668,6 +3712,24 @@
 
     function triggerHaptic() {
       if (navigator.vibrate) navigator.vibrate(14);
+    }
+
+    // Savings Reserve & Custody Helpers
+    function getReservedAmountOnCard(cardId) {
+      let reserved = 0;
+      (state.goals || []).forEach(g => {
+        if (g.custody === 'card' && g.cardReserves && g.cardReserves[cardId]) {
+          reserved += Number(g.cardReserves[cardId]) || 0;
+        }
+      });
+      return reserved;
+    }
+
+    function getFreeSpendableBalance(card) {
+      if (!card) return 0;
+      const totalBal = Number(card.balance) || 0;
+      const reserved = getReservedAmountOnCard(card.id);
+      return Math.max(0, totalBal - reserved);
     }
 
     // Budget & Goals Helper Functions (Strictly currency-isolated)
@@ -3700,66 +3762,90 @@
       const banner = document.getElementById('liveBudgetBanner');
       if (!banner) return;
 
-      if (entryMode !== 'expense' || !selectedCatId) {
+      const card = state.cards[activeCardIndex] || state.cards[0];
+      if (!card) {
         banner.classList.remove('visible');
-        banner.innerHTML = '';
         return;
       }
 
-      const card = state.cards[activeCardIndex] || state.cards[0];
-      if (!card) return;
-
       const currency = card.currency || 'EUR';
+      const reservedOnCard = getReservedAmountOnCard(card.id);
+      const freeSpendable = getFreeSpendableBalance(card);
+      const currentInputAmt = Math.max(0, parseFloat(document.getElementById('nativeAmountInput')?.value) || 0);
+
+      let reserveAlertHtml = '';
+      if ((entryMode === 'expense' || entryMode === 'transfer') && reservedOnCard > 0) {
+        const wouldTouchSavings = currentInputAmt > freeSpendable;
+        reserveAlertHtml = `
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11.5px;margin-top:${entryMode === 'expense' && selectedCatId ? '7px' : '0'};padding-top:${entryMode === 'expense' && selectedCatId ? '7px' : '0'};border-top:${entryMode === 'expense' && selectedCatId ? '1px solid var(--border-color)' : 'none'};">
+            <span style="font-weight:700;color:${wouldTouchSavings ? 'var(--danger)' : 'var(--text-secondary)'};">
+              ${wouldTouchSavings ? '⚠️ Exceeds free balance!' : '🔒 Reserved Savings:'} ${formatMoney(reservedOnCard, currency, true)}
+            </span>
+            <span style="font-weight:800;color:var(--emerald);">Free: ${formatMoney(freeSpendable, currency, true)}</span>
+          </div>
+        `;
+      }
+
+      if (entryMode !== 'expense' || !selectedCatId) {
+        if (reserveAlertHtml) {
+          banner.classList.add('visible');
+          banner.innerHTML = reserveAlertHtml;
+        } else {
+          banner.classList.remove('visible');
+          banner.innerHTML = '';
+        }
+        return;
+      }
+
       const monthKey = getLocalYearMonth(new Date());
       const budgetObj = findMatchingBudget(selectedCatId, currency, monthKey);
       const catObj = state.categories.find(c => c.id === selectedCatId);
       const catLabel = catObj ? `${catObj.icon} ${catObj.name}` : 'Category';
 
-      if (!budgetObj || Number(budgetObj.limit) <= 0) {
-        banner.classList.add('visible');
-        banner.innerHTML = `
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;">
-            <span><strong>${catLabel}</strong> (${currency} • ${formatMonthLabel(monthKey)})</span>
-            <span style="color:var(--text-secondary);font-weight:600;">No budget set</span>
+      let budgetPartHtml = `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;">
+          <span><strong>${catLabel}</strong> (${currency} • ${formatMonthLabel(monthKey)})</span>
+          <span style="color:var(--text-secondary);font-weight:600;">No budget set</span>
+        </div>
+      `;
+
+      if (budgetObj && Number(budgetObj.limit) > 0) {
+        const limitAmt = Number(budgetObj.limit) || 0;
+        const existingSpent = getExpenseSpentForBudget(selectedCatId, currency, monthKey, editingTxId);
+        const projectedSpent = existingSpent + currentInputAmt;
+        const remainingAfter = limitAmt - projectedSpent;
+        const pct = Math.min(100, Math.round((projectedSpent / limitAmt) * 100));
+
+        let barColor = 'var(--emerald)';
+        let statusText = `Remaining: ${formatMoney(remainingAfter, currency, true)}`;
+        let statusColor = 'var(--emerald)';
+
+        if (remainingAfter < 0) {
+          barColor = 'var(--danger)';
+          statusText = `Over by ${formatMoney(Math.abs(remainingAfter), currency, true)}!`;
+          statusColor = 'var(--danger)';
+        } else if (pct >= 80) {
+          barColor = '#f59e0b';
+          statusColor = '#f59e0b';
+        }
+
+        budgetPartHtml = `
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;margin-bottom:5px;">
+            <span style="font-weight:800;">${catLabel} Budget (${currency})</span>
+            <span style="font-weight:800;color:${statusColor};">${statusText}</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--text-secondary);font-weight:700;margin-bottom:6px;font-variant-numeric:tabular-nums;">
+            <span>Budget: ${formatMoney(limitAmt, currency, true)}</span>
+            <span>Now: ${formatMoney(existingSpent, currency, true)}${currentInputAmt > 0 ? ` ➔ ${formatMoney(projectedSpent, currency, true)}` : ''}</span>
+          </div>
+          <div class="budget-progress-track">
+            <div class="budget-progress-fill" style="width:${pct}%;background:${barColor};"></div>
           </div>
         `;
-        return;
-      }
-
-      const limitAmt = Number(budgetObj.limit) || 0;
-      const existingSpent = getExpenseSpentForBudget(selectedCatId, currency, monthKey, editingTxId);
-      const currentInputAmt = Math.max(0, parseFloat(document.getElementById('nativeAmountInput')?.value) || 0);
-      const projectedSpent = existingSpent + currentInputAmt;
-      const remainingAfter = limitAmt - projectedSpent;
-      const pct = Math.min(100, Math.round((projectedSpent / limitAmt) * 100));
-
-      let barColor = 'var(--emerald)';
-      let statusText = `Remaining: ${formatMoney(remainingAfter, currency, true)}`;
-      let statusColor = 'var(--emerald)';
-
-      if (remainingAfter < 0) {
-        barColor = 'var(--danger)';
-        statusText = `Over by ${formatMoney(Math.abs(remainingAfter), currency, true)}!`;
-        statusColor = 'var(--danger)';
-      } else if (pct >= 80) {
-        barColor = '#f59e0b';
-        statusColor = '#f59e0b';
       }
 
       banner.classList.add('visible');
-      banner.innerHTML = `
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;margin-bottom:5px;">
-          <span style="font-weight:800;">${catLabel} Budget (${currency})</span>
-          <span style="font-weight:800;color:${statusColor};">${statusText}</span>
-        </div>
-        <div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--text-secondary);font-weight:700;margin-bottom:6px;font-variant-numeric:tabular-nums;">
-          <span>Budget: ${formatMoney(limitAmt, currency, true)}</span>
-          <span>Now: ${formatMoney(existingSpent, currency, true)}${currentInputAmt > 0 ? ` ➔ ${formatMoney(projectedSpent, currency, true)}` : ''}</span>
-        </div>
-        <div class="budget-progress-track">
-          <div class="budget-progress-fill" style="width:${pct}%;background:${barColor};"></div>
-        </div>
-      `;
+      banner.innerHTML = budgetPartHtml + reserveAlertHtml;
     }
 
     function initAndRenderBudgetAndGoals() {
@@ -3881,17 +3967,23 @@
         const target = Math.max(1, Number(g.target) || 1);
         const pct = Math.min(100, Math.round((saved / target) * 100));
         const isActionOpen = activeGoalActionId === g.id;
+        const custodyLabel = g.custody === 'cash' ? '💵 Cash Vault' : '💳 Card Reserve';
 
-        const cardOptionsHtml = (state.cards || []).map(c =>
-          `<option value="${c.id}">${c.name} (${c.currency}) • ${formatMoney(c.balance, c.currency, true)}</option>`
-        ).join('');
+        const cardOptionsHtml = (state.cards || []).map(c => {
+          const freeBal = getFreeSpendableBalance(c);
+          return `<option value="${c.id}">${c.name} (${c.currency}) • Free ${formatMoney(freeBal, c.currency, true)}</option>`;
+        }).join('');
 
         return `
           <div class="goal-card">
             <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
               <div>
-                <div style="font-size:14.5px;font-weight:800;">🎯 ${g.name} <span class="card-currency-pill" style="background:var(--bg-input);color:var(--text-primary);margin-left:4px;">${g.currency}</span></div>
-                <div style="font-size:12px;color:var(--text-secondary);font-weight:700;margin-top:3px;font-variant-numeric:tabular-nums;">
+                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                  <span style="font-size:14.5px;font-weight:800;">🎯 ${g.name}</span>
+                  <span class="card-currency-pill" style="background:var(--bg-input);color:var(--text-primary);">${g.currency}</span>
+                  <span class="goal-custody-pill">${custodyLabel}</span>
+                </div>
+                <div style="font-size:12px;color:var(--text-secondary);font-weight:700;margin-top:4px;font-variant-numeric:tabular-nums;">
                   Saved: <span style="color:var(--emerald);">${formatMoney(saved, g.currency, true)}</span> / ${formatMoney(target, g.currency, true)} (${pct}%)
                 </div>
               </div>
@@ -3903,14 +3995,16 @@
             </div>
 
             <div style="display:flex;gap:8px;">
-              <button type="button" class="pill-btn pill-add" style="flex:1;padding:8px 10px;font-size:12px;" data-goal-op="deposit" data-goal-id="${g.id}">+ Save from Card</button>
-              <button type="button" class="pill-btn pill-expense" style="flex:1;padding:8px 10px;font-size:12px;" data-goal-op="withdraw" data-goal-id="${g.id}">− To Card</button>
+              <button type="button" class="pill-btn pill-add" style="flex:1;padding:8px 10px;font-size:12px;" data-goal-op="deposit" data-goal-id="${g.id}">+ Save</button>
+              <button type="button" class="pill-btn pill-expense" style="flex:1;padding:8px 10px;font-size:12px;" data-goal-op="withdraw" data-goal-id="${g.id}">🔒 Use / To Card</button>
             </div>
 
             ${isActionOpen ? `
               <div class="goal-action-box">
                 <div style="font-size:11.5px;font-weight:800;color:var(--text-secondary);">
-                  ${activeGoalActionType === 'deposit' ? `Transfer from Card ➔ ${g.name} (${g.currency})` : `Withdraw from ${g.name} (${g.currency}) ➔ Card`}
+                  ${activeGoalActionType === 'deposit'
+                    ? (g.custody === 'cash' ? `Move to Cash Savings ➔ ${g.name} (${g.currency})` : `Reserve on Card ➔ ${g.name} (${g.currency})`)
+                    : `Withdraw from ${g.name} (${g.currency}) ➔ Card (Reason + PIN Required)`}
                 </div>
                 <select class="form-select" id="goalCardPick_${g.id}" style="font-size:12.5px;padding:8px 10px;">
                   ${cardOptionsHtml}
@@ -3919,9 +4013,13 @@
                   <input type="number" step="any" class="form-input" id="goalAmtInput_${g.id}" placeholder="Amount" style="font-size:12.5px;padding:8px 10px;" />
                   <input type="number" step="any" class="form-input" id="goalRateInput_${g.id}" value="1" placeholder="Rate" style="max-width:85px;font-size:12.5px;padding:8px 10px;" />
                 </div>
+                ${activeGoalActionType === 'withdraw' ? `
+                  <input type="text" class="form-input" id="goalReasonInput_${g.id}" placeholder="Reason to use savings (required)..." style="font-size:12.5px;padding:8px 10px;" />
+                  <div class="goal-lock-notice">🔐 PIN permission will be requested before releasing savings.</div>
+                ` : ''}
                 <div id="goalRateHint_${g.id}" style="font-size:11px;color:var(--text-secondary);"></div>
-                <button type="button" class="pill-btn pill-add" style="width:100%;padding:9px 12px;font-size:12.5px;" data-confirm-goal="${g.id}">
-                  ${activeGoalActionType === 'deposit' ? 'Confirm Savings' : 'Confirm Withdraw'}
+                <button type="button" class="pill-btn ${activeGoalActionType === 'deposit' ? 'pill-add' : 'pill-expense'}" style="width:100%;padding:9px 12px;font-size:12.5px;" data-confirm-goal="${g.id}">
+                  ${activeGoalActionType === 'deposit' ? 'Confirm Savings' : 'Request PIN & Use Savings'}
                 </button>
               </div>
             ` : ''}
@@ -3936,6 +4034,8 @@
           if (activeGoalActionId === gid) activeGoalActionId = null;
           saveState();
           renderGoalsList();
+          renderCards();
+          updateSettingsMenuSubtitles();
           showToast('Goal deleted');
         });
       });
@@ -3993,7 +4093,13 @@
       if (sameCurr) {
         rateInput.value = '1';
         rateInput.disabled = true;
-        hintEl.textContent = `Direct ${goal.currency} (${formatMoney(amt, goal.currency, true)})`;
+        if (activeGoalActionType === 'deposit') {
+          hintEl.textContent = goal.custody === 'cash'
+            ? `Card deducts ${formatMoney(amt, card.currency, true)} ➔ Cash Goal gets ${formatMoney(amt, goal.currency, true)}`
+            : `Reserved on ${card.name} as ${formatMoney(amt, goal.currency, true)} (locked from regular spend)`;
+        } else {
+          hintEl.textContent = `Goal releases ${formatMoney(amt, goal.currency, true)} ➔ Card (${card.name})`;
+        }
       } else {
         rateInput.disabled = false;
         const rate = parseFloat(rateInput.value) || 1;
@@ -4005,6 +4111,54 @@
           hintEl.textContent = `Goal deducts ${formatMoney(amt, goal.currency, true)} ➔ Card gets ${formatMoney(cardGain, card.currency, true)}`;
         }
       }
+    }
+
+    function finalizeGoalWithdrawal({ goal, card, amt, effectiveRate, reason }) {
+      const currentSaved = Number(goal.saved) || 0;
+      if (currentSaved < amt) {
+        showToast('Goal balance is lower than withdrawal amount!', true);
+        return;
+      }
+
+      const cardAdded = amt / effectiveRate;
+      goal.saved = currentSaved - amt;
+
+      if (goal.custody === 'card') {
+        if (!goal.cardReserves) goal.cardReserves = {};
+        const prevReserve = Number(goal.cardReserves[card.id]) || 0;
+        goal.cardReserves[card.id] = Math.max(0, prevReserve - cardAdded);
+      } else {
+        card.balance = Number(card.balance) + cardAdded;
+      }
+
+      state.transactions.unshift({
+        id: 'tx_' + Date.now(),
+        cardId: card.id,
+        toCardId: null,
+        sourceAmount: cardAdded,
+        convertedAmount: cardAdded,
+        transferFee: 0,
+        exchangeRate: effectiveRate,
+        chargeMode: 'deduct_from_amount',
+        totalDeducted: cardAdded,
+        type: 'add',
+        categoryId: 'goal_use',
+        categoryName: `Used Goal: ${goal.name}`,
+        icon: '🔓',
+        amount: cardAdded,
+        currency: card.currency,
+        note: `Reason: ${reason} (${formatMoney(amt, goal.currency, true)})`,
+        date: new Date().toISOString()
+      });
+
+      activeGoalActionId = null;
+      pendingGoalWithdraw = null;
+      saveState();
+      playApplePaySuccessSound();
+      triggerHaptic();
+      refreshAll(true);
+      renderGoalsList();
+      showToast('Savings unlocked & applied');
     }
 
     function executeGoalTransfer(goalId) {
@@ -4026,13 +4180,21 @@
       const effectiveRate = sameCurr ? 1 : rate;
 
       if (activeGoalActionType === 'deposit') {
-        if (Number(card.balance) < amt) {
-          showToast(t('insufficientBal'), true);
+        const freeSpendable = getFreeSpendableBalance(card);
+        if (freeSpendable < amt) {
+          showToast(`Only ${formatMoney(freeSpendable, card.currency, true)} free on ${card.name}!`, true);
           return;
         }
+
         const goalAdded = amt * effectiveRate;
-        card.balance = Number(card.balance) - amt;
         goal.saved = (Number(goal.saved) || 0) + goalAdded;
+
+        if (goal.custody === 'card') {
+          if (!goal.cardReserves) goal.cardReserves = {};
+          goal.cardReserves[card.id] = (Number(goal.cardReserves[card.id]) || 0) + amt;
+        } else {
+          card.balance = Number(card.balance) - amt;
+        }
 
         state.transactions.unshift({
           id: 'tx_' + Date.now(),
@@ -4043,54 +4205,43 @@
           transferFee: 0,
           exchangeRate: effectiveRate,
           chargeMode: 'deduct_from_amount',
-          totalDeducted: amt,
+          totalDeducted: goal.custody === 'cash' ? amt : 0,
           type: 'transfer',
           categoryId: 'goal_save',
-          categoryName: `Goal: ${goal.name}`,
-          icon: '🎯',
+          categoryName: `${goal.custody === 'cash' ? 'Cash Goal' : 'Card Reserve'}: ${goal.name}`,
+          icon: goal.custody === 'cash' ? '💵' : '🔒',
           amount: amt,
           currency: card.currency,
-          note: `Saved in ${goal.currency} goal`,
+          note: `Saved ${formatMoney(goalAdded, goal.currency, true)} (${goal.custody === 'cash' ? 'Cash' : 'Card'})`,
           date: new Date().toISOString()
         });
+
+        activeGoalActionId = null;
+        saveState();
+        playApplePaySuccessSound();
+        triggerHaptic();
+        refreshAll(true);
+        renderGoalsList();
+        showToast(t('completed'));
       } else {
+        const reason = (document.getElementById(`goalReasonInput_${goalId}`)?.value || '').trim();
+        if (!reason) {
+          showToast('Please enter a reason before using savings!', true);
+          return;
+        }
         const currentSaved = Number(goal.saved) || 0;
         if (currentSaved < amt) {
           showToast('Goal balance is lower than withdrawal amount!', true);
           return;
         }
-        const cardAdded = amt / effectiveRate;
-        goal.saved = currentSaved - amt;
-        card.balance = Number(card.balance) + cardAdded;
 
-        state.transactions.unshift({
-          id: 'tx_' + Date.now(),
-          cardId: card.id,
-          toCardId: null,
-          sourceAmount: cardAdded,
-          convertedAmount: cardAdded,
-          transferFee: 0,
-          exchangeRate: effectiveRate,
-          chargeMode: 'deduct_from_amount',
-          totalDeducted: cardAdded,
-          type: 'add',
-          categoryId: 'goal_save',
-          categoryName: `From Goal: ${goal.name}`,
-          icon: '🎯',
-          amount: cardAdded,
-          currency: card.currency,
-          note: `Withdrawn ${formatMoney(amt, goal.currency, true)} from goal`,
-          date: new Date().toISOString()
-        });
+        pendingGoalWithdraw = { goalId: goal.id, cardId: card.id, amt, effectiveRate, reason };
+        if (state.pinHash) {
+          showPinOverlay('goal_unlock', `Reason: "${reason}" • Enter PIN to use savings`);
+        } else {
+          showPinOverlay('setup_new', 'Set a 4-digit PIN first to protect & use savings');
+        }
       }
-
-      activeGoalActionId = null;
-      saveState();
-      playApplePaySuccessSound();
-      triggerHaptic();
-      refreshAll(true);
-      renderGoalsList();
-      showToast(t('completed'));
     }
 
     function updateEyeButtonsVisual() {
@@ -4187,6 +4338,12 @@
         subEl.textContent = customSubText || t('pinEnterSub');
         cancelBtn.style.display = 'none';
         recoveryBtn.style.display = 'inline-block';
+      } else if (mode === 'goal_unlock') {
+        iconEl.textContent = '🎯';
+        titleEl.textContent = 'Approve Savings Use';
+        subEl.textContent = customSubText || 'Enter your 4-digit PIN to release savings';
+        cancelBtn.style.display = 'inline-block';
+        recoveryBtn.style.display = 'inline-block';
       } else if (mode === 'setup_new') {
         iconEl.textContent = '🔑';
         titleEl.textContent = t('pinCreateTitle');
@@ -4235,6 +4392,7 @@
         updatePinDotsVisual(false);
         subEl.classList.remove('error');
         if (pinFlowMode === 'unlock') subEl.textContent = t('pinEnterSub');
+        else if (pinFlowMode === 'goal_unlock') subEl.textContent = 'Enter your 4-digit PIN to release savings';
         else if (pinFlowMode === 'setup_new') subEl.textContent = t('pinCreateSub');
         else if (pinFlowMode === 'setup_confirm') subEl.textContent = t('pinConfirmSub');
       }, 650);
@@ -4248,12 +4406,34 @@
         } else {
           flashPinError(t('pinWrong'));
         }
+      } else if (pinFlowMode === 'goal_unlock') {
+        if (hashSecret(pinBuffer) === state.pinHash) {
+          const req = pendingGoalWithdraw;
+          triggerHaptic();
+          hidePinOverlay();
+          if (req) {
+            const gObj = (state.goals || []).find(g => g.id === req.goalId);
+            const cObj = (state.cards || []).find(c => c.id === req.cardId);
+            if (gObj && cObj) {
+              finalizeGoalWithdrawal({
+                goal: gObj,
+                card: cObj,
+                amt: req.amt,
+                effectiveRate: req.effectiveRate,
+                reason: req.reason
+              });
+            }
+          }
+        } else {
+          flashPinError(t('pinWrong'));
+        }
       } else if (pinFlowMode === 'setup_new') {
         pendingNewPin = pinBuffer;
         pinBuffer = '';
         showPinOverlay('setup_confirm');
       } else if (pinFlowMode === 'setup_confirm') {
         if (pinBuffer === pendingNewPin) {
+          const hadPendingWithdraw = Boolean(pendingGoalWithdraw);
           state.pinHash = hashSecret(pinBuffer);
           state.pinEnabled = true;
           saveState();
@@ -4262,6 +4442,11 @@
           triggerHaptic();
           hidePinOverlay();
           showToast(t('pinSetSuccess'));
+          if (hadPendingWithdraw) {
+            setTimeout(() => {
+              showPinOverlay('goal_unlock', 'PIN set! Enter your PIN to approve savings use');
+            }, 300);
+          }
         } else {
           flashPinError(t('pinMismatch'));
           setTimeout(() => {
@@ -4917,6 +5102,12 @@
         const bal = Number(c.balance) || 0;
         totalsByCurrency[curr] = (totalsByCurrency[curr] || 0) + bal;
       });
+      (state.goals || []).forEach(g => {
+        if (g.custody === 'cash') {
+          const curr = g.currency || 'EUR';
+          totalsByCurrency[curr] = (totalsByCurrency[curr] || 0) + (Number(g.saved) || 0);
+        }
+      });
 
       const entries = Object.entries(totalsByCurrency);
       if (entries.length === 0) {
@@ -5007,6 +5198,12 @@
           ? 'color:#ff5f00;'
           : (lightCard ? 'color:#14171f; font-weight:900;' : 'color:#ffffff; font-weight:900;');
 
+        const reservedAmt = getReservedAmountOnCard(card.id);
+        const freeSpendAmt = getFreeSpendableBalance(card);
+        const reserveSubHtml = reservedAmt > 0
+          ? `<div class="card-reserved-sub">Free: ${formatMoney(freeSpendAmt, card.currency)} • 🔒 ${formatMoney(reservedAmt, card.currency)}</div>`
+          : '';
+
         el.innerHTML = `
           <div class="glare-shine"></div>
           <div class="card-top">
@@ -5021,6 +5218,7 @@
             <div>
               <div class="card-bal-label">${t('currentBalance')}</div>
               <div class="card-bal-val">${formatMoney(card.balance, card.currency)}</div>
+              ${reserveSubHtml}
             </div>
           </div>
           <div class="card-bottom">
@@ -5065,7 +5263,7 @@
         if (d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear()) {
           if (tx.cardId === activeCard.id) {
             if (tx.type === 'add') monthIn += Number(tx.amount);
-            if (tx.type === 'expense' || tx.type === 'transfer') monthOut += Number(tx.totalDeducted || tx.amount);
+            if (tx.type === 'expense' || tx.type === 'transfer') monthOut += Number(tx.totalDeducted ?? tx.amount);
           }
         }
       });
@@ -5123,9 +5321,9 @@
           const toCard = state.cards.find(c => c.id === tx.toCardId);
           prefix = '⇄ ';
           if (toCard) {
-            displayAmtStr = `${formatMoney(tx.totalDeducted || tx.amount, card.currency)} ➔ ${formatMoney(tx.convertedAmount, toCard.currency)}`;
+            displayAmtStr = `${formatMoney(tx.totalDeducted ?? tx.amount, card.currency)} ➔ ${formatMoney(tx.convertedAmount, toCard.currency)}`;
           } else {
-            displayAmtStr = `${formatMoney(tx.totalDeducted || tx.amount, card.currency)} ➔ Goal`;
+            displayAmtStr = `${formatMoney(tx.amount, card.currency)} ➔ Goal`;
           }
           amountClass = 'transfer';
         }
@@ -5175,7 +5373,7 @@
       } else if (tx.type === 'expense') {
         card.balance = Number(card.balance) + Number(tx.amount);
       } else if (tx.type === 'transfer') {
-        card.balance = Number(card.balance) + Number(tx.totalDeducted || tx.amount);
+        card.balance = Number(card.balance) + Number(tx.totalDeducted ?? tx.amount);
         const toCard = state.cards.find(c => c.id === tx.toCardId);
         if (toCard) {
           toCard.balance = Math.max(0, Number(toCard.balance) - Number(tx.convertedAmount));
@@ -5469,7 +5667,10 @@
         }
       }
 
-      if ((entryMode === 'expense' || entryMode === 'transfer') && effectiveBalance < totalDeducted) {
+      const reservedOnCard = getReservedAmountOnCard(card.id);
+      const freeSpendable = Math.max(0, effectiveBalance - reservedOnCard);
+
+      if ((entryMode === 'expense' || entryMode === 'transfer') && freeSpendable < totalDeducted) {
         triggerHaptic();
         const backdrop = document.getElementById('confirmBackdrop');
         const spinner = document.getElementById('confirmSpinner');
@@ -5479,17 +5680,19 @@
 
         spinner.style.display = 'none';
         avatar.className = 'ring-avatar declined';
-        avatar.textContent = '✕';
+        avatar.textContent = '🔒';
         title.textContent = t('txDeclined');
-        sub.textContent = `${t('insufficientBal')} (${formatMoney(effectiveBalance, card.currency, true)})`;
+        sub.textContent = reservedOnCard > 0
+          ? `Free: ${formatMoney(freeSpendable, card.currency, true)} (${formatMoney(reservedOnCard, card.currency, true)} reserved in Goal)`
+          : `${t('insufficientBal')} (${formatMoney(effectiveBalance, card.currency, true)})`;
         backdrop.classList.add('open');
 
         setTimeout(() => {
           backdrop.classList.remove('open');
           avatar.className = 'ring-avatar';
-        }, 2200);
+        }, 2300);
 
-        showToast(t('insufficientBal'), true);
+        showToast(reservedOnCard > 0 ? 'Savings reserved! Unlock Goal with PIN first.' : t('insufficientBal'), true);
         return;
       }
 
@@ -5575,525 +5778,538 @@
           const cardEl = document.querySelector(`.wallet-card[data-card-id="${card.id}"]`);
           if (cardEl) {
             cardEl.classList.add('glow-success');
-            setTimeout(() => cardEl.classList.remove('glow-success'), 1100);
+            setTimeout(() => cardEl.classList.remove('glow-success'), 750);
           }
         }, 700);
-      }, 650);
+      }, 450);
     }
 
     function openCustomCatSheet() {
+      triggerHaptic();
       document.getElementById('newCatName').value = '';
-      const grid = document.getElementById('iconPickerGrid');
-      grid.innerHTML = '';
-      ICON_LIBRARY.forEach(ico => {
-        const btn = document.createElement('div');
-        btn.className = 'icon-choice' + (ico === selectedNewIcon ? ' active' : '');
-        btn.textContent = ico;
-        btn.addEventListener('click', () => {
-          selectedNewIcon = ico;
-          document.querySelectorAll('.icon-choice').forEach(el => el.classList.remove('active'));
-          btn.classList.add('active');
-        });
-        grid.appendChild(btn);
-      });
+      selectedNewIcon = ICON_LIBRARY[0];
+      renderIconPicker();
       document.getElementById('customCatBackdrop').classList.add('open');
     }
 
-    function computeCardAnalytics(card, transactions) {
-      let totalAdded = 0;
-      let totalExpense = 0;
-      let totalTransferOut = 0;
-      let totalTransferIn = 0;
-      let totalFees = 0;
-      const categoryMap = {};
-
-      transactions.forEach((tx) => {
-        const isIncomingTransfer = tx.type === 'transfer' && tx.toCardId === card.id;
-        const amt = isIncomingTransfer
-          ? (Number(tx.convertedAmount) || 0)
-          : (Number(tx.totalDeducted ?? tx.amount) || 0);
-
-        const catObj = state.categories.find(c => c.id === tx.categoryId);
-        const catName = (catObj && catObj.name) || tx.categoryName || 'Uncategorized';
-        const icon = (catObj && catObj.icon) || tx.icon || '💳';
-
-        if (!categoryMap[catName]) {
-          categoryMap[catName] = {
-            name: catName,
-            icon,
-            expense: 0,
-            added: 0,
-            transferOut: 0,
-            transferIn: 0,
-            count: 0
-          };
-        }
-        categoryMap[catName].count += 1;
-
-        if (tx.type === 'add') {
-          totalAdded += amt;
-          categoryMap[catName].added += amt;
-        } else if (tx.type === 'expense') {
-          totalExpense += amt;
-          categoryMap[catName].expense += amt;
-        } else if (tx.type === 'transfer') {
-          if (isIncomingTransfer) {
-            totalTransferIn += amt;
-            categoryMap[catName].transferIn += amt;
-          } else {
-            totalTransferOut += amt;
-            totalFees += Number(tx.transferFee) || 0;
-            categoryMap[catName].transferOut += amt;
-          }
-        }
+    function renderIconPicker() {
+      const grid = document.getElementById('iconPickerGrid');
+      grid.innerHTML = '';
+      ICON_LIBRARY.forEach(emoji => {
+        const btn = document.createElement('button');
+        btn.className = 'icon-choice' + (emoji === selectedNewIcon ? ' active' : '');
+        btn.textContent = emoji;
+        btn.addEventListener('click', () => {
+          triggerHaptic();
+          selectedNewIcon = emoji;
+          renderIconPicker();
+        });
+        grid.appendChild(btn);
       });
+    }
 
-      const netFlow = (totalAdded + totalTransferIn) - (totalExpense + totalTransferOut);
-
-      const categories = Object.values(categoryMap).sort((a, b) => {
-        if (b.expense !== a.expense) return b.expense - a.expense;
-        return (b.added + b.transferOut + b.transferIn) - (a.added + a.transferOut + a.transferIn);
-      });
-
-      return {
-        totalAdded,
-        totalExpense,
-        totalTransferOut,
-        totalTransferIn,
-        totalFees,
-        netFlow,
-        categories
-      };
+    function saveCustomCategory() {
+      const name = document.getElementById('newCatName').value.trim();
+      if (!name) {
+        showToast('Please enter a category name', true);
+        return;
+      }
+      const newCat = { id: 'cat_' + Date.now(), name, icon: selectedNewIcon };
+      state.categories.push(newCat);
+      selectedCatId = newCat.id;
+      saveState();
+      populateHomeCategoryFilter();
+      renderCategoryStrip();
+      updateLiveExpenseBudgetBanner();
+      document.getElementById('customCatBackdrop').classList.remove('open');
+      showToast(`${selectedNewIcon} ${name} added`);
     }
 
     function openStatementModal(cardId) {
+      triggerHaptic();
       statementCardId = cardId;
       const card = state.cards.find(c => c.id === cardId);
       if (!card) return;
-      document.getElementById('stmtCardTitle').textContent = `${card.name} (••${card.digits})`;
-      document.getElementById('stmtCardBal').textContent = `${t('currentBalance')}: ${formatMoney(card.balance, card.currency)}`;
+
+      document.getElementById('stmtCardTitle').textContent = `${card.name} (••${card.digits || '4568'})`;
+      document.getElementById('stmtCardBal').textContent = `${t('currentBalance')}: ${formatMoney(card.balance, card.currency, true)}`;
       document.getElementById('stmtFromDate').value = '';
       document.getElementById('stmtToDate').value = '';
       document.getElementById('stmtSearchInput').value = '';
       document.getElementById('stmtTypeFilter').value = 'all';
-      renderStatementTransactions();
+
+      renderStatementList();
       document.getElementById('statementBackdrop').classList.add('open');
     }
 
-    function getFilteredStatementTransactions(card) {
-      const fromDate = document.getElementById('stmtFromDate').value;
-      const toDate = document.getElementById('stmtToDate').value;
-      const query = document.getElementById('stmtSearchInput').value.trim().toLowerCase();
-      const typeFilter = document.getElementById('stmtTypeFilter').value;
+    function renderStatementList() {
+      const card = state.cards.find(c => c.id === statementCardId);
+      if (!card) return;
 
-      return (state.transactions || []).filter(tx => {
+      const fromVal = document.getElementById('stmtFromDate').value;
+      const toVal = document.getElementById('stmtToDate').value;
+      const searchVal = document.getElementById('stmtSearchInput').value.trim().toLowerCase();
+      const typeVal = document.getElementById('stmtTypeFilter').value;
+
+      const txs = state.transactions.filter(tx => {
         if (tx.cardId !== card.id && tx.toCardId !== card.id) return false;
-        if (typeFilter !== 'all' && tx.type !== typeFilter) return false;
-        const txDay = tx.date.slice(0, 10);
-        if (fromDate && txDay < fromDate) return false;
-        if (toDate && txDay > toDate) return false;
-        if (query) {
-          const hay = `${tx.categoryName} ${tx.note || ''}`.toLowerCase();
-          if (!hay.includes(query)) return false;
+        if (typeVal !== 'all' && tx.type !== typeVal) return false;
+        const txDateStr = new Date(tx.date).toISOString().split('T')[0];
+        if (fromVal && txDateStr < fromVal) return false;
+        if (toVal && txDateStr > toVal) return false;
+        if (searchVal) {
+          const cat = state.categories.find(c => c.id === tx.categoryId);
+          const catName = cat ? cat.name : (tx.categoryName || '');
+          const hay = `${catName} ${tx.note || ''}`.toLowerCase();
+          if (!hay.includes(searchVal)) return false;
         }
         return true;
       });
-    }
 
-    function renderStatementTransactions() {
-      const list = document.getElementById('stmtTxList');
-      const catStrip = document.getElementById('stmtCatStrip');
-      if (!list) return;
-      list.innerHTML = '';
-      if (catStrip) catStrip.innerHTML = '';
+      let addedSum = 0;
+      let expenseSum = 0;
+      let transferOutSum = 0;
+      const catBreakdown = {};
 
-      const card = state.cards.find(c => c.id === statementCardId);
-      if (!card) return;
-
-      const filtered = getFilteredStatementTransactions(card);
-      const analytics = computeCardAnalytics(card, filtered);
-
-      document.getElementById('stmtAddedVal').textContent = `+${formatMoney(analytics.totalAdded + analytics.totalTransferIn, card.currency)}`;
-      document.getElementById('stmtExpenseVal').textContent = `−${formatMoney(analytics.totalExpense + analytics.totalTransferOut, card.currency)}`;
-      const netPrefix = analytics.netFlow > 0 ? '+' : analytics.netFlow < 0 ? '−' : '';
-      const netEl = document.getElementById('stmtNetVal');
-      netEl.textContent = `${netPrefix}${formatMoney(Math.abs(analytics.netFlow), card.currency)}`;
-      netEl.style.color = analytics.netFlow > 0 ? 'var(--emerald)' : analytics.netFlow < 0 ? 'var(--danger)' : 'var(--text-primary)';
-
-      if (catStrip && analytics.categories.length > 0) {
-        analytics.categories.forEach(c => {
-          const chip = document.createElement('div');
-          chip.className = 'stmt-cat-chip';
-          if (c.expense > 0) {
-            const pct = analytics.totalExpense > 0 ? Math.round((c.expense / analytics.totalExpense) * 100) : 0;
-            chip.innerHTML = `<span>${c.icon} ${c.name}:</span> <span style="color:var(--danger);">−${formatMoney(c.expense, card.currency)}</span> <span style="color:var(--text-secondary);font-size:10.5px;">(${pct}%)</span>`;
-          } else if (c.added > 0) {
-            chip.innerHTML = `<span>${c.icon} ${c.name}:</span> <span style="color:var(--emerald);">+${formatMoney(c.added, card.currency)}</span>`;
-          } else {
-            const trAmt = c.transferOut || c.transferIn;
-            chip.innerHTML = `<span>${c.icon} ${c.name}:</span> <span style="color:var(--blue);">⇄ ${formatMoney(trAmt, card.currency)}</span>`;
+      txs.forEach(tx => {
+        if (tx.type === 'add') {
+          addedSum += Number(tx.amount) || 0;
+        } else if (tx.type === 'expense') {
+          const amt = Number(tx.amount) || 0;
+          expenseSum += amt;
+          const cat = state.categories.find(c => c.id === tx.categoryId);
+          const label = (cat && cat.name) || tx.categoryName || 'Other';
+          const ico = (cat && cat.icon) || tx.icon || '💳';
+          catBreakdown[label] = { label, icon: ico, amount: (catBreakdown[label]?.amount || 0) + amt };
+        } else if (tx.type === 'transfer') {
+          if (tx.cardId === card.id) {
+            transferOutSum += Number(tx.totalDeducted ?? tx.amount) || 0;
+          } else if (tx.toCardId === card.id) {
+            addedSum += Number(tx.convertedAmount) || 0;
           }
-          catStrip.appendChild(chip);
-        });
-      }
-
-      if (filtered.length === 0) {
-        list.innerHTML = `<div style="text-align:center;padding:24px;color:var(--text-secondary);font-size:13px;">${t('noMatchFound')}</div>`;
-        return;
-      }
-
-      filtered.forEach(tx => {
-        const isIncoming = tx.type === 'transfer' && tx.toCardId === card.id;
-        const displayAmt = isIncoming ? formatMoney(tx.convertedAmount, card.currency) : formatMoney(tx.totalDeducted || tx.amount, card.currency);
-        const prefix = tx.type === 'add' || isIncoming ? '+' : '−';
-        const dStr = new Date(tx.date).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
-
-        const item = document.createElement('div');
-        item.className = 'tx-item';
-        item.innerHTML = `
-          <div class="tx-left">
-            <div class="tx-avatar">${tx.icon || '💳'}</div>
-            <div class="tx-meta">
-              <div class="tx-cat">${tx.categoryName}${tx.note ? ` · ${tx.note}` : ''}</div>
-              <div class="tx-sub">${dStr}</div>
-            </div>
-          </div>
-          <div class="tx-amount ${isIncoming ? 'add' : tx.type}">${prefix}${displayAmt}</div>
-        `;
-        item.addEventListener('click', () => {
-          document.getElementById('statementBackdrop').classList.remove('open');
-          openTxActionSheet(tx.id);
-        });
-        list.appendChild(item);
-      });
-    }
-
-    function generateMultiPageTextPdf(lines) {
-      const escPdf = (str) =>
-        String(str || '')
-          .replace(/[^\x20-\x7E]/g, (ch) => {
-            const map = {
-              '€': 'EUR ',
-              '৳': 'BDT ',
-              '£': 'GBP ',
-              '$': 'USD ',
-              '¥': 'JPY ',
-              '•': '-',
-              '➔': '->',
-              '⇄': '<->',
-              '–': '-',
-              '—': '-',
-              '−': '-'
-            };
-            return map[ch] || '';
-          })
-          .replace(/\\/g, '\\\\')
-          .replace(/\(/g, '\\(')
-          .replace(/\)/g, '\\)');
-
-      const LINES_PER_PAGE = 52;
-      const pagesLines = [];
-      for (let i = 0; i < lines.length; i += LINES_PER_PAGE) {
-        pagesLines.push(lines.slice(i, i + LINES_PER_PAGE));
-      }
-      if (pagesLines.length === 0) pagesLines.push(['PocketFlow Report']);
-
-      const objects = [];
-      objects.push('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
-
-      const pageObjNums = [];
-      let nextObjNum = 5;
-      pagesLines.forEach(() => {
-        pageObjNums.push(nextObjNum);
-        nextObjNum += 2;
-      });
-
-      objects.push(`2 0 obj\n<< /Type /Pages /Kids [${pageObjNums.map(n => `${n} 0 R`).join(' ')}] /Count ${pageObjNums.length} >>\nendobj\n`);
-      objects.push('3 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj\n');
-      objects.push('4 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>\nendobj\n');
-
-      pagesLines.forEach((pLines, idx) => {
-        const pageNum = pageObjNums[idx];
-        const contentNum = pageNum + 1;
-        let streamOps = 'BT\n';
-        let yPos = 795;
-
-        pLines.forEach((lineObj, lineIdx) => {
-          const isHeader = typeof lineObj === 'object' && lineObj.bold;
-          const fontSize = isHeader ? 11.5 : 9.5;
-          const fontRef = isHeader ? '/F2' : '/F1';
-          const textVal = typeof lineObj === 'object' ? lineObj.text : lineObj;
-
-          if (yPos < 42) return;
-          streamOps += `${fontRef} ${fontSize} Tf\n42 ${yPos} Td\n(${escPdf(textVal)}) Tj\n`;
-          yPos -= lineIdx === 0 && isHeader ? 18 : 14;
-        });
-
-        streamOps += 'ET';
-
-        objects.push(
-          `${pageNum} 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${contentNum} 0 R >>\nendobj\n`
-        );
-        objects.push(
-          `${contentNum} 0 obj\n<< /Length ${streamOps.length} >>\nstream\n${streamOps}\nendstream\nendobj\n`
-        );
-      });
-
-      let pdf = '%PDF-1.4\n';
-      const offsets = [0];
-      for (const obj of objects) {
-        offsets.push(pdf.length);
-        pdf += obj;
-      }
-      const xrefStart = pdf.length;
-      pdf += `xref\n0 ${objects.length + 1}\n0000000000 65535 f \n`;
-      for (let i = 1; i < offsets.length; i++) {
-        pdf += String(offsets[i]).padStart(10, '0') + ' 00000 n \n';
-      }
-      pdf += `trailer\n<< /Size ${objects.length + 1} /Root 1 0 R >>\nstartxref\n${xrefStart}\n%%EOF`;
-      return new Blob([pdf], { type: 'application/pdf' });
-    }
-
-    function triggerPdfDownload(blob, filename) {
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = filename;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      setTimeout(() => URL.revokeObjectURL(url), 1200);
-      showToast('PDF downloaded');
-    }
-
-    function downloadPdfStatement() {
-      const card = state.cards.find(c => c.id === statementCardId);
-      if (!card) return;
-      const txs = getFilteredStatementTransactions(card);
-      const analytics = computeCardAnalytics(card, txs);
-      const fromDate = document.getElementById('stmtFromDate').value || 'Beginning';
-      const toDate = document.getElementById('stmtToDate').value || 'Present';
-
-      const lines = [
-        { text: `POCKETFLOW - ${card.name.toUpperCase()} (**** ${card.digits || '0000'}) STATEMENT`, bold: true },
-        `Currency: ${card.currency} | Period: ${fromDate} to ${toDate}`,
-        `Current Balance: ${formatMoney(card.balance, card.currency, true)}`,
-        `Total Added: +${formatMoney(analytics.totalAdded + analytics.totalTransferIn, card.currency, true)} | Total Expense/Out: -${formatMoney(analytics.totalExpense + analytics.totalTransferOut, card.currency, true)}`,
-        '-------------------------------------------------------------------------------',
-        { text: 'CATEGORY BREAKDOWN', bold: true }
-      ];
-
-      if (analytics.categories.length === 0) {
-        lines.push('No category activity in this period.');
-      } else {
-        analytics.categories.forEach((c) => {
-          const expShare = analytics.totalExpense > 0 ? ` (${Math.round((c.expense / analytics.totalExpense) * 100)}% of expense)` : '';
-          lines.push(
-            `Category: ${c.name} | Expense: ${formatMoney(c.expense, card.currency, true)}${expShare} | Added: ${formatMoney(c.added, card.currency, true)} | Tx Count: ${c.count}`
-          );
-        });
-      }
-
-      lines.push('-------------------------------------------------------------------------------');
-      lines.push({ text: 'TRANSACTIONS', bold: true });
-
-      if (txs.length === 0) {
-        lines.push('No matching transactions found.');
-      } else {
-        txs.forEach(tx => {
-          const isInc = tx.type === 'transfer' && tx.toCardId === card.id;
-          const amt = isInc ? formatMoney(tx.convertedAmount, card.currency, true) : formatMoney(tx.totalDeducted || tx.amount, card.currency, true);
-          const sign = tx.type === 'add' || isInc ? '+' : '-';
-          const d = new Date(tx.date).toLocaleDateString('en-GB');
-          lines.push(`${d} | ${tx.type.toUpperCase()} | ${tx.categoryName} | ${sign}${amt}${tx.note ? ` | ${tx.note}` : ''}`);
-        });
-      }
-
-      const blob = generateMultiPageTextPdf(lines);
-      triggerPdfDownload(blob, `${card.name.replace(/\s+/g, '_')}_Statement.pdf`);
-    }
-
-    function downloadAllCardsSummaryPdf() {
-      const lines = [
-        { text: 'POCKETFLOW - ALL CARDS SUMMARY STATEMENT', bold: true },
-        `Generated On: ${new Date().toLocaleString('en-GB')}`,
-        '===============================================================================',
-        { text: 'CARD BALANCES & ANALYTICS', bold: true }
-      ];
-
-      const totalsByCurr = {};
-
-      (state.cards || []).forEach((card, idx) => {
-        const curr = card.currency || 'EUR';
-        const bal = Number(card.balance) || 0;
-        totalsByCurr[curr] = (totalsByCurr[curr] || 0) + bal;
-
-        const cardTxs = (state.transactions || []).filter(tx => tx.cardId === card.id || tx.toCardId === card.id);
-        const ana = computeCardAnalytics(card, cardTxs);
-
-        lines.push({ text: `${idx + 1}. ${card.name} (**** ${card.digits || '0000'}) [${curr}]`, bold: true });
-        lines.push(`   Current Balance: ${formatMoney(bal, curr, true)} | Transactions: ${cardTxs.length}`);
-        lines.push(`   Added/In: +${formatMoney(ana.totalAdded + ana.totalTransferIn, curr, true)} | Expense/Out: -${formatMoney(ana.totalExpense + ana.totalTransferOut, curr, true)}`);
-
-        if (ana.categories.length > 0) {
-          const topCatsStr = ana.categories
-            .slice(0, 5)
-            .map(c => `${c.name} (Exp: ${formatMoney(c.expense, curr, true)}, Add: ${formatMoney(c.added, curr, true)})`)
-            .join(' ; ');
-          lines.push(`   Categories: ${topCatsStr}`);
         }
       });
 
-      lines.push('-------------------------------------------------------------------------------');
-      lines.push({ text: 'TOTAL BALANCE BY CURRENCY', bold: true });
-      Object.entries(totalsByCurr).forEach(([curr, sum]) => {
-        lines.push(`   ${curr}: ${formatMoney(sum, curr, true)}`);
-      });
+      const netVal = addedSum - expenseSum - transferOutSum;
+      const addedEl = document.getElementById('stmtAddedVal');
+      const expEl = document.getElementById('stmtExpenseVal');
+      const netEl = document.getElementById('stmtNetVal');
+      const stripEl = document.getElementById('stmtCatStrip');
 
-      const blob = generateMultiPageTextPdf(lines);
-      triggerPdfDownload(blob, `PocketFlow_All_Cards_Summary.pdf`);
+      if (addedEl) addedEl.textContent = `+${formatMoney(addedSum, card.currency, true)}`;
+      if (expEl) expEl.textContent = `−${formatMoney(expenseSum + transferOutSum, card.currency, true)}`;
+      if (netEl) {
+        netEl.textContent = `${netVal >= 0 ? '+' : '−'}${formatMoney(Math.abs(netVal), card.currency, true)}`;
+        netEl.style.color = netVal >= 0 ? 'var(--emerald)' : 'var(--danger)';
+      }
+
+      if (stripEl) {
+        const sortedCats = Object.values(catBreakdown).sort((a, b) => b.amount - a.amount);
+        if (sortedCats.length === 0) {
+          stripEl.innerHTML = '';
+        } else {
+          stripEl.innerHTML = sortedCats.map(item => `
+            <div class="stmt-cat-chip">
+              <span>${item.icon} ${item.label}:</span>
+              <span style="color:var(--danger);">${formatMoney(item.amount, card.currency, true)}</span>
+            </div>
+          `).join('');
+        }
+      }
+
+      const container = document.getElementById('stmtTxList');
+      container.innerHTML = '';
+
+      if (txs.length === 0) {
+        container.innerHTML = `<div class="empty-state" style="padding:20px;">${t('noMatchFound')}</div>`;
+        return;
+      }
+
+      txs.forEach(tx => {
+        const cat = state.categories.find(c => c.id === tx.categoryId) || { name: tx.categoryName || 'Entry', icon: tx.icon || '💳' };
+        const dStr = new Date(tx.date).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+        const row = document.createElement('div');
+        row.className = 'tx-item';
+        row.style.padding = '10px 12px';
+
+        let rightText = '';
+        if (tx.type === 'add') rightText = `+${formatMoney(tx.amount, card.currency, true)}`;
+        else if (tx.type === 'expense') rightText = `−${formatMoney(tx.amount, card.currency, true)}`;
+        else if (tx.type === 'transfer') {
+          const toCard = state.cards.find(c => c.id === tx.toCardId);
+          rightText = `⇄ ${formatMoney(tx.totalDeducted ?? tx.amount, card.currency, true)} ➔ ${toCard ? formatMoney(tx.convertedAmount, toCard.currency, true) : 'Goal'}`;
+        }
+
+        row.innerHTML = `
+          <div class="tx-left">
+            <div class="tx-avatar" style="width:36px;height:36px;font-size:17px;">${cat.icon}</div>
+            <div class="tx-meta">
+              <div class="tx-cat" style="font-size:13px;">${cat.name}${tx.note ? ` · <span style="font-weight:500;color:var(--text-secondary)">${tx.note}</span>` : ''}</div>
+              <div class="tx-sub">${dStr}</div>
+            </div>
+          </div>
+          <div class="tx-amount ${tx.type}" style="font-size:13px;">${rightText}</div>
+        `;
+        row.addEventListener('click', () => {
+          document.getElementById('statementBackdrop').classList.remove('open');
+          openTxActionSheet(tx.id);
+        });
+        container.appendChild(row);
+      });
     }
 
-    function moveCardOrder(cardId, direction) {
-      const idx = state.cards.findIndex(c => c.id === cardId);
-      if (idx === -1) return;
+    function generatePdfStatement() {
+      const card = state.cards.find(c => c.id === statementCardId);
+      if (!card) return;
+
+      const txs = state.transactions.filter(tx => tx.cardId === card.id || tx.toCardId === card.id);
+      const printWin = window.open('', '_blank', 'width=800,height=600');
+      if (!printWin) {
+        showToast('Please allow pop-ups to download PDF', true);
+        return;
+      }
+
+      const rowsHtml = txs.map(tx => {
+        const dStr = new Date(tx.date).toLocaleDateString('en-GB');
+        const cat = state.categories.find(c => c.id === tx.categoryId) || { name: tx.categoryName || 'Entry' };
+        let amtStr = formatMoney(tx.amount, card.currency, true);
+        if (tx.type === 'transfer') {
+          const toCard = state.cards.find(c => c.id === tx.toCardId);
+          amtStr = `${formatMoney(tx.totalDeducted ?? tx.amount, card.currency, true)} -> ${toCard ? formatMoney(tx.convertedAmount, toCard.currency, true) : 'Goal'}`;
+        }
+        return `
+          <tr>
+            <td>${dStr}</td>
+            <td>${tx.type.toUpperCase()}</td>
+            <td>${cat.name}</td>
+            <td>${tx.note || '-'}</td>
+            <td style="text-align:right;font-weight:700;">${amtStr}</td>
+          </tr>
+        `;
+      }).join('');
+
+      printWin.document.write(`
+        <html>
+          <head>
+            <title>Statement - ${card.name}</title>
+            <style>
+              body { font-family: -apple-system, sans-serif; padding: 30px; color: #111827; }
+              h1 { margin-bottom: 4px; }
+              .meta { color: #6b7280; margin-bottom: 20px; font-size: 14px; }
+              table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+              th, td { border-bottom: 1px solid #e5e7eb; padding: 10px 8px; text-align: left; font-size: 13px; }
+              th { background: #f9fafb; font-weight: 700; }
+            </style>
+          </head>
+          <body>
+            <h1>${card.name} — Statement</h1>
+            <div class="meta">Card ending ••${card.digits || '4568'} | Currency: ${card.currency} | Current Balance: ${formatMoney(card.balance, card.currency, true)}</div>
+            <table>
+              <thead>
+                <tr><th>Date</th><th>Type</th><th>Category</th><th>Note</th><th style="text-align:right;">Amount</th></tr>
+              </thead>
+              <tbody>${rowsHtml || '<tr><td colspan="5">No transactions</td></tr>'}</tbody>
+            </table>
+            <script>window.onload = function() { window.print(); }<\/script>
+          </body>
+        </html>
+      `);
+      printWin.document.close();
+    }
+
+    function generateAllCardsSummaryPdf() {
+      triggerHaptic();
+      const printWin = window.open('', '_blank', 'width=850,height=650');
+      if (!printWin) {
+        showToast('Please allow pop-ups to download PDF', true);
+        return;
+      }
+
+      const totalsByCurrency = {};
+      (state.cards || []).forEach(c => {
+        const curr = c.currency || 'EUR';
+        totalsByCurrency[curr] = (totalsByCurrency[curr] || 0) + (Number(c.balance) || 0);
+      });
+
+      const summaryCardsHtml = Object.entries(totalsByCurrency).map(([curr, total]) => {
+        const cardCount = (state.cards || []).filter(c => c.currency === curr).length;
+        return `
+          <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:12px 16px;min-width:160px;">
+            <div style="font-size:12px;font-weight:700;color:#64748b;">${curr} (${cardCount} ${cardCount === 1 ? 'card' : 'cards'})</div>
+            <div style="font-size:20px;font-weight:800;color:#0f172a;margin-top:4px;">${formatMoney(total, curr, true)}</div>
+          </div>
+        `;
+      }).join('');
+
+      const cardsRowsHtml = (state.cards || []).map(c => {
+        const cardTxs = (state.transactions || []).filter(tx => tx.cardId === c.id || tx.toCardId === c.id);
+        let added = 0;
+        let spent = 0;
+        cardTxs.forEach(tx => {
+          if (tx.type === 'add') added += Number(tx.amount) || 0;
+          else if (tx.type === 'expense') spent += Number(tx.amount) || 0;
+          else if (tx.type === 'transfer') {
+            if (tx.cardId === c.id) spent += Number(tx.totalDeducted ?? tx.amount) || 0;
+            if (tx.toCardId === c.id) added += Number(tx.convertedAmount) || 0;
+          }
+        });
+        return `
+          <tr>
+            <td><strong>${c.name}</strong></td>
+            <td>••${c.digits || '0000'}</td>
+            <td>${c.currency}</td>
+            <td style="color:#059669;font-weight:600;">+${formatMoney(added, c.currency, true)}</td>
+            <td style="color:#dc2626;font-weight:600;">−${formatMoney(spent, c.currency, true)}</td>
+            <td style="text-align:right;font-weight:800;">${formatMoney(c.balance, c.currency, true)}</td>
+          </tr>
+        `;
+      }).join('');
+
+      const allTxRowsHtml = (state.transactions || []).map(tx => {
+        const dStr = new Date(tx.date).toLocaleDateString('en-GB');
+        const fromCard = (state.cards || []).find(c => c.id === tx.cardId);
+        const curr = tx.currency || (fromCard && fromCard.currency) || 'EUR';
+        const cat = (state.categories || []).find(c => c.id === tx.categoryId) || { name: tx.categoryName || 'Entry' };
+        let amtStr = formatMoney(tx.amount, curr, true);
+        if (tx.type === 'transfer') {
+          const toCard = (state.cards || []).find(c => c.id === tx.toCardId);
+          amtStr = `${formatMoney(tx.totalDeducted ?? tx.amount, curr, true)} -> ${toCard ? formatMoney(tx.convertedAmount, toCard.currency, true) : 'Goal'}`;
+        }
+        return `
+          <tr>
+            <td>${dStr}</td>
+            <td>${fromCard ? fromCard.name : '-'}</td>
+            <td>${tx.type.toUpperCase()}</td>
+            <td>${cat.name}</td>
+            <td>${tx.note || '-'}</td>
+            <td style="text-align:right;font-weight:700;">${amtStr}</td>
+          </tr>
+        `;
+      }).join('');
+
+      printWin.document.write(`
+        <html>
+          <head>
+            <title>All Cards Summary Statement</title>
+            <style>
+              body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; padding: 28px; color: #0f172a; }
+              h1 { margin: 0 0 4px; font-size: 24px; }
+              h2 { margin: 24px 0 10px; font-size: 16px; }
+              .meta { color: #64748b; font-size: 13px; margin-bottom: 16px; }
+              .totals-wrap { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
+              table { width: 100%; border-collapse: collapse; }
+              th, td { border-bottom: 1px solid #e2e8f0; padding: 9px 8px; text-align: left; font-size: 12.5px; }
+              th { background: #f1f5f9; font-weight: 700; }
+            </style>
+          </head>
+          <body>
+            <h1>All Cards — Wallet Summary</h1>
+            <div class="meta">Generated on ${new Date().toLocaleString('en-GB')} • Total Cards: ${(state.cards || []).length} • Total Transactions: ${(state.transactions || []).length}</div>
+            <div class="totals-wrap">${summaryCardsHtml || '<div>No balances</div>'}</div>
+            <h2>Cards Overview</h2>
+            <table>
+              <thead>
+                <tr><th>Card</th><th>Digits</th><th>Currency</th><th>Total In</th><th>Total Out</th><th style="text-align:right;">Balance</th></tr>
+              </thead>
+              <tbody>${cardsRowsHtml || '<tr><td colspan="6">No cards</td></tr>'}</tbody>
+            </table>
+            <h2>All Transactions</h2>
+            <table>
+              <thead>
+                <tr><th>Date</th><th>Card</th><th>Type</th><th>Category</th><th>Note</th><th style="text-align:right;">Amount</th></tr>
+              </thead>
+              <tbody>${allTxRowsHtml || '<tr><td colspan="6">No transactions</td></tr>'}</tbody>
+            </table>
+            <script>window.onload = function() { window.print(); }<\/script>
+          </body>
+        </html>
+      `);
+      printWin.document.close();
+    }
+
+    function openSettingsModal() {
+      triggerHaptic();
+      showSettingsMenuHub();
+      renderSettingsCardsList();
+      renderColorSwatches();
+      renderThemeAndLangGrids();
+      renderSecurityTab();
+      clearDecryptedJsonState();
+      const smallInput = document.getElementById('backupSmallInput');
+      if (smallInput) smallInput.value = '';
+      document.getElementById('settingsBackdrop').classList.add('open');
+    }
+
+    function moveCardOrder(idx, direction) {
       const targetIdx = idx + direction;
       if (targetIdx < 0 || targetIdx >= state.cards.length) return;
-
       triggerHaptic();
-      const movedCard = state.cards[idx];
-      const updatedCards = [...state.cards];
-      updatedCards.splice(idx, 1);
-      updatedCards.splice(targetIdx, 0, movedCard);
-      state.cards = updatedCards;
+      const activeCardObj = state.cards[activeCardIndex];
+      const temp = state.cards[idx];
+      state.cards[idx] = state.cards[targetIdx];
+      state.cards[targetIdx] = temp;
 
-      if (activeCardIndex === idx) {
-        activeCardIndex = targetIdx;
-      } else if (activeCardIndex === targetIdx) {
-        activeCardIndex = idx;
+      if (activeCardObj) {
+        const newIdx = state.cards.findIndex(c => c.id === activeCardObj.id);
+        if (newIdx !== -1) activeCardIndex = newIdx;
       }
 
       saveState();
       renderCards();
-      renderSettingsModal();
-      const carousel = document.getElementById('cardsCarousel');
-      if (carousel && carousel.children[activeCardIndex]) {
-        carousel.children[activeCardIndex].scrollIntoView({ behavior: 'smooth', inline: 'center' });
-      }
-      showToast('Card order updated');
-    }
-
-    function renderSettingsModal() {
-      renderThemeAndLangGrids();
-      renderSecurityTab();
+      renderSettingsCardsList();
       updateSettingsMenuSubtitles();
-
-      const list = document.getElementById('settingsCardsList');
-      list.innerHTML = '';
-      state.cards.forEach((c, idx) => {
-        const isFirst = idx === 0;
-        const isLast = idx === state.cards.length - 1;
-        const row = document.createElement('div');
-        row.className = 'settings-card-row';
-        row.innerHTML = `
-          <div class="settings-card-info">
-            <div style="font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${c.name} (••${c.digits || '0000'})</div>
-            <div style="font-size:11.5px;color:var(--text-secondary);">${c.currency} • ${formatMoney(c.balance, c.currency, true)}</div>
-          </div>
-          <div class="settings-card-actions">
-            <button class="order-btn" data-move-dir="-1" data-card-id="${c.id}" ${isFirst ? 'disabled' : ''} title="Move Up" aria-label="Move card up">↑</button>
-            <button class="order-btn" data-move-dir="1" data-card-id="${c.id}" ${isLast ? 'disabled' : ''} title="Move Down" aria-label="Move card down">↓</button>
-            <button class="design-edit-btn" data-design-id="${c.id}">${t('designBtnLabel')}</button>
-            ${state.cards.length > 1 ? `<button style="background:none;border:none;color:var(--danger);font-weight:700;cursor:pointer;font-size:12px;padding:4px;" data-del-id="${c.id}">${t('removeBtnLabel')}</button>` : ''}
-          </div>
-        `;
-        list.appendChild(row);
-      });
-
-      list.querySelectorAll('[data-move-dir]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const dir = parseInt(btn.getAttribute('data-move-dir'), 10);
-          moveCardOrder(btn.getAttribute('data-card-id'), dir);
-        });
-      });
-
-      list.querySelectorAll('[data-design-id]').forEach(btn => {
-        btn.addEventListener('click', () => openEditCardDesignModal(btn.getAttribute('data-design-id')));
-      });
-
-      list.querySelectorAll('[data-del-id]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const id = btn.getAttribute('data-del-id');
-          state.cards = state.cards.filter(item => item.id !== id);
-          activeCardIndex = 0;
-          saveState();
-          refreshAll(true);
-          renderSettingsModal();
-        });
-      });
-
-      const swatchGrid = document.getElementById('cardColorSwatches');
-      swatchGrid.innerHTML = '';
-      CARD_DESIGNS.forEach(d => {
-        const sw = document.createElement('div');
-        sw.className = 'swatch' + (d.grad === selectedGradient ? ' active' : '');
-        sw.style.background = d.grad;
-        sw.title = d.name;
-        sw.addEventListener('click', () => {
-          selectedGradient = d.grad;
-          selectedNetwork = d.defaultNetwork;
-          document.querySelectorAll('#cardColorSwatches .swatch').forEach(s => s.classList.remove('active'));
-          sw.classList.add('active');
-        });
-        swatchGrid.appendChild(sw);
-      });
     }
 
-    function openEditCardDesignModal(cardId) {
+    function openEditCardDesignSheet(cardId) {
       const card = state.cards.find(c => c.id === cardId);
       if (!card) return;
-      editingDesignCardId = cardId;
+      triggerHaptic();
+      editingDesignCardId = card.id;
       tempDesignGrad = card.gradient || CARD_DESIGNS[0].grad;
       tempDesignNetwork = card.network || "VISA";
 
-      document.getElementById('editDesignCardLabel').textContent = `${card.name} (••${card.digits || '0000'}) • ${card.currency}`;
-      const grid = document.getElementById('editCardDesignSwatches');
-      grid.innerHTML = '';
+      document.getElementById('editDesignCardLabel').textContent = `${card.name} (••${card.digits || '4568'} • ${card.currency})`;
+      const container = document.getElementById('editCardDesignSwatches');
+      container.innerHTML = '';
 
       CARD_DESIGNS.forEach(d => {
-        const sw = document.createElement('div');
-        sw.className = 'swatch' + (d.grad === tempDesignGrad ? ' active' : '');
-        sw.style.background = d.grad;
-        sw.title = d.name;
-        sw.addEventListener('click', () => {
+        const div = document.createElement('div');
+        div.className = 'swatch' + (d.grad === tempDesignGrad ? ' active' : '');
+        div.style.background = d.grad;
+        div.title = d.name;
+        div.addEventListener('click', () => {
+          triggerHaptic();
           tempDesignGrad = d.grad;
           tempDesignNetwork = d.defaultNetwork;
-          grid.querySelectorAll('.swatch').forEach(el => el.classList.remove('active'));
-          sw.classList.add('active');
+          container.querySelectorAll('.swatch').forEach(s => s.classList.remove('active'));
+          div.classList.add('active');
         });
-        grid.appendChild(sw);
+        container.appendChild(div);
       });
 
       document.getElementById('editCardDesignBackdrop').classList.add('open');
     }
 
+    function renderSettingsCardsList() {
+      const list = document.getElementById('settingsCardsList');
+      list.innerHTML = '';
+      state.cards.forEach((c, idx) => {
+        const row = document.createElement('div');
+        row.className = 'settings-card-row';
+        row.innerHTML = `
+          <div class="settings-card-info">
+            <div style="font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${c.name} ••${c.digits || '4568'}</div>
+            <div style="font-size:11.5px;color:var(--text-secondary);">${c.currency} • ${formatMoney(c.balance, c.currency, true)}</div>
+          </div>
+          <div class="settings-card-actions">
+            <button type="button" class="order-btn" data-move-up="${idx}" title="Move Up" ${idx === 0 ? 'disabled' : ''}>↑</button>
+            <button type="button" class="order-btn" data-move-down="${idx}" title="Move Down" ${idx === state.cards.length - 1 ? 'disabled' : ''}>↓</button>
+            <button type="button" class="design-edit-btn" data-design-id="${c.id}">${t('designBtnLabel')}</button>
+            ${state.cards.length > 1 ? `<button type="button" class="pill-btn pill-expense" style="padding:5px 8px;font-size:11px;color:var(--danger);" data-del-card="${c.id}">${t('removeBtnLabel')}</button>` : ''}
+          </div>
+        `;
+        list.appendChild(row);
+      });
+
+      list.querySelectorAll('[data-move-up]').forEach(btn => {
+        btn.addEventListener('click', () => moveCardOrder(parseInt(btn.getAttribute('data-move-up'), 10), -1));
+      });
+      list.querySelectorAll('[data-move-down]').forEach(btn => {
+        btn.addEventListener('click', () => moveCardOrder(parseInt(btn.getAttribute('data-move-down'), 10), 1));
+      });
+      list.querySelectorAll('[data-design-id]').forEach(btn => {
+        btn.addEventListener('click', () => openEditCardDesignSheet(btn.getAttribute('data-design-id')));
+      });
+      list.querySelectorAll('[data-del-card]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const cid = btn.getAttribute('data-del-card');
+          state.cards = state.cards.filter(item => item.id !== cid);
+          activeCardIndex = 0;
+          saveState();
+          refreshAll(true);
+          renderSettingsCardsList();
+        });
+      });
+    }
+
+    function renderColorSwatches() {
+      const container = document.getElementById('cardColorSwatches');
+      container.innerHTML = '';
+      CARD_DESIGNS.forEach(d => {
+        const div = document.createElement('div');
+        div.className = 'swatch' + (d.grad === selectedGradient ? ' active' : '');
+        div.style.background = d.grad;
+        div.title = d.name;
+        div.addEventListener('click', () => {
+          triggerHaptic();
+          selectedGradient = d.grad;
+          selectedNetwork = d.defaultNetwork;
+          container.querySelectorAll('.swatch').forEach(s => s.classList.remove('active'));
+          div.classList.add('active');
+        });
+        container.appendChild(div);
+      });
+    }
+
+    function addNewCard() {
+      const name = document.getElementById('newCardName').value.trim() || 'New Card';
+      const digits = document.getElementById('newCardDigits').value.trim().slice(-4) || '1234';
+      const currency = document.getElementById('newCardCurrency').value;
+      const balance = parseFloat(document.getElementById('newCardBalance').value) || 0;
+
+      const newCard = {
+        id: 'card_' + Date.now(),
+        name,
+        digits,
+        currency,
+        balance,
+        gradient: selectedGradient,
+        network: selectedNetwork
+      };
+
+      state.cards.push(newCard);
+      activeCardIndex = state.cards.length - 1;
+      saveState();
+
+      document.getElementById('newCardName').value = '';
+      document.getElementById('newCardDigits').value = '';
+      document.getElementById('newCardBalance').value = '';
+
+      refreshAll(true);
+      renderSettingsCardsList();
+      showToast(`${name} added!`);
+
+      setTimeout(() => {
+        const carousel = document.getElementById('cardsCarousel');
+        if (carousel && carousel.lastElementChild) {
+          carousel.lastElementChild.scrollIntoView({ behavior: 'smooth', inline: 'center' });
+        }
+      }, 100);
+    }
+
     let toastTimer = null;
-    function showToast(msg, isError = false, undoCallback = null) {
-      const el = document.getElementById('toastEl');
+    function showToast(msg, isError = false, onUndo = null) {
+      const toast = document.getElementById('toastEl');
       const msgEl = document.getElementById('toastMsg');
       const undoBtn = document.getElementById('toastUndoBtn');
 
       msgEl.textContent = msg;
-      el.classList.toggle('error', isError);
-      undoBtn.style.display = undoCallback ? 'inline-block' : 'none';
-      undoBtn.onclick = () => {
-        if (undoCallback) undoCallback();
-        el.classList.remove('show');
-      };
+      toast.className = 'toast show' + (isError ? ' error' : '');
 
-      el.classList.add('show');
+      if (onUndo) {
+        undoBtn.style.display = 'inline-block';
+        undoBtn.onclick = () => {
+          onUndo();
+          toast.classList.remove('show');
+        };
+      } else {
+        undoBtn.style.display = 'none';
+      }
+
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.remove('show'), undoCallback ? 4500 : 2500);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 3200);
     }
 
     function refreshAll(animateTx = false) {
@@ -6113,484 +6329,460 @@
       }
     }
 
-    // PIN Keypad & Controls Listeners
-    document.querySelectorAll('#pinKeypad .pin-key[data-digit]').forEach(btn => {
-      btn.addEventListener('click', () => handlePinDigit(btn.dataset.digit));
-    });
-    document.getElementById('pinBackspaceBtn').addEventListener('click', handlePinBackspace);
-    document.getElementById('pinCancelSetupBtn').addEventListener('click', () => {
-      hidePinOverlay();
-      renderSecurityTab();
-      updateSettingsMenuSubtitles();
-    });
+    function bindEvents() {
+      document.getElementById('toggleTotalEyeBtn').addEventListener('click', toggleTotalBalanceEye);
+      document.getElementById('toggleActivityEyeBtn').addEventListener('click', toggleActivityBalanceEye);
 
-    document.getElementById('pinUnlockWithRecoveryBtn').addEventListener('click', () => {
-      const enteredKey = prompt(t('recoveryPromptMsg'));
-      if (enteredKey === null) return;
-      if (hashSecret(enteredKey.trim()) === state.recoveryHash) {
-        state.pinEnabled = false;
-        state.pinHash = '';
-        saveState();
-        renderSecurityTab();
-        updateSettingsMenuSubtitles();
+      document.querySelectorAll('#pinKeypad .pin-key[data-digit]').forEach(btn => {
+        btn.addEventListener('click', () => handlePinDigit(btn.getAttribute('data-digit')));
+      });
+      document.getElementById('pinBackspaceBtn').addEventListener('click', handlePinBackspace);
+      document.getElementById('pinCancelSetupBtn').addEventListener('click', () => {
+        triggerHaptic();
+        pendingGoalWithdraw = null;
         hidePinOverlay();
-        showToast(t('pinOffSuccess'));
-      } else {
-        flashPinError(t('recoveryWrongMsg'));
-      }
-    });
-
-    document.getElementById('pinToggleCheckbox').addEventListener('change', (e) => {
-      const wantEnable = e.target.checked;
-      if (wantEnable) {
-        if (state.pinHash) {
-          state.pinEnabled = true;
+        renderSecurityTab();
+      });
+      document.getElementById('pinUnlockWithRecoveryBtn').addEventListener('click', () => {
+        triggerHaptic();
+        const enteredKey = prompt(t('recoveryPromptMsg'));
+        if (enteredKey === null) return;
+        const expectedHash = state.recoveryHash || hashSecret('0000');
+        if (hashSecret(enteredKey.trim()) === expectedHash) {
+          state.pinEnabled = false;
+          state.pinHash = '';
+          pendingGoalWithdraw = null;
           saveState();
           renderSecurityTab();
           updateSettingsMenuSubtitles();
-          showToast(t('pinSetSuccess'));
+          hidePinOverlay();
+          showToast(t('pinOffSuccess'));
         } else {
-          e.target.checked = false;
-          showPinOverlay('setup_new');
+          flashPinError(t('recoveryWrongMsg'));
         }
-      } else {
-        const enteredKey = prompt(t('recoveryPromptMsg'));
-        if (enteredKey === null) {
-          e.target.checked = true;
-          return;
-        }
-        if (hashSecret(enteredKey.trim()) === state.recoveryHash) {
+      });
+
+      document.getElementById('pinToggleCheckbox').addEventListener('change', (e) => {
+        triggerHaptic();
+        if (e.target.checked) {
+          if (state.pinHash) {
+            state.pinEnabled = true;
+            saveState();
+            renderSecurityTab();
+            updateSettingsMenuSubtitles();
+            showToast(t('pinSetSuccess'));
+          } else {
+            e.target.checked = false;
+            showPinOverlay('setup_new');
+          }
+        } else {
           state.pinEnabled = false;
-          state.pinHash = '';
           saveState();
           renderSecurityTab();
           updateSettingsMenuSubtitles();
           showToast(t('pinOffSuccess'));
-        } else {
-          e.target.checked = true;
-          showToast(t('recoveryWrongMsg'), true);
         }
-      }
-    });
-
-    document.getElementById('saveRecoveryKeyBtn').addEventListener('click', () => {
-      const keyInput = document.getElementById('recoveryKeyInput');
-      const val = keyInput.value.trim();
-      if (!val || val.length < 4) {
-        showToast('Enter at least 4 characters for recovery code', true);
-        return;
-      }
-      state.recoveryHash = hashSecret(val);
-      keyInput.value = '';
-      saveState();
-      triggerHaptic();
-      showToast(t('recoverySavedMsg'));
-    });
-
-    document.getElementById('changePinBtn').addEventListener('click', () => {
-      showPinOverlay('setup_new');
-    });
-
-    document.getElementById('lockNowBtn').addEventListener('click', () => {
-      if (!state.pinHash) return;
-      state.pinEnabled = true;
-      saveState();
-      document.getElementById('settingsBackdrop').classList.remove('open');
-      showPinOverlay('unlock');
-    });
-
-    // Budget & Goals Listeners
-    document.querySelectorAll('#bgModeSwitch .seg-pill-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        triggerHaptic();
-        activeBgSubTab = btn.dataset.bgmode;
-        initAndRenderBudgetAndGoals();
       });
-    });
 
-    document.getElementById('budgetCurrencySelect')?.addEventListener('change', renderBudgetsList);
-    document.getElementById('budgetMonthInput')?.addEventListener('change', renderBudgetsList);
+      document.getElementById('saveRecoveryKeyBtn').addEventListener('click', () => {
+        const keyVal = (document.getElementById('recoveryKeyInput').value || '').trim();
+        if (keyVal.length < 4) {
+          showToast('Enter at least 4 characters for recovery code', true);
+          return;
+        }
+        state.recoveryHash = hashSecret(keyVal);
+        document.getElementById('recoveryKeyInput').value = '';
+        saveState();
+        triggerHaptic();
+        showToast(t('recoverySavedMsg'));
+      });
 
-    document.getElementById('saveBudgetLimitBtn')?.addEventListener('click', () => {
-      const currency = document.getElementById('budgetCurrencySelect')?.value || 'EUR';
-      const month = document.getElementById('budgetMonthInput')?.value || getLocalYearMonth(new Date());
-      const categoryId = document.getElementById('budgetCategorySelect')?.value;
-      const limitAmt = parseFloat(document.getElementById('budgetLimitInput')?.value);
+      document.getElementById('changePinBtn').addEventListener('click', () => {
+        triggerHaptic();
+        showPinOverlay('setup_new');
+      });
 
-      if (!categoryId || isNaN(limitAmt) || limitAmt <= 0) {
-        showToast(t('validAmountErr'), true);
-        return;
-      }
+      document.getElementById('lockNowBtn').addEventListener('click', () => {
+        triggerHaptic();
+        if (!state.pinHash) {
+          showPinOverlay('setup_new');
+          return;
+        }
+        state.pinEnabled = true;
+        saveState();
+        renderSecurityTab();
+        document.getElementById('settingsBackdrop').classList.remove('open');
+        showPinOverlay('unlock');
+      });
 
-      const existingIdx = (state.budgets || []).findIndex(
-        b => b.categoryId === categoryId && b.currency === currency && b.month === month
-      );
-      if (existingIdx !== -1) {
-        state.budgets[existingIdx].limit = limitAmt;
-      } else {
-        state.budgets.push({
-          id: 'bgt_' + Date.now(),
-          categoryId,
+      document.getElementById('openAddBtn').addEventListener('click', () => openEntryOverlay('add'));
+      document.getElementById('openExpenseBtn').addEventListener('click', () => openEntryOverlay('expense'));
+      document.getElementById('openTransferBtn').addEventListener('click', () => openEntryOverlay('transfer'));
+      document.getElementById('closeEntryBtn').addEventListener('click', () => {
+        editingTxId = null;
+        document.getElementById('entryOverlay').classList.remove('open');
+      });
+      document.getElementById('submitTxBtn').addEventListener('click', submitTransaction);
+
+      document.getElementById('closeTxActionBtn').addEventListener('click', () => {
+        document.getElementById('txActionBackdrop').classList.remove('open');
+      });
+      document.getElementById('txActionEditBtn').addEventListener('click', () => {
+        const id = selectedActionTxId;
+        document.getElementById('txActionBackdrop').classList.remove('open');
+        if (id) openEditTransaction(id);
+      });
+      document.getElementById('txActionDeleteBtn').addEventListener('click', () => {
+        const id = selectedActionTxId;
+        document.getElementById('txActionBackdrop').classList.remove('open');
+        if (id) deleteTransactionById(id);
+      });
+
+      document.getElementById('closeCustomCatBtn').addEventListener('click', () => {
+        document.getElementById('customCatBackdrop').classList.remove('open');
+      });
+      document.getElementById('saveCustomCatBtn').addEventListener('click', saveCustomCategory);
+
+      document.getElementById('closeStmtBtn').addEventListener('click', () => {
+        document.getElementById('statementBackdrop').classList.remove('open');
+      });
+      ['stmtFromDate', 'stmtToDate', 'stmtSearchInput', 'stmtTypeFilter'].forEach(id => {
+        document.getElementById(id).addEventListener('input', renderStatementList);
+        document.getElementById(id).addEventListener('change', renderStatementList);
+      });
+      document.getElementById('downloadPdfBtn').addEventListener('click', generatePdfStatement);
+      document.getElementById('allSummaryPdfBtn').addEventListener('click', generateAllCardsSummaryPdf);
+
+      document.getElementById('settingsBtn').addEventListener('click', openSettingsModal);
+      document.getElementById('closeSettingsBtn').addEventListener('click', () => {
+        showSettingsMenuHub();
+        document.getElementById('settingsBackdrop').classList.remove('open');
+      });
+
+      document.querySelectorAll('#settingsMenuGrid .settings-menu-card[data-open-panel]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const panelId = btn.getAttribute('data-open-panel');
+          if (panelId) openSettingsPanel(panelId);
+        });
+      });
+
+      document.getElementById('backToSettingsMenuBtn').addEventListener('click', () => {
+        triggerHaptic();
+        showSettingsMenuHub();
+      });
+
+      document.querySelectorAll('#bgModeSwitch .seg-pill-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          triggerHaptic();
+          activeBgSubTab = btn.dataset.bgmode || 'budgets';
+          initAndRenderBudgetAndGoals();
+        });
+      });
+
+      document.getElementById('saveBudgetLimitBtn').addEventListener('click', () => {
+        const currency = document.getElementById('budgetCurrencySelect').value || 'EUR';
+        const month = document.getElementById('budgetMonthInput').value || getLocalYearMonth(new Date());
+        const categoryId = document.getElementById('budgetCategorySelect').value;
+        const limitVal = parseFloat(document.getElementById('budgetLimitInput').value);
+
+        if (!categoryId || !limitVal || limitVal <= 0) {
+          showToast(t('validAmountErr'), true);
+          return;
+        }
+
+        const existingIdx = (state.budgets || []).findIndex(
+          b => b.categoryId === categoryId && b.currency === currency && b.month === month
+        );
+
+        if (existingIdx !== -1) {
+          state.budgets[existingIdx].limit = limitVal;
+        } else {
+          state.budgets.push({
+            id: 'bud_' + Date.now(),
+            categoryId,
+            currency,
+            month,
+            limit: limitVal
+          });
+        }
+
+        document.getElementById('budgetLimitInput').value = '';
+        saveState();
+        renderBudgetsList();
+        updateLiveExpenseBudgetBanner();
+        updateSettingsMenuSubtitles();
+        triggerHaptic();
+        showToast('Budget saved!');
+      });
+
+      ['budgetCurrencySelect', 'budgetMonthInput'].forEach(id => {
+        document.getElementById(id)?.addEventListener('change', renderBudgetsList);
+      });
+
+      document.getElementById('createGoalBtn').addEventListener('click', () => {
+        const name = (document.getElementById('newGoalNameInput').value || '').trim();
+        const custody = document.getElementById('newGoalCustodySelect').value === 'cash' ? 'cash' : 'card';
+        const currency = document.getElementById('newGoalCurrencySelect').value || 'EUR';
+        const target = parseFloat(document.getElementById('newGoalTargetInput').value);
+
+        if (!name) {
+          showToast('Please enter a goal name', true);
+          return;
+        }
+        if (!target || target <= 0) {
+          showToast(t('validAmountErr'), true);
+          return;
+        }
+
+        if (!Array.isArray(state.goals)) state.goals = [];
+        state.goals.unshift({
+          id: 'goal_' + Date.now(),
+          name,
+          custody,
           currency,
-          month,
-          limit: limitAmt
+          target,
+          saved: 0,
+          cardReserves: {}
+        });
+
+        document.getElementById('newGoalNameInput').value = '';
+        document.getElementById('newGoalTargetInput').value = '';
+        saveState();
+        renderGoalsList();
+        updateSettingsMenuSubtitles();
+        triggerHaptic();
+        showToast('Goal created!');
+      });
+
+      document.getElementById('analyticsCardSelect')?.addEventListener('change', (e) => {
+        analyticsCardScope = e.target.value || 'all';
+        initAndRenderAnalytics();
+      });
+      document.getElementById('analyticsCurrencySelect')?.addEventListener('change', (e) => {
+        analyticsCurrencyScope = e.target.value || 'EUR';
+        renderAnalyticsChartsAndComparison();
+      });
+      document.querySelectorAll('#analyticsPeriodGroup .seg-pill-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          triggerHaptic();
+          analyticsPeriod = btn.dataset.period || 'monthly';
+          initAndRenderAnalytics();
+        });
+      });
+      document.querySelectorAll('#analyticsFlowGroup .seg-pill-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          triggerHaptic();
+          analyticsFlow = btn.dataset.flow || 'expense';
+          initAndRenderAnalytics();
+        });
+      });
+      document.getElementById('analyticsMonthInput')?.addEventListener('change', renderAnalyticsChartsAndComparison);
+      document.getElementById('analyticsDateInput')?.addEventListener('change', renderAnalyticsChartsAndComparison);
+
+      document.getElementById('saveNewCardBtn').addEventListener('click', addNewCard);
+
+      document.getElementById('closeEditDesignBtn').addEventListener('click', () => {
+        document.getElementById('editCardDesignBackdrop').classList.remove('open');
+      });
+      document.getElementById('applyCardDesignBtn').addEventListener('click', () => {
+        if (!editingDesignCardId) return;
+        const card = state.cards.find(c => c.id === editingDesignCardId);
+        if (card) {
+          card.gradient = tempDesignGrad;
+          card.network = tempDesignNetwork;
+          saveState();
+          refreshAll(false);
+          renderSettingsCardsList();
+          showToast(t('updateDesignBtn'));
+        }
+        document.getElementById('editCardDesignBackdrop').classList.remove('open');
+      });
+
+      document.getElementById('copyBackupBtn').addEventListener('click', async () => {
+        try {
+          const encryptedText = encryptBackupPayload(JSON.stringify(state));
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(encryptedText);
+          } else {
+            const tempEl = document.createElement('textarea');
+            tempEl.value = encryptedText;
+            document.body.appendChild(tempEl);
+            tempEl.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempEl);
+          }
+          showToast('Encrypted backup copied!');
+        } catch (err) {
+          showToast('Failed to encrypt or copy backup', true);
+        }
+      });
+
+      const smallInput = document.getElementById('backupSmallInput');
+      if (smallInput) {
+        smallInput.addEventListener('input', () => {
+          const val = smallInput.value.trim();
+          if (!val) {
+            clearDecryptedJsonState();
+            return;
+          }
+          try {
+            decryptFromEncryptedInput(val);
+          } catch (e) {
+            clearDecryptedJsonState();
+          }
         });
       }
 
-      document.getElementById('budgetLimitInput').value = '';
-      saveState();
-      triggerHaptic();
-      renderBudgetsList();
-      updateSettingsMenuSubtitles();
-      updateLiveExpenseBudgetBanner();
-      showToast('Category budget saved');
-    });
-
-    document.getElementById('createGoalBtn')?.addEventListener('click', () => {
-      const name = document.getElementById('newGoalNameInput')?.value.trim();
-      const currency = document.getElementById('newGoalCurrencySelect')?.value || 'EUR';
-      const target = parseFloat(document.getElementById('newGoalTargetInput')?.value);
-
-      if (!name) {
-        showToast('Please enter a goal name', true);
-        return;
-      }
-      if (isNaN(target) || target <= 0) {
-        showToast(t('validAmountErr'), true);
-        return;
-      }
-
-      state.goals.push({
-        id: 'goal_' + Date.now(),
-        name,
-        currency,
-        target,
-        saved: 0
-      });
-
-      document.getElementById('newGoalNameInput').value = '';
-      document.getElementById('newGoalTargetInput').value = '';
-      saveState();
-      triggerHaptic();
-      renderGoalsList();
-      updateSettingsMenuSubtitles();
-      showToast('Savings goal created');
-    });
-
-    // Analytics & Comparison Listeners
-    document.getElementById('analyticsCardSelect')?.addEventListener('change', (e) => {
-      analyticsCardScope = e.target.value;
-      initAndRenderAnalytics();
-    });
-    document.getElementById('analyticsCurrencySelect')?.addEventListener('change', (e) => {
-      analyticsCurrencyScope = e.target.value;
-      renderAnalyticsChartsAndComparison();
-    });
-    document.querySelectorAll('#analyticsPeriodGroup .seg-pill-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        triggerHaptic();
-        analyticsPeriod = btn.dataset.period;
-        initAndRenderAnalytics();
-      });
-    });
-    document.querySelectorAll('#analyticsFlowGroup .seg-pill-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        triggerHaptic();
-        analyticsFlow = btn.dataset.flow;
-        initAndRenderAnalytics();
-      });
-    });
-    document.getElementById('analyticsMonthInput')?.addEventListener('change', renderAnalyticsChartsAndComparison);
-    document.getElementById('analyticsDateInput')?.addEventListener('change', renderAnalyticsChartsAndComparison);
-
-    // Core UI & Modal Listeners
-    document.getElementById('toggleTotalEyeBtn').addEventListener('click', toggleTotalBalanceEye);
-    document.getElementById('toggleActivityEyeBtn').addEventListener('click', toggleActivityBalanceEye);
-
-    document.getElementById('openAddBtn').addEventListener('click', () => openEntryOverlay('add'));
-    document.getElementById('openExpenseBtn').addEventListener('click', () => openEntryOverlay('expense'));
-    document.getElementById('openTransferBtn').addEventListener('click', () => openEntryOverlay('transfer'));
-    document.getElementById('closeEntryBtn').addEventListener('click', () => {
-      editingTxId = null;
-      document.getElementById('entryOverlay').classList.remove('open');
-      updateLiveExpenseBudgetBanner();
-    });
-    document.getElementById('submitTxBtn').addEventListener('click', submitTransaction);
-
-    document.getElementById('closeTxActionBtn').addEventListener('click', () => {
-      document.getElementById('txActionBackdrop').classList.remove('open');
-    });
-    document.getElementById('txActionEditBtn').addEventListener('click', () => {
-      const id = selectedActionTxId;
-      document.getElementById('txActionBackdrop').classList.remove('open');
-      openEditTransaction(id);
-    });
-    document.getElementById('txActionDeleteBtn').addEventListener('click', () => {
-      const id = selectedActionTxId;
-      document.getElementById('txActionBackdrop').classList.remove('open');
-      deleteTransactionById(id);
-    });
-
-    document.querySelectorAll('.filter-tab').forEach(tab => {
-      tab.addEventListener('click', () => {
-        document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
-        tab.classList.add('active');
-        homeActivityFilter = tab.dataset.filter;
-        renderTransactions(true);
-      });
-    });
-
-    const homeSearchInput = document.getElementById('homeSearchInput');
-    const homeSearchClear = document.getElementById('homeSearchClear');
-    homeSearchInput.addEventListener('input', (e) => {
-      homeSearchQuery = e.target.value;
-      homeSearchClear.style.display = homeSearchQuery ? 'flex' : 'none';
-      renderTransactions(false);
-    });
-    homeSearchClear.addEventListener('click', () => {
-      homeSearchInput.value = '';
-      homeSearchQuery = '';
-      homeSearchClear.style.display = 'none';
-      renderTransactions(false);
-    });
-    document.getElementById('homeCatFilter').addEventListener('change', (e) => {
-      homeCategoryFilter = e.target.value;
-      renderTransactions(true);
-    });
-
-    document.getElementById('closeCustomCatBtn').addEventListener('click', () => document.getElementById('customCatBackdrop').classList.remove('open'));
-    document.getElementById('saveCustomCatBtn').addEventListener('click', () => {
-      const name = document.getElementById('newCatName').value.trim();
-      if (!name) return;
-      const newId = 'cat_' + Date.now();
-      state.categories.push({ id: newId, name, icon: selectedNewIcon });
-      selectedCatId = newId;
-      saveState();
-      populateHomeCategoryFilter();
-      renderCategoryStrip();
-      updateLiveExpenseBudgetBanner();
-      document.getElementById('customCatBackdrop').classList.remove('open');
-    });
-
-    document.getElementById('closeStmtBtn').addEventListener('click', () => document.getElementById('statementBackdrop').classList.remove('open'));
-    ['stmtFromDate', 'stmtToDate', 'stmtSearchInput', 'stmtTypeFilter'].forEach(id => {
-      document.getElementById(id).addEventListener('input', renderStatementTransactions);
-      document.getElementById(id).addEventListener('change', renderStatementTransactions);
-    });
-    document.getElementById('downloadPdfBtn').addEventListener('click', downloadPdfStatement);
-    document.getElementById('allSummaryPdfBtn').addEventListener('click', downloadAllCardsSummaryPdf);
-
-    document.getElementById('settingsBtn').addEventListener('click', () => {
-      triggerHaptic();
-      showSettingsMenuHub();
-      renderSettingsModal();
-      document.getElementById('settingsBackdrop').classList.add('open');
-    });
-    document.getElementById('closeSettingsBtn').addEventListener('click', () => {
-      document.getElementById('settingsBackdrop').classList.remove('open');
-    });
-
-    document.querySelectorAll('#settingsMenuGrid .settings-menu-card[data-open-panel]').forEach(cardBtn => {
-      cardBtn.addEventListener('click', () => {
-        const panelId = cardBtn.getAttribute('data-open-panel');
-        openSettingsPanel(panelId);
-      });
-    });
-
-    document.getElementById('backToSettingsMenuBtn').addEventListener('click', () => {
-      triggerHaptic();
-      showSettingsMenuHub();
-    });
-
-    document.getElementById('closeEditDesignBtn').addEventListener('click', () => {
-      document.getElementById('editCardDesignBackdrop').classList.remove('open');
-    });
-    document.getElementById('applyCardDesignBtn').addEventListener('click', () => {
-      const card = state.cards.find(c => c.id === editingDesignCardId);
-      if (card) {
-        card.gradient = tempDesignGrad;
-        card.network = tempDesignNetwork;
-        saveState();
-        renderCards();
-        renderSettingsModal();
-        showToast('Card design updated');
-      }
-      document.getElementById('editCardDesignBackdrop').classList.remove('open');
-    });
-
-    document.getElementById('saveNewCardBtn').addEventListener('click', () => {
-      const name = document.getElementById('newCardName').value.trim();
-      const digits = document.getElementById('newCardDigits').value.trim().slice(0, 4) || '0000';
-      const currency = document.getElementById('newCardCurrency').value;
-      const balance = parseFloat(document.getElementById('newCardBalance').value) || 0;
-      if (!name) return;
-
-      state.cards.push({
-        id: 'card_' + Date.now(),
-        name,
-        digits,
-        currency,
-        balance,
-        gradient: selectedGradient,
-        network: selectedNetwork
-      });
-      document.getElementById('newCardName').value = '';
-      document.getElementById('newCardDigits').value = '';
-      document.getElementById('newCardBalance').value = '';
-      saveState();
-      refreshAll(true);
-      renderSettingsModal();
-      showToast('Card added');
-    });
-
-    document.getElementById('copyBackupBtn').addEventListener('click', async () => {
-      const rawJson = JSON.stringify(state);
-      const encryptedStr = encryptBackupPayload(rawJson);
-      try {
-        await navigator.clipboard.writeText(encryptedStr);
-        showToast('Encrypted backup copied!');
-      } catch (e) {
-        const inputEl = document.getElementById('backupSmallInput');
-        if (inputEl) {
-          inputEl.value = encryptedStr;
-          inputEl.select();
-        }
-        showToast('Encrypted text placed in box');
-      }
-    });
-
-    const backupSmallInput = document.getElementById('backupSmallInput');
-    if (backupSmallInput) {
-      backupSmallInput.addEventListener('input', () => {
-        const val = backupSmallInput.value.trim();
-        if (!val) {
-          clearDecryptedJsonState();
-          return;
-        }
+      document.getElementById('pasteEncryptedBtn').addEventListener('click', async () => {
         try {
-          decryptFromEncryptedInput(val);
-        } catch (e) {
+          let pasted = '';
+          if (navigator.clipboard && navigator.clipboard.readText) {
+            pasted = (await navigator.clipboard.readText()) || '';
+          }
+          if (!pasted.trim()) {
+            pasted = prompt('Paste your encrypted backup text here:') || '';
+          }
+          const cleaned = pasted.trim();
+          if (!cleaned) {
+            showToast('Nothing pasted', true);
+            return;
+          }
+          const inp = document.getElementById('backupSmallInput');
+          if (inp) inp.value = cleaned;
+
+          decryptFromEncryptedInput(cleaned);
+          showToast('Decrypted! Tap JSON to view or Backup Restore');
+        } catch (err) {
           clearDecryptedJsonState();
+          showToast('Could not decrypt pasted text', true);
         }
       });
-    }
 
-    document.getElementById('pasteEncryptedBtn').addEventListener('click', async () => {
-      const inputEl = document.getElementById('backupSmallInput');
-      try {
-        let clipText = '';
-        if (navigator.clipboard && navigator.clipboard.readText) {
-          clipText = await navigator.clipboard.readText();
-        }
-        if (clipText && clipText.trim()) {
-          inputEl.value = clipText.trim();
-        }
-      } catch (e) {}
-
-      try {
-        const parsed = decryptFromEncryptedInput(inputEl.value);
-        if (parsed) {
-          showToast('Encrypted backup decrypted!');
-        } else {
-          showToast('Paste encrypted backup text first', true);
-        }
-      } catch (err) {
-        clearDecryptedJsonState();
-        showToast('Invalid encrypted backup text', true);
-      }
-    });
-
-    document.getElementById('decryptedJsonBtn').addEventListener('click', async () => {
-      if (!currentDecryptedJsonString) return;
-      try {
-        await navigator.clipboard.writeText(currentDecryptedJsonString);
-        showToast('Decrypted JSON copied!');
-      } catch (e) {
+      document.getElementById('decryptedJsonBtn').addEventListener('click', () => {
+        if (!currentDecryptedJsonString) return;
+        const box = document.getElementById('decryptedPreviewBox');
         const area = document.getElementById('decryptedJsonArea');
-        if (area) {
-          area.style.display = 'block';
-          area.select();
+        if (box && area) {
+          box.style.display = 'block';
+          area.value = currentDecryptedJsonString;
+          area.focus();
         }
-        showToast('Decrypted JSON ready');
-      }
-    });
+      });
 
-    document.getElementById('restoreBackupBtn').addEventListener('click', () => {
-      const inputEl = document.getElementById('backupSmallInput');
-      try {
-        const parsed = currentParsedBackupData || decryptFromEncryptedInput(inputEl ? inputEl.value : '');
-        if (!parsed) {
-          showToast('Paste encrypted backup first', true);
-          return;
-        }
-        if (parsed && Array.isArray(parsed.cards) && parsed.cards.length > 0) {
-          if (!parsed.theme) parsed.theme = parsed.darkMode ? 'dark' : 'light';
-          if (!parsed.lang) parsed.lang = 'en';
-          const legacyHide = Boolean(parsed.hideBalances);
-          parsed.hideTotalBalance = parsed.hideTotalBalance !== undefined ? Boolean(parsed.hideTotalBalance) : legacyHide;
-          parsed.hideActivityBalances = parsed.hideActivityBalances !== undefined ? Boolean(parsed.hideActivityBalances) : legacyHide;
-          parsed.pinHash = parsed.pinHash || (parsed.pinCode && parsed.pinCode.length === 4 ? hashSecret(parsed.pinCode) : '');
-          parsed.pinEnabled = Boolean(parsed.pinEnabled && parsed.pinHash);
-          parsed.recoveryHash = parsed.recoveryHash || hashSecret('0000');
-          parsed.budgets = Array.isArray(parsed.budgets) ? parsed.budgets : [];
-          parsed.goals = Array.isArray(parsed.goals) ? parsed.goals : [];
-          delete parsed.pinCode;
+      document.getElementById('restoreBackupBtn').addEventListener('click', () => {
+        try {
+          const rawInput = (document.getElementById('backupSmallInput')?.value || '').trim();
+          let parsed = currentParsedBackupData;
 
-          state = parsed;
+          if (rawInput) {
+            parsed = decryptFromEncryptedInput(rawInput);
+          }
+
+          if (!parsed || !Array.isArray(parsed.cards) || parsed.cards.length === 0) {
+            showToast('Paste a valid encrypted backup first', true);
+            return;
+          }
+
+          const def = getDefaultState();
+          state = {
+            ...def,
+            ...parsed,
+            theme: parsed.theme || (parsed.darkMode ? 'dark' : 'light'),
+            lang: parsed.lang || 'en',
+            hideTotalBalance: parsed.hideTotalBalance !== undefined ? Boolean(parsed.hideTotalBalance) : Boolean(parsed.hideBalances),
+            hideActivityBalances: parsed.hideActivityBalances !== undefined ? Boolean(parsed.hideActivityBalances) : Boolean(parsed.hideBalances),
+            pinEnabled: Boolean(parsed.pinEnabled && parsed.pinHash),
+            pinHash: parsed.pinHash || '',
+            recoveryHash: parsed.recoveryHash || hashSecret('0000'),
+            budgets: Array.isArray(parsed.budgets) ? parsed.budgets : [],
+            goals: Array.isArray(parsed.goals)
+              ? parsed.goals.map(g => ({
+                  ...g,
+                  custody: g.custody === 'cash' ? 'cash' : 'card',
+                  cardReserves: g.cardReserves && typeof g.cardReserves === 'object' ? g.cardReserves : {}
+                }))
+              : []
+          };
+          delete state.pinCode;
           activeCardIndex = 0;
           saveState();
           refreshAll(true);
-          renderSettingsModal();
-          document.getElementById('settingsBackdrop').classList.remove('open');
+          renderSettingsCardsList();
+          renderThemeAndLangGrids();
+          renderSecurityTab();
+          showSettingsMenuHub();
           showToast('Backup restored!');
-        } else {
-          showToast('Invalid backup structure', true);
-        }
-      } catch (e) {
-        showToast('Invalid encrypted backup', true);
-      }
-    });
-
-    document.getElementById('resetWalletBtn').addEventListener('click', () => {
-      const previousSnapshot = JSON.parse(JSON.stringify(state));
-      state = getZeroedWalletState();
-      activeCardIndex = 0;
-      saveState();
-      refreshAll(true);
-      renderSettingsModal();
-      document.getElementById('settingsBackdrop').classList.remove('open');
-      showToast('All balances reset to 0', false, () => {
-        state = previousSnapshot;
-        saveState();
-        refreshAll(true);
-        showToast('Reset undone');
-      });
-    });
-
-    const carousel = document.getElementById('cardsCarousel');
-    carousel.addEventListener('scroll', () => {
-      const cardEls = carousel.querySelectorAll('.wallet-card');
-      if (cardEls.length === 0) return;
-      const center = carousel.scrollLeft + carousel.offsetWidth / 2;
-      let closestIdx = 0;
-      let minDist = Infinity;
-      cardEls.forEach((el, idx) => {
-        const elCenter = el.offsetLeft + el.offsetWidth / 2;
-        const dist = Math.abs(center - elCenter);
-        if (dist < minDist) {
-          minDist = dist;
-          closestIdx = idx;
+        } catch (err) {
+          showToast('Invalid encrypted backup data', true);
         }
       });
-      if (closestIdx !== activeCardIndex) {
-        activeCardIndex = closestIdx;
-        syncActiveCardIndicator();
+
+      document.getElementById('resetWalletBtn').addEventListener('click', () => {
+        if (confirm('Set all card balances to 0 and clear all transactions?')) {
+          state = getZeroedWalletState();
+          activeCardIndex = 0;
+          saveState();
+          refreshAll(true);
+          renderSettingsCardsList();
+          renderSecurityTab();
+          showSettingsMenuHub();
+          showToast('All balances reset to 0!');
+        }
+      });
+
+      document.querySelectorAll('.filter-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          triggerHaptic();
+          document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+          tab.classList.add('active');
+          homeActivityFilter = tab.dataset.filter;
+          renderTransactions(false);
+        });
+      });
+
+      const homeSearchInput = document.getElementById('homeSearchInput');
+      const homeSearchClear = document.getElementById('homeSearchClear');
+      homeSearchInput.addEventListener('input', (e) => {
+        homeSearchQuery = e.target.value || '';
+        homeSearchClear.style.display = homeSearchQuery ? 'flex' : 'none';
         renderTransactions(false);
-        updateLiveExpenseBudgetBanner();
-      }
-    });
+      });
+      homeSearchClear.addEventListener('click', () => {
+        homeSearchQuery = '';
+        homeSearchInput.value = '';
+        homeSearchClear.style.display = 'none';
+        renderTransactions(false);
+      });
 
-    refreshAll(true);
+      document.getElementById('homeCatFilter').addEventListener('change', (e) => {
+        homeCategoryFilter = e.target.value || 'all';
+        renderTransactions(false);
+      });
+
+      const carousel = document.getElementById('cardsCarousel');
+      let scrollTimeout = null;
+      carousel.addEventListener('scroll', () => {
+        clearTimeout(scrollTimeout);
+        scrollTimeout = setTimeout(() => {
+          const cardWidth = carousel.firstElementChild ? carousel.firstElementChild.offsetWidth + 14 : 340;
+          const idx = Math.round(carousel.scrollLeft / cardWidth);
+          if (idx >= 0 && idx < state.cards.length && idx !== activeCardIndex) {
+            activeCardIndex = idx;
+            triggerHaptic();
+            syncActiveCardIndicator();
+            updateLiveExpenseBudgetBanner();
+            if (homeActivityFilter === 'selected') {
+              renderTransactions(false);
+            } else {
+              renderTransactions(false);
+            }
+          }
+        }, 70);
+      }, { passive: true });
+    }
+
+    bindEvents();
+    refreshAll(false);
 
     if (state.pinEnabled && state.pinHash) {
       showPinOverlay('unlock');
