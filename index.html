@@ -35,10 +35,12 @@
       --shadow-sm: 0 2px 10px rgba(17, 24, 39, 0.04);
       --shadow-md: 0 10px 28px rgba(17, 24, 39, 0.08);
       --shadow-lg: 0 20px 48px rgba(17, 24, 39, 0.14);
-      --theme-transition: background-color 0.4s cubic-bezier(0.22, 1, 0.36, 1),
-                          color 0.4s cubic-bezier(0.22, 1, 0.36, 1),
-                          border-color 0.4s cubic-bezier(0.22, 1, 0.36, 1),
-                          box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-spring: cubic-bezier(0.32, 0.72, 0, 1);
+      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+      --theme-transition: background-color 0.36s var(--ease-smooth),
+                          color 0.36s var(--ease-smooth),
+                          border-color 0.36s var(--ease-smooth),
+                          box-shadow 0.36s var(--ease-smooth);
     }
 
     [data-theme="dark"] {
@@ -169,7 +171,7 @@
       max-width: 440px;
       margin: 0 auto;
       padding: calc(44px + env(safe-area-inset-top)) 28px calc(30px + env(safe-area-inset-bottom));
-      transition: opacity 0.25s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), var(--theme-transition);
+      transition: opacity 0.28s var(--ease-smooth), transform 0.34s var(--ease-spring), var(--theme-transition);
     }
 
     .pin-lock-screen.visible {
@@ -178,7 +180,7 @@
 
     .pin-lock-screen.unlocking {
       opacity: 0;
-      transform: scale(1.04);
+      transform: scale(1.05);
       pointer-events: none;
     }
 
@@ -245,12 +247,12 @@
       border-radius: 50%;
       border: 2px solid var(--text-primary);
       background: transparent;
-      transition: transform 0.14s ease, background-color 0.14s ease, border-color 0.14s ease;
+      transition: transform 0.18s var(--ease-spring), background-color 0.18s ease, border-color 0.18s ease;
     }
 
     .pin-dot.filled {
       background: var(--text-primary);
-      transform: scale(1.12);
+      transform: scale(1.14);
     }
 
     .pin-dot.error {
@@ -283,11 +285,11 @@
       box-shadow: var(--shadow-sm);
       touch-action: manipulation;
       user-select: none;
-      transition: transform 0.1s ease, background-color 0.15s ease;
+      transition: transform 0.18s var(--ease-spring), background-color 0.16s ease;
     }
 
     .pin-key:active {
-      transform: scale(0.92);
+      transform: scale(0.9);
       background: var(--bg-subtle);
     }
 
@@ -323,6 +325,7 @@
       font-weight: 700;
       cursor: pointer;
       padding: 4px 8px;
+      transition: opacity 0.15s ease;
     }
 
     .pin-link-btn:active {
@@ -331,8 +334,9 @@
 
     .security-status-card {
       background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
       border-radius: 18px;
-      padding: 16px;
+      padding: 15px 16px;
       margin-bottom: 14px;
       display: flex;
       align-items: center;
@@ -359,7 +363,7 @@
       cursor: pointer;
       inset: 0;
       background-color: var(--text-muted);
-      transition: 0.25s;
+      transition: 0.28s var(--ease-spring);
       border-radius: 999px;
     }
 
@@ -371,8 +375,9 @@
       left: 3px;
       bottom: 3px;
       background-color: #ffffff;
-      transition: 0.25s;
+      transition: 0.28s var(--ease-spring);
       border-radius: 50%;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
     }
 
     .toggle-switch input:checked + .toggle-slider {
@@ -452,11 +457,12 @@
       font-size: 15px;
       box-shadow: var(--shadow-sm);
       touch-action: manipulation;
-      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), var(--theme-transition);
+      flex-shrink: 0;
+      transition: transform 0.22s var(--ease-spring), background-color 0.2s ease, var(--theme-transition);
     }
 
     .icon-btn:active {
-      transform: scale(0.9);
+      transform: scale(0.88);
     }
 
     .hero-section {
@@ -490,11 +496,11 @@
       justify-content: center;
       cursor: pointer;
       touch-action: manipulation;
-      transition: transform 0.15s ease, var(--theme-transition);
+      transition: transform 0.2s var(--ease-spring), var(--theme-transition);
     }
 
     .eye-icon-btn:active {
-      transform: scale(0.9);
+      transform: scale(0.86);
     }
 
     .total-hero-box {
@@ -520,6 +526,7 @@
       font-variant-numeric: tabular-nums;
       line-height: 1.2;
       white-space: nowrap;
+      transition: opacity 0.22s ease;
     }
 
     .total-curr-item.eur { color: var(--text-primary); }
@@ -551,7 +558,7 @@
       border: none;
       cursor: pointer;
       touch-action: manipulation;
-      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), var(--theme-transition);
+      transition: transform 0.2s var(--ease-spring), box-shadow 0.2s ease, opacity 0.2s ease, var(--theme-transition);
     }
 
     .pill-btn:active {
@@ -622,7 +629,7 @@
       cursor: pointer;
       overflow: hidden;
       transform: translateZ(0);
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+      transition: transform 0.28s var(--ease-spring), box-shadow 0.35s var(--ease-smooth);
     }
 
     .wallet-card.light-surface {
@@ -633,7 +640,7 @@
     }
 
     .wallet-card:active {
-      transform: scale(0.975);
+      transform: scale(0.97);
     }
 
     .wallet-card::before {
@@ -790,7 +797,7 @@
       border-radius: 999px;
       background: var(--text-muted);
       opacity: 0.35;
-      transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: all 0.32s var(--ease-spring);
     }
 
     .dot.active {
@@ -848,7 +855,11 @@
       overflow: hidden;
       text-overflow: ellipsis;
       touch-action: manipulation;
-      transition: var(--theme-transition);
+      transition: transform 0.2s var(--ease-spring), background-color 0.2s ease, color 0.2s ease, var(--theme-transition);
+    }
+
+    .filter-tab:active {
+      transform: scale(0.94);
     }
 
     .filter-tab.active {
@@ -967,25 +978,25 @@
       justify-content: space-between;
       box-shadow: var(--shadow-sm);
       cursor: pointer;
-      transition: transform 0.16s ease, var(--theme-transition);
+      transition: transform 0.2s var(--ease-spring), box-shadow 0.2s ease, var(--theme-transition);
     }
 
     .tx-item.tx-enter {
-      animation: slideUpFade 0.28s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+      animation: slideUpFade 0.32s var(--ease-spring) backwards;
     }
 
     .tx-item:active {
-      transform: scale(0.98);
+      transform: scale(0.975);
     }
 
     @keyframes slideUpFade {
       from {
         opacity: 0;
-        transform: translateY(8px);
+        transform: translateY(10px) scale(0.99);
       }
       to {
         opacity: 1;
-        transform: translateY(0);
+        transform: translateY(0) scale(1);
       }
     }
 
@@ -1130,7 +1141,8 @@
       max-width: 440px;
       margin: 0 auto;
       transform: translateY(100%);
-      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.4s ease;
+      opacity: 0.92;
+      transition: transform 0.38s var(--ease-spring), opacity 0.25s ease, background-color 0.36s var(--ease-smooth);
       padding-top: env(safe-area-inset-top);
       padding-bottom: calc(24px + env(safe-area-inset-bottom));
       overflow-y: auto;
@@ -1138,6 +1150,7 @@
 
     .overlay-screen.open {
       transform: translateY(0);
+      opacity: 1;
     }
 
     .overlay-top {
@@ -1186,7 +1199,11 @@
       justify-content: center;
       font-size: 24px;
       box-shadow: var(--shadow-sm);
-      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, var(--theme-transition);
+      transition: transform 0.24s var(--ease-spring), border-color 0.2s ease, background-color 0.2s ease, var(--theme-transition);
+    }
+
+    .cat-item:active .cat-circle {
+      transform: scale(0.92);
     }
 
     .cat-item.selected .cat-circle {
@@ -1218,10 +1235,22 @@
       background: var(--bg-card);
       border: 1px solid var(--border-color);
       box-shadow: var(--shadow-sm);
+      animation: softAppear 0.24s var(--ease-spring);
     }
 
     .live-budget-banner.visible {
       display: block;
+    }
+
+    @keyframes softAppear {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     .transfer-bar {
@@ -1229,6 +1258,7 @@
       flex-direction: column;
       gap: 10px;
       padding: 6px 20px 12px;
+      animation: softAppear 0.24s var(--ease-spring);
     }
 
     .transfer-bar.visible {
@@ -1287,11 +1317,12 @@
       width: 100%;
       max-width: 320px;
       box-shadow: var(--shadow-sm);
-      transition: border-color 0.2s ease, var(--theme-transition);
+      transition: border-color 0.2s ease, transform 0.2s var(--ease-spring), var(--theme-transition);
     }
 
     .native-amount-wrapper:focus-within {
       border-color: var(--emerald);
+      transform: scale(1.01);
     }
 
     .native-sym {
@@ -1326,7 +1357,11 @@
       width: 85%;
       max-width: 290px;
       outline: none;
-      transition: var(--theme-transition);
+      transition: border-color 0.2s ease, var(--theme-transition);
+    }
+
+    .note-input:focus {
+      border-color: var(--emerald);
     }
 
     .presets-row {
@@ -1346,25 +1381,31 @@
       font-weight: 700;
       color: var(--text-primary);
       cursor: pointer;
-      transition: transform 0.14s ease, var(--theme-transition);
+      transition: transform 0.18s var(--ease-spring), background-color 0.16s ease, var(--theme-transition);
     }
 
     .preset-chip:active {
-      transform: scale(0.92);
+      transform: scale(0.9);
+      background: var(--bg-subtle);
     }
 
     .send-cta {
       margin: 10px 20px 20px;
-      height: 54px;
+      min-height: 50px;
+      padding: 12px 18px;
       border-radius: 18px;
       border: none;
       background: var(--accent-dark);
       color: var(--accent-dark-text);
-      font-size: 16px;
+      font-size: 15.5px;
       font-weight: 800;
       cursor: pointer;
       box-shadow: var(--shadow-md);
-      transition: transform 0.16s ease, var(--theme-transition);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.2s var(--ease-spring), opacity 0.2s ease, var(--theme-transition);
     }
 
     .send-cta:active {
@@ -1373,13 +1414,14 @@
 
     .reset-wallet-cta {
       width: 100%;
-      margin-top: 8px;
-      padding: 14px 18px;
-      border-radius: 18px;
-      border: 1px solid rgba(239, 68, 68, 0.35);
-      background: linear-gradient(135deg, rgba(239, 68, 68, 0.16), rgba(220, 38, 38, 0.08));
+      margin-top: 6px;
+      min-height: 48px;
+      padding: 12px 18px;
+      border-radius: 16px;
+      border: 1px solid rgba(239, 68, 68, 0.32);
+      background: linear-gradient(135deg, rgba(239, 68, 68, 0.14), rgba(220, 38, 38, 0.06));
       color: var(--danger);
-      font-size: 14.5px;
+      font-size: 14px;
       font-weight: 800;
       display: flex;
       align-items: center;
@@ -1387,11 +1429,11 @@
       gap: 8px;
       cursor: pointer;
       box-shadow: var(--shadow-sm);
-      transition: transform 0.16s ease, background-color 0.2s ease;
+      transition: transform 0.2s var(--ease-spring), background-color 0.2s ease, color 0.2s ease;
     }
 
     .reset-wallet-cta:active {
-      transform: scale(0.98);
+      transform: scale(0.97);
       background: var(--danger);
       color: #ffffff;
     }
@@ -1399,17 +1441,20 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(8, 10, 15, 0.55);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
+      background: rgba(8, 10, 15, 0.56);
+      backdrop-filter: blur(7px);
+      -webkit-backdrop-filter: blur(7px);
       z-index: 150;
       display: none;
       align-items: flex-end;
       justify-content: center;
+      opacity: 0;
+      transition: opacity 0.25s var(--ease-smooth);
     }
 
     .modal-backdrop.open {
       display: flex;
+      opacity: 1;
     }
 
     .modal-backdrop.elevated {
@@ -1420,18 +1465,31 @@
       width: 100%;
       max-width: 440px;
       background: var(--bg-card);
-      border-radius: 30px 30px 0 0;
-      padding: 24px 22px calc(28px + env(safe-area-inset-bottom));
+      border: 1px solid var(--border-color);
+      border-bottom: none;
+      border-radius: 28px 28px 0 0;
+      padding: 22px 20px calc(26px + env(safe-area-inset-bottom));
       box-shadow: var(--shadow-lg);
-      animation: sheetRise 0.32s cubic-bezier(0.22, 1, 0.36, 1);
-      max-height: 90vh;
+      animation: sheetRise 0.36s var(--ease-spring);
+      max-height: 88dvh;
       overflow-y: auto;
+      scrollbar-width: none;
       transition: var(--theme-transition);
     }
 
+    .bottom-sheet::-webkit-scrollbar {
+      display: none;
+    }
+
     @keyframes sheetRise {
-      from { transform: translateY(100%); }
-      to { transform: translateY(0); }
+      from {
+        transform: translateY(100%);
+        opacity: 0.7;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
     }
 
     .theme-grid {
@@ -1444,13 +1502,13 @@
     .theme-option-card {
       padding: 12px;
       border-radius: 16px;
-      border: 2px solid var(--border-color);
+      border: 1.5px solid var(--border-color);
       background: var(--bg-input);
       display: flex;
       align-items: center;
       gap: 10px;
       cursor: pointer;
-      transition: transform 0.15s ease, border-color 0.2s ease;
+      transition: transform 0.2s var(--ease-spring), border-color 0.2s ease, background-color 0.2s ease;
     }
 
     .theme-option-card.active {
@@ -1459,7 +1517,7 @@
     }
 
     .theme-option-card:active {
-      transform: scale(0.97);
+      transform: scale(0.96);
     }
 
     .theme-preview-dot {
@@ -1478,9 +1536,10 @@
     }
 
     .lang-option-btn {
-      padding: 12px 14px;
+      min-height: 46px;
+      padding: 11px 14px;
       border-radius: 16px;
-      border: 2px solid var(--border-color);
+      border: 1.5px solid var(--border-color);
       background: var(--bg-input);
       color: var(--text-primary);
       font-size: 13.5px;
@@ -1489,7 +1548,11 @@
       align-items: center;
       gap: 8px;
       cursor: pointer;
-      transition: transform 0.15s ease, border-color 0.2s ease;
+      transition: transform 0.2s var(--ease-spring), border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .lang-option-btn:active {
+      transform: scale(0.96);
     }
 
     .lang-option-btn.active {
@@ -1508,12 +1571,13 @@
 
     .action-sheet-btn {
       width: 100%;
-      padding: 14px 16px;
+      min-height: 46px;
+      padding: 12px 16px;
       border-radius: 16px;
       border: 1px solid var(--border-color);
       background: var(--bg-input);
       color: var(--text-primary);
-      font-size: 14.5px;
+      font-size: 14px;
       font-weight: 700;
       display: flex;
       align-items: center;
@@ -1521,11 +1585,11 @@
       gap: 8px;
       cursor: pointer;
       margin-bottom: 10px;
-      transition: transform 0.14s ease, var(--theme-transition);
+      transition: transform 0.18s var(--ease-spring), var(--theme-transition);
     }
 
     .action-sheet-btn:active {
-      transform: scale(0.98);
+      transform: scale(0.97);
     }
 
     .action-sheet-btn.edit-btn {
@@ -1562,7 +1626,7 @@
       border-radius: 50%;
       border: 3.5px solid var(--bg-subtle);
       border-top-color: var(--emerald);
-      animation: spin 0.75s linear infinite;
+      animation: spin 0.7s linear infinite;
     }
 
     @keyframes spin {
@@ -1578,20 +1642,20 @@
       align-items: center;
       justify-content: center;
       font-size: 30px;
-      transition: all 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: all 0.36s var(--ease-spring);
     }
 
     .ring-avatar.done {
       background: var(--emerald);
       color: #ffffff;
-      transform: scale(1.06);
+      transform: scale(1.08);
       box-shadow: 0 8px 24px rgba(16, 185, 129, 0.4);
     }
 
     .ring-avatar.declined {
       background: var(--danger);
       color: #ffffff;
-      transform: scale(1.06);
+      transform: scale(1.08);
       box-shadow: 0 8px 24px rgba(239, 68, 68, 0.4);
     }
 
@@ -1614,7 +1678,7 @@
       top: 48px;
       left: 50%;
       pointer-events: none;
-      animation: confettiFly 0.75s ease-out forwards;
+      animation: confettiFly 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
     @keyframes confettiFly {
@@ -1627,7 +1691,7 @@
       display: flex;
       flex-direction: column;
       gap: 9px;
-      animation: tabPanelFade 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: tabPanelFade 0.28s var(--ease-spring);
     }
 
     .settings-menu-card {
@@ -1637,20 +1701,20 @@
       justify-content: space-between;
       gap: 12px;
       padding: 13px 15px;
-      border-radius: 20px;
+      border-radius: 18px;
       border: 1px solid var(--border-color);
       background: var(--bg-subtle);
       color: var(--text-primary);
       text-align: left;
       cursor: pointer;
       box-shadow: var(--shadow-sm);
-      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1),
+      transition: transform 0.2s var(--ease-spring),
                   background-color 0.2s ease,
                   border-color 0.2s ease;
     }
 
     .settings-menu-card:active {
-      transform: scale(0.98);
+      transform: scale(0.975);
       background: var(--bg-input);
     }
 
@@ -1662,15 +1726,15 @@
     }
 
     .settings-menu-badge {
-      width: 42px;
-      height: 42px;
-      border-radius: 14px;
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
       background: var(--bg-card);
       border: 1px solid var(--border-color);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 19px;
+      font-size: 18px;
       flex-shrink: 0;
       box-shadow: var(--shadow-sm);
     }
@@ -1695,6 +1759,11 @@
       font-weight: 700;
       color: var(--text-muted);
       flex-shrink: 0;
+      transition: transform 0.2s var(--ease-spring);
+    }
+
+    .settings-menu-card:active .settings-menu-chevron {
+      transform: translateX(3px);
     }
 
     .settings-panel-header {
@@ -1703,7 +1772,7 @@
       justify-content: space-between;
       gap: 10px;
       margin-bottom: 14px;
-      padding-bottom: 10px;
+      padding-bottom: 11px;
       border-bottom: 1px solid var(--border-color);
     }
 
@@ -1711,7 +1780,8 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 7px 12px;
+      height: 36px;
+      padding: 0 13px;
       border-radius: 999px;
       border: 1px solid var(--border-color);
       background: var(--bg-subtle);
@@ -1719,31 +1789,84 @@
       font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
-      transition: transform 0.14s ease;
+      flex-shrink: 0;
+      transition: transform 0.18s var(--ease-spring), background-color 0.16s ease;
     }
 
     .settings-back-btn:active {
-      transform: scale(0.95);
+      transform: scale(0.94);
+      background: var(--bg-input);
     }
 
     .settings-active-section-title {
       font-size: 15px;
       font-weight: 800;
+      text-align: right;
     }
 
     .settings-tab-panel {
-      animation: tabPanelFade 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: tabPanelFade 0.28s var(--ease-spring);
     }
 
     @keyframes tabPanelFade {
       from {
         opacity: 0;
-        transform: translateY(6px);
+        transform: translateY(8px) scale(0.99);
       }
       to {
         opacity: 1;
-        transform: translateY(0);
+        transform: translateY(0) scale(1);
       }
+    }
+
+    /* Aligned Settings Builder Card & Controls */
+    .settings-builder-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      padding: 14px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .settings-builder-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .aligned-grid-2 {
+      display: grid;
+      grid-template-columns: 112px minmax(0, 1fr);
+      gap: 10px;
+      align-items: center;
+    }
+
+    .aligned-grid-2.even {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .aligned-grid-3 {
+      display: grid;
+      grid-template-columns: 112px minmax(0, 1fr) 92px;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .aligned-grid-3.goal-create-row {
+      grid-template-columns: 116px 96px minmax(0, 1fr);
+    }
+
+    .settings-submit-btn {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 16px;
+      border-radius: 14px;
+      font-size: 13.5px;
+      font-weight: 800;
     }
 
     /* Budget & Goals Styles */
@@ -1751,10 +1874,11 @@
       background: var(--bg-subtle);
       border: 1px solid var(--border-color);
       border-radius: 16px;
-      padding: 12px;
+      padding: 12px 14px;
       display: flex;
       flex-direction: column;
       gap: 7px;
+      animation: softAppear 0.24s var(--ease-spring);
     }
 
     .budget-progress-track {
@@ -1769,7 +1893,7 @@
     .budget-progress-fill {
       height: 100%;
       border-radius: 999px;
-      transition: width 0.35s ease;
+      transition: width 0.45s var(--ease-spring), background-color 0.25s ease;
     }
 
     .goal-card {
@@ -1779,7 +1903,8 @@
       padding: 14px;
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 10px;
+      animation: softAppear 0.24s var(--ease-spring);
     }
 
     .goal-custody-pill {
@@ -1798,12 +1923,12 @@
     .goal-action-box {
       background: var(--bg-input);
       border: 1px solid var(--border-color);
-      border-radius: 14px;
-      padding: 11px;
-      margin-top: 4px;
+      border-radius: 15px;
+      padding: 12px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 9px;
+      animation: softAppear 0.24s var(--ease-spring);
     }
 
     .goal-lock-notice {
@@ -1812,7 +1937,7 @@
       color: var(--danger);
       background: var(--danger-bg);
       padding: 8px 10px;
-      border-radius: 10px;
+      border-radius: 11px;
       line-height: 1.4;
     }
 
@@ -1821,8 +1946,8 @@
       font-weight: 700;
       color: var(--blue);
       background: var(--blue-bg);
-      padding: 7px 10px;
-      border-radius: 10px;
+      padding: 8px 10px;
+      border-radius: 11px;
       line-height: 1.35;
     }
 
@@ -1830,8 +1955,8 @@
     .analytics-controls-card {
       background: var(--bg-subtle);
       border: 1px solid var(--border-color);
-      border-radius: 18px;
-      padding: 12px;
+      border-radius: 20px;
+      padding: 13px;
       margin-bottom: 12px;
       display: flex;
       flex-direction: column;
@@ -1841,7 +1966,7 @@
     .seg-pill-group {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 6px;
+      gap: 5px;
       background: var(--bg-input);
       padding: 4px;
       border-radius: 14px;
@@ -1853,6 +1978,7 @@
     }
 
     .seg-pill-btn {
+      min-height: 36px;
       padding: 7px 8px;
       border-radius: 10px;
       border: none;
@@ -1861,8 +1987,15 @@
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
-      transition: all 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.16s var(--ease-spring), background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
       white-space: nowrap;
+    }
+
+    .seg-pill-btn:active {
+      transform: scale(0.95);
     }
 
     .seg-pill-btn.active {
@@ -1905,7 +2038,7 @@
     .visual-chart-card {
       background: var(--bg-subtle);
       border: 1px solid var(--border-color);
-      border-radius: 18px;
+      border-radius: 20px;
       padding: 14px;
       margin-bottom: 12px;
     }
@@ -1959,7 +2092,7 @@
     .bar-fill {
       height: 100%;
       border-radius: 999px;
-      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: width 0.45s var(--ease-spring);
       min-width: 4px;
     }
 
@@ -2119,14 +2252,21 @@
 
     .form-input, .form-select, .form-textarea {
       width: 100%;
-      padding: 11px 13px;
+      min-height: 44px;
+      padding: 10px 12px;
       border-radius: 14px;
       border: 1px solid var(--border-color);
       background: var(--bg-input);
       color: var(--text-primary);
-      font-size: 14px;
+      font-size: 13.5px;
+      font-weight: 600;
       outline: none;
-      transition: var(--theme-transition);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, var(--theme-transition);
+    }
+
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: var(--emerald);
+      box-shadow: 0 0 0 3px var(--emerald-bg);
     }
 
     .form-row {
@@ -2145,9 +2285,11 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      padding: 10px 12px;
-      background: var(--bg-input);
-      border-radius: 14px;
+      padding: 11px 13px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      transition: transform 0.18s var(--ease-spring), var(--theme-transition);
     }
 
     .settings-card-info {
@@ -2163,9 +2305,9 @@
     }
 
     .order-btn {
-      width: 28px;
-      height: 28px;
-      border-radius: 9px;
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
       border: 1px solid var(--border-color);
       background: var(--bg-card);
       color: var(--text-primary);
@@ -2175,6 +2317,11 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
+      transition: transform 0.16s var(--ease-spring);
+    }
+
+    .order-btn:active:not(:disabled) {
+      transform: scale(0.88);
     }
 
     .order-btn:disabled {
@@ -2183,14 +2330,23 @@
     }
 
     .design-edit-btn {
-      padding: 5px 9px;
-      border-radius: 9px;
+      height: 30px;
+      padding: 0 10px;
+      border-radius: 10px;
       border: none;
       background: var(--blue-bg);
       color: var(--blue);
       font-size: 11.5px;
       font-weight: 700;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.16s var(--ease-spring);
+    }
+
+    .design-edit-btn:active {
+      transform: scale(0.92);
     }
 
     .color-swatches {
@@ -2207,12 +2363,16 @@
       border: 2px solid transparent;
       position: relative;
       box-shadow: 0 4px 10px rgba(0,0,0,0.15);
-      transition: transform 0.15s ease;
+      transition: transform 0.2s var(--ease-spring), border-color 0.2s ease;
+    }
+
+    .swatch:active {
+      transform: scale(0.92);
     }
 
     .swatch.active {
       border-color: var(--text-primary);
-      transform: scale(1.08);
+      transform: scale(1.06);
     }
 
     .icon-grid {
@@ -2234,7 +2394,11 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: transform 0.15s ease, var(--theme-transition);
+      transition: transform 0.18s var(--ease-spring), var(--theme-transition);
+    }
+
+    .icon-choice:active {
+      transform: scale(0.9);
     }
 
     .icon-choice.active {
@@ -2247,7 +2411,7 @@
       position: fixed;
       bottom: calc(24px + env(safe-area-inset-bottom));
       left: 50%;
-      transform: translateX(-50%) translateY(100px);
+      transform: translateX(-50%) translateY(110px) scale(0.95);
       background: var(--accent-dark);
       color: var(--accent-dark-text);
       padding: 10px 18px;
@@ -2259,11 +2423,11 @@
       gap: 12px;
       box-shadow: var(--shadow-lg);
       z-index: 250;
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.34s var(--ease-spring);
     }
 
     .toast.show {
-      transform: translateX(-50%) translateY(0);
+      transform: translateX(-50%) translateY(0) scale(1);
     }
 
     .toast.error {
@@ -2658,10 +2822,10 @@
 
           <!-- Category Budgets Sub-Section (Strictly Per-Currency) -->
           <div id="budgetsSubPanel">
-            <div style="background:var(--bg-subtle);padding:13px;border-radius:18px;margin-bottom:12px;">
-              <div style="font-size:13.5px;font-weight:800;margin-bottom:8px;" data-i18n="setBudgetTitle">Set Monthly Category Budget</div>
-              <div class="form-row form-group" style="gap:8px;margin-bottom:8px;">
-                <select class="form-select" id="budgetCurrencySelect" style="max-width:112px;font-size:13px;padding:9px 10px;">
+            <div class="settings-builder-card">
+              <div class="settings-builder-title" data-i18n="setBudgetTitle">Set Monthly Category Budget</div>
+              <div class="aligned-grid-2">
+                <select class="form-select" id="budgetCurrencySelect">
                   <option value="EUR">EUR (€)</option>
                   <option value="BDT">BDT (৳)</option>
                   <option value="USD">USD ($)</option>
@@ -2669,13 +2833,13 @@
                   <option value="JPY">JPY (¥)</option>
                   <option value="CHF">CHF</option>
                 </select>
-                <input type="month" class="form-input" id="budgetMonthInput" style="font-size:13px;padding:9px 10px;" />
+                <input type="month" class="form-input" id="budgetMonthInput" />
               </div>
-              <div class="form-row form-group" style="gap:8px;margin-bottom:10px;">
-                <select class="form-select" id="budgetCategorySelect" style="font-size:13px;padding:9px 10px;"></select>
-                <input type="number" step="any" class="form-input" id="budgetLimitInput" placeholder="Budget limit" style="max-width:130px;font-size:13px;padding:9px 10px;" />
+              <div class="aligned-grid-2">
+                <select class="form-select" id="budgetCategorySelect"></select>
+                <input type="number" step="any" class="form-input" id="budgetLimitInput" placeholder="Budget limit" />
               </div>
-              <button type="button" class="pill-btn pill-add" style="width:100%;padding:10px 14px;" id="saveBudgetLimitBtn" data-i18n="saveBudgetBtn">Save Category Budget</button>
+              <button type="button" class="pill-btn pill-add settings-submit-btn" id="saveBudgetLimitBtn" data-i18n="saveBudgetBtn">Save Category Budget</button>
             </div>
 
             <div style="font-size:12.5px;font-weight:800;color:var(--text-secondary);margin-bottom:8px;" id="budgetListHeading">Active Budgets</div>
@@ -2684,17 +2848,15 @@
 
           <!-- Savings Goals Sub-Section (Fixed Target/Vault Card + Warning + Reason + PIN on Release) -->
           <div id="goalsSubPanel" style="display:none;">
-            <div style="background:var(--bg-subtle);padding:13px;border-radius:18px;margin-bottom:12px;">
-              <div style="font-size:13.5px;font-weight:800;margin-bottom:8px;" data-i18n="createGoalTitle">+ Create Savings Goal</div>
-              <div class="form-group" style="margin-bottom:8px;">
-                <input type="text" class="form-input" id="newGoalNameInput" placeholder="Goal name (e.g., Dhaka Trip, Emergency...)" style="font-size:13px;padding:9px 12px;" />
-              </div>
-              <div class="form-row form-group" style="gap:8px;margin-bottom:8px;">
-                <select class="form-select" id="newGoalCustodySelect" style="max-width:128px;font-size:13px;padding:9px 10px;">
+            <div class="settings-builder-card">
+              <div class="settings-builder-title" data-i18n="createGoalTitle">+ Create Savings Goal</div>
+              <input type="text" class="form-input" id="newGoalNameInput" placeholder="Goal name (e.g., Dhaka Trip, Emergency...)" />
+              <div class="aligned-grid-3 goal-create-row">
+                <select class="form-select" id="newGoalCustodySelect">
                   <option value="vault">🏦 Vault Card</option>
                   <option value="cash">💵 Cash Vault</option>
                 </select>
-                <select class="form-select" id="newGoalCurrencySelect" style="max-width:112px;font-size:13px;padding:9px 10px;">
+                <select class="form-select" id="newGoalCurrencySelect">
                   <option value="EUR">EUR (€)</option>
                   <option value="USD">USD ($)</option>
                   <option value="BDT">BDT (৳)</option>
@@ -2702,13 +2864,13 @@
                   <option value="JPY">JPY (¥)</option>
                   <option value="CHF">CHF</option>
                 </select>
-                <input type="number" step="any" class="form-input" id="newGoalTargetInput" placeholder="Target" style="font-size:13px;padding:9px 10px;" />
+                <input type="number" step="any" class="form-input" id="newGoalTargetInput" placeholder="Target" />
               </div>
-              <div class="form-group" id="newGoalTargetCardRow" style="margin-bottom:10px;">
+              <div id="newGoalTargetCardRow">
                 <label class="form-label" style="margin-bottom:4px;">Fixed Target / Vault Card (All savings go here)</label>
-                <select class="form-select" id="newGoalTargetCardSelect" style="font-size:13px;padding:9px 10px;"></select>
+                <select class="form-select" id="newGoalTargetCardSelect"></select>
               </div>
-              <button type="button" class="pill-btn pill-add" style="width:100%;padding:10px 14px;" id="createGoalBtn" data-i18n="saveGoalBtn">Save Goal</button>
+              <button type="button" class="pill-btn pill-add settings-submit-btn" id="createGoalBtn" data-i18n="saveGoalBtn">Save Goal</button>
             </div>
 
             <div id="goalsListContainer" style="display:flex;flex-direction:column;gap:10px;"></div>
@@ -2717,14 +2879,12 @@
 
         <!-- 1. My Cards Panel -->
         <div id="cardsTab" class="settings-tab-panel" style="display:none;">
-          <div id="settingsCardsList" style="display:flex;flex-direction:column;gap:8px;margin-bottom:16px;"></div>
+          <div id="settingsCardsList" style="display:flex;flex-direction:column;gap:8px;margin-bottom:14px;"></div>
 
-          <div style="background:var(--bg-subtle);padding:14px;border-radius:18px;">
-            <div style="font-size:14px;font-weight:800;margin-bottom:10px;" data-i18n="addNewCardTitle">+ Add New Card</div>
-            <div class="form-group">
-              <input type="text" class="form-input" id="newCardName" placeholder="Card Name (e.g. UniCredit, Postepay...)" />
-            </div>
-            <div class="form-row form-group">
+          <div class="settings-builder-card">
+            <div class="settings-builder-title" data-i18n="addNewCardTitle">+ Add New Card</div>
+            <input type="text" class="form-input" id="newCardName" placeholder="Card Name (e.g. UniCredit, Postepay...)" />
+            <div class="aligned-grid-2 even">
               <input type="text" class="form-input" id="newCardDigits" maxlength="4" placeholder="Last 4 digits (4568)" />
               <select class="form-select" id="newCardCurrency">
                 <option value="EUR" selected>EUR (€) — Euro</option>
@@ -2735,14 +2895,12 @@
                 <option value="CHF">CHF — Swiss Franc</option>
               </select>
             </div>
-            <div class="form-group">
+            <div>
               <label class="form-label" data-i18n="pickDesign">Pick Premium Material Design</label>
               <div class="color-swatches" id="cardColorSwatches"></div>
             </div>
-            <div class="form-row form-group" style="align-items:center;margin-top:14px;">
-              <input type="number" class="form-input" id="newCardBalance" placeholder="Initial Balance (0)" step="any" />
-            </div>
-            <button class="send-cta" style="width:100%;margin:6px 0 0;" id="saveNewCardBtn" data-i18n="saveCardBtn">Save Card</button>
+            <input type="number" class="form-input" id="newCardBalance" placeholder="Initial Balance (0)" step="any" />
+            <button type="button" class="pill-btn pill-add settings-submit-btn" id="saveNewCardBtn" data-i18n="saveCardBtn">Save Card</button>
           </div>
         </div>
 
@@ -2752,11 +2910,11 @@
             <div class="form-row" style="gap:8px;">
               <div style="flex:1;min-width:0;">
                 <label class="form-label" data-i18n="analyticsCardLabel">Card Scope</label>
-                <select class="form-select" id="analyticsCardSelect" style="padding:8px 10px;font-size:12.5px;"></select>
+                <select class="form-select" id="analyticsCardSelect"></select>
               </div>
-              <div id="analyticsCurrencyWrap" style="flex:0 0 118px;min-width:0;">
+              <div id="analyticsCurrencyWrap" style="flex:0 0 116px;min-width:0;">
                 <label class="form-label" data-i18n="analyticsCurrencyLabel">Currency</label>
-                <select class="form-select" id="analyticsCurrencySelect" style="padding:8px 10px;font-size:12.5px;"></select>
+                <select class="form-select" id="analyticsCurrencySelect"></select>
               </div>
             </div>
 
@@ -2770,11 +2928,11 @@
               </div>
               <div id="analyticsMonthPickerRow" style="flex:1;min-width:0;">
                 <label class="form-label" data-i18n="selectMonthLabel">Month</label>
-                <input type="month" class="form-input" id="analyticsMonthInput" style="padding:8px 10px;font-size:12.5px;" />
+                <input type="month" class="form-input" id="analyticsMonthInput" />
               </div>
               <div id="analyticsDayPickerRow" style="display:none;flex:1;min-width:0;">
                 <label class="form-label" data-i18n="selectDateLabel">Date</label>
-                <input type="date" class="form-input" id="analyticsDateInput" style="padding:8px 10px;font-size:12.5px;" />
+                <input type="date" class="form-input" id="analyticsDateInput" />
               </div>
             </div>
 
@@ -2835,7 +2993,7 @@
             <label class="form-label" data-i18n="chooseTheme">Choose App Theme</label>
             <div class="theme-grid" id="settingsThemeGrid"></div>
           </div>
-          <div class="form-group">
+          <div class="form-group" style="margin-bottom:0;">
             <label class="form-label" data-i18n="chooseLang">Choose Language</label>
             <div class="lang-grid" id="settingsLangGrid"></div>
           </div>
@@ -2855,52 +3013,48 @@
           </div>
 
           <div id="pinConfiguredControls" style="display:none;">
-            <div class="form-group" style="background:var(--bg-subtle);padding:14px;border-radius:16px;">
-              <label class="form-label" data-i18n="recoveryKeyLabel">Secret Recovery Code (Only if you forget PIN)</label>
+            <div class="settings-builder-card">
+              <label class="form-label" style="margin-bottom:0;" data-i18n="recoveryKeyLabel">Secret Recovery Code (Only if you forget PIN)</label>
               <div class="form-row">
                 <input type="text" class="form-input" id="recoveryKeyInput" placeholder="e.g. my-secret-99" />
-                <button class="pill-btn pill-add" style="padding:10px 14px;font-size:12px;" id="saveRecoveryKeyBtn" data-i18n="saveKeyBtn">Save</button>
+                <button type="button" class="pill-btn pill-add" style="min-height:44px;padding:0 16px;font-size:12.5px;flex-shrink:0;" id="saveRecoveryKeyBtn" data-i18n="saveKeyBtn">Save</button>
               </div>
-              <div style="font-size:11px;color:var(--text-secondary);margin-top:6px;" data-i18n="recoveryKeyHint">Anyone without this recovery code cannot bypass the PIN lock.</div>
+              <div style="font-size:11px;color:var(--text-secondary);" data-i18n="recoveryKeyHint">Anyone without this recovery code cannot bypass the PIN lock.</div>
             </div>
-            <button class="action-sheet-btn" id="changePinBtn" data-i18n="changePinBtn">🔑 Change 4-Digit PIN</button>
-            <button class="action-sheet-btn" id="lockNowBtn" data-i18n="lockNowBtn">🔒 Lock App Now</button>
+            <button type="button" class="action-sheet-btn" id="changePinBtn" data-i18n="changePinBtn">🔑 Change 4-Digit PIN</button>
+            <button type="button" class="action-sheet-btn" style="margin-bottom:0;" id="lockNowBtn" data-i18n="lockNowBtn">🔒 Lock App Now</button>
           </div>
         </div>
 
         <!-- 5. Backup & All PDF Panel -->
         <div id="backupTab" class="settings-tab-panel" style="display:none;">
-          <div class="form-group">
-            <label class="form-label" data-i18n="allReportLabel">Full Wallet Statement (All Cards)</label>
+          <div class="settings-builder-card">
+            <label class="form-label" style="margin-bottom:0;" data-i18n="allReportLabel">Full Wallet Statement (All Cards)</label>
             <button type="button" class="action-sheet-btn" style="margin-bottom:0;background:var(--blue-bg);color:var(--blue);border-color:transparent;" id="allSummaryPdfBtn" data-i18n="downloadAllPdfBtn">
               📄 Download All Cards Summary PDF
             </button>
           </div>
 
-          <hr style="border:none;border-top:1px solid var(--border-color);margin:16px 0;" />
-
-          <div class="form-group">
-            <label class="form-label" data-i18n="copyBackupLabel">1. Encrypted Backup</label>
-            <button class="send-cta" style="width:100%;margin:4px 0 0;height:46px;font-size:14px;" id="copyBackupBtn" data-i18n="copyBackupBtn">🔐 Copy Encrypted Backup</button>
+          <div class="settings-builder-card">
+            <label class="form-label" style="margin-bottom:0;" data-i18n="copyBackupLabel">1. Encrypted Backup</label>
+            <button type="button" class="pill-btn pill-add settings-submit-btn" id="copyBackupBtn" data-i18n="copyBackupBtn">🔐 Copy Encrypted Backup</button>
           </div>
 
-          <hr style="border:none;border-top:1px solid var(--border-color);margin:16px 0;" />
-
-          <div class="form-group">
-            <label class="form-label">2. Paste Encrypted Backup & Decrypt</label>
+          <div class="settings-builder-card">
+            <label class="form-label" style="margin-bottom:0;">2. Paste Encrypted Backup & Decrypt</label>
             <div style="display:flex;gap:8px;align-items:center;">
               <input
                 type="text"
                 class="form-input"
                 id="backupSmallInput"
                 placeholder="Encrypted text will paste here..."
-                style="flex:1;min-width:0;padding:10px 12px;font-size:13px;"
+                style="flex:1;min-width:0;"
               />
               <button
                 type="button"
                 class="pill-btn pill-add"
                 id="pasteEncryptedBtn"
-                style="padding:10px 14px;font-size:12.5px;flex-shrink:0;"
+                style="min-height:44px;padding:0 14px;font-size:12.5px;flex-shrink:0;"
               >
                 Paste
               </button>
@@ -2908,13 +3062,13 @@
                 type="button"
                 class="pill-btn"
                 id="decryptedJsonBtn"
-                style="display:none;padding:10px 14px;font-size:12.5px;flex-shrink:0;background:var(--blue);color:#fff;"
+                style="display:none;min-height:44px;padding:0 14px;font-size:12.5px;flex-shrink:0;background:var(--blue);color:#fff;"
               >
                 JSON
               </button>
             </div>
 
-            <div id="decryptedPreviewBox" style="display:none;margin-top:10px;">
+            <div id="decryptedPreviewBox" style="display:none;">
               <label class="form-label" style="margin-bottom:4px;">Decrypted JSON Preview</label>
               <textarea
                 class="form-textarea"
@@ -2927,19 +3081,17 @@
 
             <button
               type="button"
-              class="send-cta"
-              style="width:100%;margin:10px 0 0;height:46px;font-size:14px;background:var(--emerald);color:#fff;"
+              class="pill-btn settings-submit-btn"
+              style="background:var(--emerald);color:#fff;"
               id="restoreBackupBtn"
             >
               🔓 Backup Restore
             </button>
           </div>
 
-          <hr style="border:none;border-top:1px solid var(--border-color);margin:16px 0;" />
-
-          <div class="form-group" style="margin-bottom:0;">
-            <label class="form-label" style="color:var(--danger);" data-i18n="dangerZone">Danger Zone</label>
-            <button class="reset-wallet-cta" id="resetWalletBtn" data-i18n="resetWalletBtn">♻️ Reset All Balances to 0</button>
+          <div class="settings-builder-card" style="margin-bottom:0;">
+            <label class="form-label" style="margin-bottom:0;color:var(--danger);" data-i18n="dangerZone">Danger Zone</label>
+            <button type="button" class="reset-wallet-cta" id="resetWalletBtn" data-i18n="resetWalletBtn">♻️ Reset All Balances to 0</button>
           </div>
         </div>
       </div>
@@ -3704,7 +3856,6 @@
     function reconcileVaultReservesWithCards() {
       if (!Array.isArray(state.cards) || !Array.isArray(state.goals)) return;
 
-      // Ensure each vault goal's reserve never exceeds its target vault card's actual balance
       state.goals.forEach(rawG => {
         if (!rawG || rawG.custody === 'cash') return;
         const cardReserves = rawG.cardReserves && typeof rawG.cardReserves === 'object' ? rawG.cardReserves : {};
@@ -3717,7 +3868,6 @@
         rawG.saved = Object.values(cardReserves).reduce((s, x) => s + (Number(x) || 0), 0);
       });
 
-      // If multiple goals reserve on the same card and exceed card balance, clamp proportionally
       state.cards.forEach(cardObj => {
         const cardBal = Math.max(0, Number(cardObj.balance) || 0);
         const holders = state.goals.filter(
@@ -4012,7 +4162,7 @@
       );
 
       if (matchingBudgets.length === 0) {
-        listEl.innerHTML = `<div style="text-align:center;padding:16px;color:var(--text-secondary);font-size:12.5px;background:var(--bg-subtle);border-radius:16px;">No ${selectedCurr} budgets set for ${formatMonthLabel(selectedMonth)}.</div>`;
+        listEl.innerHTML = `<div style="text-align:center;padding:16px;color:var(--text-secondary);font-size:12.5px;background:var(--bg-subtle);border:1px solid var(--border-color);border-radius:16px;">No ${selectedCurr} budgets set for ${formatMonthLabel(selectedMonth)}.</div>`;
         return;
       }
 
@@ -4070,7 +4220,7 @@
       reconcileVaultReservesWithCards();
       const goals = state.goals || [];
       if (goals.length === 0) {
-        listEl.innerHTML = `<div style="text-align:center;padding:18px;color:var(--text-secondary);font-size:12.5px;background:var(--bg-subtle);border-radius:16px;">No savings goals yet. Create one with a fixed Vault Card!</div>`;
+        listEl.innerHTML = `<div style="text-align:center;padding:18px;color:var(--text-secondary);font-size:12.5px;background:var(--bg-subtle);border:1px solid var(--border-color);border-radius:16px;">No savings goals yet. Create one with a fixed Vault Card!</div>`;
         return;
       }
 
@@ -4114,8 +4264,8 @@
             </div>
 
             <div style="display:flex;gap:8px;">
-              <button type="button" class="pill-btn pill-add" style="flex:1;padding:8px 10px;font-size:12px;" data-goal-op="deposit" data-goal-id="${g.id}">+ Save</button>
-              <button type="button" class="pill-btn pill-expense" style="flex:1;padding:8px 10px;font-size:12px;" data-goal-op="withdraw" data-goal-id="${g.id}">🔒 Use / To Card</button>
+              <button type="button" class="pill-btn pill-add" style="flex:1;min-height:38px;padding:8px 10px;font-size:12px;" data-goal-op="deposit" data-goal-id="${g.id}">+ Save</button>
+              <button type="button" class="pill-btn pill-expense" style="flex:1;min-height:38px;padding:8px 10px;font-size:12px;" data-goal-op="withdraw" data-goal-id="${g.id}">🔒 Use / To Card</button>
             </div>
 
             ${isActionOpen ? `
@@ -4128,7 +4278,7 @@
                     : `Move from ${isVault && vaultCard ? vaultCard.name : g.name} (${g.currency}) ➔ Card`}
                 </div>
                 ${activeGoalActionType === 'deposit' ? `
-                  <select class="form-select" id="goalCardPick_${g.id}" style="font-size:12.5px;padding:8px 10px;">
+                  <select class="form-select" id="goalCardPick_${g.id}">
                     ${sourceCardOptionsHtml}
                   </select>
                   ${isVault && vaultCard ? `
@@ -4140,14 +4290,14 @@
                   </div>
                 `}
                 <div class="form-row" style="gap:8px;">
-                  <input type="number" step="any" class="form-input" id="goalAmtInput_${g.id}" placeholder="Amount" style="font-size:12.5px;padding:8px 10px;" />
-                  <input type="number" step="any" class="form-input" id="goalRateInput_${g.id}" value="1" placeholder="Rate" style="max-width:85px;font-size:12.5px;padding:8px 10px;" />
+                  <input type="number" step="any" class="form-input" id="goalAmtInput_${g.id}" placeholder="Amount" />
+                  <input type="number" step="any" class="form-input" id="goalRateInput_${g.id}" value="1" placeholder="Rate" style="max-width:86px;" />
                 </div>
                 ${activeGoalActionType === 'withdraw' ? `
-                  <input type="text" class="form-input" id="goalReasonInput_${g.id}" placeholder="Reason to move/use savings (required)..." style="font-size:12.5px;padding:8px 10px;" />
+                  <input type="text" class="form-input" id="goalReasonInput_${g.id}" placeholder="Reason to move/use savings (required)..." />
                 ` : ''}
                 <div id="goalRateHint_${g.id}" style="font-size:11px;color:var(--text-secondary);"></div>
-                <button type="button" class="pill-btn ${activeGoalActionType === 'deposit' ? 'pill-add' : 'pill-expense'}" style="width:100%;padding:9px 12px;font-size:12.5px;" data-confirm-goal="${g.id}">
+                <button type="button" class="pill-btn ${activeGoalActionType === 'deposit' ? 'pill-add' : 'pill-expense'} settings-submit-btn" data-confirm-goal="${g.id}">
                   ${activeGoalActionType === 'deposit' ? 'Confirm Savings' : '⚠️ Warning & Verify PIN'}
                 </button>
               </div>
@@ -4549,7 +4699,7 @@
         pinBuffer = '';
         pendingNewPin = '';
         updatePinDotsVisual(false);
-      }, 240);
+      }, 260);
     }
 
     function flashPinError(message) {
@@ -4698,7 +4848,12 @@
     function showSettingsMenuHub() {
       const menuGrid = document.getElementById('settingsMenuGrid');
       const panelWrapper = document.getElementById('settingsActivePanelWrapper');
-      if (menuGrid) menuGrid.style.display = 'flex';
+      if (menuGrid) {
+        menuGrid.style.display = 'flex';
+        menuGrid.classList.remove('settings-menu-grid');
+        void menuGrid.offsetWidth;
+        menuGrid.classList.add('settings-menu-grid');
+      }
       if (panelWrapper) panelWrapper.style.display = 'none';
       ['budgetGoalsTab', 'cardsTab', 'analyticsTab', 'appearanceTab', 'securityTab', 'backupTab'].forEach(id => {
         const el = document.getElementById(id);
@@ -5644,64 +5799,63 @@
       setTimeout(() => {
         const amtInput = document.getElementById('nativeAmountInput');
         if (amtInput) amtInput.focus();
-      }, 300);
+      }, 320);
     }
 
     function updateTransferLiveCalculation() {
       const amount = parseFloat(document.getElementById('nativeAmountInput').value) || 0;
       const fromCard = state.cards[activeCardIndex] || state.cards[0];
       const toCardId = document.getElementById('transferToSelect').value;
-      const toCard = state.cards.find(c => c.id === toCardId) || state.cards.find((c, i) => i !== activeCardIndex);
-      const summaryBox = document.getElementById('transferFxSummary');
-      const fxFieldsContainer = document.getElementById('fxRateFieldsContainer');
-      const chargeModeContainer = document.getElementById('chargeModeContainer');
+      const toCard = state.cards.find(c => c.id === toCardId) || state.cards.find(c => c.id !== fromCard.id);
+      if (!fromCard || !toCard) return;
 
-      const isSameCurrency = toCard && fromCard.currency === toCard.currency;
+      const sameCurrency = fromCard.currency === toCard.currency;
+      const rateInput = document.getElementById('manualRateInput');
+      const rateLabel = document.getElementById('fxRateLabel');
+      const fee = Math.max(0, parseFloat(document.getElementById('manualFeeInput').value) || 0);
+      const chargeMode = document.getElementById('chargeModeSelect').value;
 
-      if (isSameCurrency) {
-        fxFieldsContainer.style.display = 'none';
-        chargeModeContainer.style.display = 'none';
-        const sym = (CURRENCY_META[fromCard.currency] || CURRENCY_META.EUR).symbol;
-        summaryBox.innerHTML = `
-          <div>🔄 <strong>Direct (${fromCard.currency} ➔ ${fromCard.currency}):</strong> ${sym}${amount.toFixed(2)}</div>
-        `;
+      if (sameCurrency) {
+        rateInput.value = '1';
+        rateInput.disabled = true;
+        rateLabel.textContent = `Rate (${fromCard.currency} = ${toCard.currency})`;
       } else {
-        fxFieldsContainer.style.display = 'flex';
-        chargeModeContainer.style.display = 'block';
-
-        const rate = parseFloat(document.getElementById('manualRateInput').value) || 130;
-        const fee = parseFloat(document.getElementById('manualFeeInput').value) || 0;
-        const chargeMode = document.getElementById('chargeModeSelect').value;
-        const toCurr = toCard ? toCard.currency : 'BDT';
-        const toSym = (CURRENCY_META[toCurr] || CURRENCY_META.BDT).symbol;
-        const fromSym = (CURRENCY_META[fromCard.currency] || CURRENCY_META.EUR).symbol;
-
-        document.getElementById('fxRateLabel').textContent = `Rate (1 ${fromCard.currency} = ?)`;
-
-        let netPrincipal = amount;
-        let totalDeducted = amount;
-        let targetReceived = 0;
-
-        if (chargeMode === 'deduct_from_amount') {
-          netPrincipal = Math.max(0, amount - fee);
-          totalDeducted = amount;
-          targetReceived = netPrincipal * rate;
-        } else {
-          netPrincipal = amount;
-          totalDeducted = amount + fee;
-          targetReceived = netPrincipal * rate;
+        rateInput.disabled = false;
+        if (parseFloat(rateInput.value) === 1 || !rateInput.value) {
+          rateInput.value = fromCard.currency === 'EUR' && toCard.currency === 'BDT' ? '130' : '1';
         }
-
-        summaryBox.innerHTML = `
-          <div>💱 <strong>1 ${fromCard.currency} = ${rate} ${toCurr}</strong> • Fee: ${fromSym}${fee.toFixed(2)}</div>
-          <div>💳 Deducted: <strong>${fromSym}${totalDeducted.toFixed(2)}</strong> • Receiver gets: <strong style="color:var(--emerald)">${toSym}${targetReceived.toFixed(2)}</strong></div>
-        `;
+        rateLabel.textContent = `Rate (1 ${fromCard.currency} = ? ${toCard.currency})`;
       }
+
+      const rate = sameCurrency ? 1 : (parseFloat(rateInput.value) || 1);
+      let netAmountToConvert = amount;
+      let totalDeductedFromSource = amount;
+
+      if (chargeMode === 'deduct_from_amount') {
+        netAmountToConvert = Math.max(0, amount - fee);
+        totalDeductedFromSource = amount;
+      } else {
+        netAmountToConvert = amount;
+        totalDeductedFromSource = amount + fee;
+      }
+
+      const convertedReceiverGets = netAmountToConvert * rate;
+      const summaryBox = document.getElementById('transferFxSummary');
+      summaryBox.innerHTML = `
+        <div><strong>${t('totalBalanceLabel')}:</strong> ${formatMoney(totalDeductedFromSource, fromCard.currency, true)} (${fromCard.name})</div>
+        <div><strong>Fee:</strong> ${formatMoney(fee, fromCard.currency, true)} • <strong>Rate:</strong> 1 ${fromCard.currency} = ${rate} ${toCard.currency}</div>
+        <div style="color:var(--emerald);font-weight:800;"><strong>Receiver Gets:</strong> ${formatMoney(convertedReceiverGets, toCard.currency, true)} (${toCard.name})</div>
+      `;
     }
 
     function closeEntryOverlay() {
-      editingTxId = null;
       document.getElementById('entryOverlay').classList.remove('open');
+      editingTxId = null;
+      const banner = document.getElementById('liveBudgetBanner');
+      if (banner) {
+        banner.classList.remove('visible');
+        banner.innerHTML = '';
+      }
     }
 
     function renderCategoryStrip() {
@@ -5710,7 +5864,7 @@
 
       state.categories.forEach(cat => {
         const div = document.createElement('div');
-        div.className = 'cat-item' + (cat.id === selectedCatId ? ' selected' : '');
+        div.className = 'cat-item' + (selectedCatId === cat.id ? ' selected' : '');
         div.innerHTML = `
           <div class="cat-circle">${cat.icon}</div>
           <span class="cat-label">${cat.name}</span>
@@ -5724,87 +5878,59 @@
         strip.appendChild(div);
       });
 
-      const addDiv = document.createElement('div');
-      addDiv.className = 'cat-item';
-      addDiv.innerHTML = `
-        <div class="cat-circle" style="border-style:dashed;border-color:var(--text-muted)">＋</div>
+      const addCustom = document.createElement('div');
+      addCustom.className = 'cat-item';
+      addCustom.innerHTML = `
+        <div class="cat-circle" style="border:1.5px dashed var(--text-muted);font-size:20px;">+</div>
         <span class="cat-label">${t('customLabel')}</span>
       `;
-      addDiv.addEventListener('click', openCustomCatModal);
-      strip.appendChild(addDiv);
+      addCustom.addEventListener('click', () => {
+        renderIconPicker();
+        document.getElementById('customCatBackdrop').classList.add('open');
+      });
+      strip.appendChild(addCustom);
+    }
+
+    function renderIconPicker() {
+      const grid = document.getElementById('iconPickerGrid');
+      grid.innerHTML = '';
+      ICON_LIBRARY.forEach(emoji => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'icon-choice' + (selectedNewIcon === emoji ? ' active' : '');
+        btn.textContent = emoji;
+        btn.addEventListener('click', () => {
+          selectedNewIcon = emoji;
+          renderIconPicker();
+        });
+        grid.appendChild(btn);
+      });
     }
 
     function renderPresets(currency) {
       const row = document.getElementById('presetsRow');
       row.innerHTML = '';
-      const values = currency === 'BDT' ? [500, 1000, 2500, 5000] : [5, 10, 20, 50];
+      const values = currency === 'BDT' ? [500, 1000, 5000, 10000] : [5, 20, 50, 100];
       const sym = (CURRENCY_META[currency] || CURRENCY_META.EUR).symbol;
 
       values.forEach(val => {
-        const chip = document.createElement('button');
-        chip.type = 'button';
-        chip.className = 'preset-chip';
-        chip.textContent = `${sym}${val}`;
-        chip.addEventListener('click', () => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'preset-chip';
+        btn.textContent = `${sym}${val}`;
+        btn.addEventListener('click', () => {
           triggerHaptic();
           document.getElementById('nativeAmountInput').value = val;
-          updateTransferLiveCalculation();
+          if (entryMode === 'transfer') updateTransferLiveCalculation();
           updateLiveExpenseBudgetBanner();
         });
-        row.appendChild(chip);
+        row.appendChild(btn);
       });
     }
 
-    function playConfirmAnimation({ status = 'success', title = '', subtitle = '', icon = '✅', onComplete }) {
-      const backdrop = document.getElementById('confirmBackdrop');
-      const spinner = document.getElementById('confirmSpinner');
-      const avatar = document.getElementById('confirmAvatar');
-      const titleEl = document.getElementById('confirmTitle');
-      const subEl = document.getElementById('confirmSub');
-      const stage = document.getElementById('confirmStage');
-
-      stage.querySelectorAll('.confetti-piece').forEach(c => c.remove());
-      spinner.style.display = 'block';
-      avatar.className = 'ring-avatar';
-      avatar.textContent = icon;
-      titleEl.textContent = title || 'Processing...';
-      subEl.textContent = subtitle || '';
-      backdrop.classList.add('open');
-
-      setTimeout(() => {
-        spinner.style.display = 'none';
-        if (status === 'success') {
-          avatar.classList.add('done');
-          avatar.textContent = '✓';
-          titleEl.textContent = title || t('completed');
-          playApplePaySuccessSound();
-
-          const colors = ['#10b981', '#3b82f6', '#f59e0b', '#ec4899', '#8b5cf6'];
-          for (let i = 0; i < 16; i++) {
-            const piece = document.createElement('div');
-            piece.className = 'confetti-piece';
-            const angle = (Math.PI * 2 * i) / 16;
-            const dist = 46 + Math.random() * 34;
-            piece.style.setProperty('--tx', `${Math.cos(angle) * dist}px`);
-            piece.style.setProperty('--ty', `${Math.sin(angle) * dist - 14}px`);
-            piece.style.background = colors[i % colors.length];
-            stage.appendChild(piece);
-          }
-        } else {
-          avatar.classList.add('declined');
-          avatar.textContent = '✕';
-          titleEl.textContent = title || t('txDeclined');
-        }
-      }, 360);
-
-      setTimeout(() => {
-        backdrop.classList.remove('open');
-        if (typeof onComplete === 'function') onComplete();
-      }, 1050);
-    }
-
-    function handleSubmitTransaction() {
+    function handleTransactionSubmit() {
       ensureAudioContext();
+      reconcileVaultReservesWithCards();
       const amount = parseFloat(document.getElementById('nativeAmountInput').value);
       const note = document.getElementById('entryNoteInput').value.trim();
       const card = state.cards[activeCardIndex] || state.cards[0];
@@ -5813,101 +5939,107 @@
         showToast(t('selectCatFirst'), true);
         return;
       }
-      if (!amount || isNaN(amount) || amount <= 0) {
+      if (isNaN(amount) || amount <= 0) {
         showToast(t('validAmountErr'), true);
         return;
       }
 
-      const catObj = state.categories.find(c => c.id === selectedCatId) || { name: 'Entry', icon: '💳' };
+      const catObj = state.categories.find(c => c.id === selectedCatId) || state.categories[0];
 
       if (editingTxId) {
-        const existingIdx = state.transactions.findIndex(t => t.id === editingTxId);
-        if (existingIdx !== -1) {
-          revertTransactionBalance(state.transactions[existingIdx]);
+        const oldIdx = state.transactions.findIndex(t => t.id === editingTxId);
+        if (oldIdx !== -1) {
+          revertTransactionBalance(state.transactions[oldIdx]);
         }
       }
 
-      let totalToDeduct = amount;
+      let toCardId = null;
       let convertedAmount = amount;
       let transferFee = 0;
       let exchangeRate = 1;
       let chargeMode = 'deduct_from_amount';
-      let toCard = null;
+      let totalDeductedFromSource = amount;
 
-      if (entryMode === 'transfer') {
-        const toCardId = document.getElementById('transferToSelect').value;
-        toCard = state.cards.find(c => c.id === toCardId) || state.cards.find((c, i) => i !== activeCardIndex);
-        if (!toCard) return;
+      if (entryMode === 'transfer' && state.cards.length > 1) {
+        toCardId = document.getElementById('transferToSelect').value;
+        const toCard = state.cards.find(c => c.id === toCardId);
+        transferFee = Math.max(0, parseFloat(document.getElementById('manualFeeInput').value) || 0);
+        chargeMode = document.getElementById('chargeModeSelect').value;
+        const sameCurrency = card.currency === toCard.currency;
+        exchangeRate = sameCurrency ? 1 : (parseFloat(document.getElementById('manualRateInput').value) || 1);
 
-        const isSameCurrency = card.currency === toCard.currency;
-        if (isSameCurrency) {
-          exchangeRate = 1;
-          transferFee = 0;
-          totalToDeduct = amount;
-          convertedAmount = amount;
+        let netToConvert = amount;
+        if (chargeMode === 'deduct_from_amount') {
+          netToConvert = Math.max(0, amount - transferFee);
+          totalDeductedFromSource = amount;
         } else {
-          exchangeRate = parseFloat(document.getElementById('manualRateInput').value) || 130;
-          transferFee = parseFloat(document.getElementById('manualFeeInput').value) || 0;
-          chargeMode = document.getElementById('chargeModeSelect').value;
-
-          if (chargeMode === 'deduct_from_amount') {
-            totalToDeduct = amount;
-            convertedAmount = Math.max(0, amount - transferFee) * exchangeRate;
-          } else {
-            totalToDeduct = amount + transferFee;
-            convertedAmount = amount * exchangeRate;
-          }
+          netToConvert = amount;
+          totalDeductedFromSource = amount + transferFee;
         }
+        convertedAmount = netToConvert * exchangeRate;
       }
 
-      if (entryMode === 'expense' || entryMode === 'transfer') {
-        const freeSpendable = getFreeSpendableBalance(card);
-        if (totalToDeduct > freeSpendable + 1e-9) {
-          if (editingTxId) {
-            const existingIdx = state.transactions.findIndex(t => t.id === editingTxId);
-            if (existingIdx !== -1) {
-              const oldTx = state.transactions[existingIdx];
-              if (oldTx.type === 'add') card.balance = Number(card.balance) + Number(oldTx.amount);
-              else if (oldTx.type === 'expense') card.balance = Math.max(0, Number(card.balance) - Number(oldTx.amount));
-              else if (oldTx.type === 'transfer') {
-                card.balance = Math.max(0, Number(card.balance) - Number(oldTx.totalDeducted ?? oldTx.amount));
-                const oldTo = state.cards.find(c => c.id === oldTx.toCardId);
-                if (oldTo) oldTo.balance = Number(oldTo.balance) + Number(oldTx.convertedAmount);
-              }
-            }
-          }
-          const msg = getReservedAmountOnCard(card.id) > 0
-            ? `${t('vaultLockedErr')} (Free: ${formatMoney(freeSpendable, card.currency, true)})`
-            : t('insufficientBal');
-          playConfirmAnimation({
-            status: 'declined',
-            title: t('txDeclined'),
-            subtitle: msg,
-            icon: '🔒'
-          });
-          return;
+      const freeSpendable = getFreeSpendableBalance(card);
+      const reservedAmt = getReservedAmountOnCard(card.id);
+
+      if (entryMode === 'expense' && Number(card.balance) < amount) {
+        if (editingTxId) {
+          const oldTx = state.transactions.find(t => t.id === editingTxId);
+          if (oldTx) applyTransactionBalanceDirect(oldTx);
         }
+        runConfirmationAnimation(false, card, amount, catObj, t('insufficientBal'), false);
+        return;
+      }
+
+      if (entryMode === 'expense' && reservedAmt > 0 && amount > freeSpendable) {
+        if (editingTxId) {
+          const oldTx = state.transactions.find(t => t.id === editingTxId);
+          if (oldTx) applyTransactionBalanceDirect(oldTx);
+        }
+        runConfirmationAnimation(false, card, amount, catObj, t('vaultLockedErr'), false);
+        return;
+      }
+
+      if (entryMode === 'transfer' && Number(card.balance) < totalDeductedFromSource) {
+        if (editingTxId) {
+          const oldTx = state.transactions.find(t => t.id === editingTxId);
+          if (oldTx) applyTransactionBalanceDirect(oldTx);
+        }
+        runConfirmationAnimation(false, card, totalDeductedFromSource, catObj, t('insufficientBal'), false);
+        return;
+      }
+
+      if (entryMode === 'transfer' && reservedAmt > 0 && totalDeductedFromSource > freeSpendable) {
+        if (editingTxId) {
+          const oldTx = state.transactions.find(t => t.id === editingTxId);
+          if (oldTx) applyTransactionBalanceDirect(oldTx);
+        }
+        runConfirmationAnimation(false, card, totalDeductedFromSource, catObj, t('vaultLockedErr'), false);
+        return;
       }
 
       if (entryMode === 'add') {
         card.balance = Number(card.balance) + amount;
       } else if (entryMode === 'expense') {
-        card.balance = Math.max(0, Number(card.balance) - amount);
-      } else if (entryMode === 'transfer' && toCard) {
-        card.balance = Math.max(0, Number(card.balance) - totalToDeduct);
-        toCard.balance = Number(toCard.balance) + convertedAmount;
+        card.balance = Number(card.balance) - amount;
+      } else if (entryMode === 'transfer') {
+        card.balance = Number(card.balance) - totalDeductedFromSource;
+        const toCard = state.cards.find(c => c.id === toCardId);
+        if (toCard) {
+          toCard.balance = Number(toCard.balance) + convertedAmount;
+        }
       }
 
-      const txPayload = {
+      const txRecord = {
         id: editingTxId || ('tx_' + Date.now()),
         cardId: card.id,
-        toCardId: toCard ? toCard.id : null,
+        toCardId: toCardId,
         sourceAmount: amount,
-        convertedAmount: entryMode === 'transfer' ? convertedAmount : amount,
-        transferFee: entryMode === 'transfer' ? transferFee : 0,
-        exchangeRate: entryMode === 'transfer' ? exchangeRate : 1,
-        chargeMode: entryMode === 'transfer' ? chargeMode : 'deduct_from_amount',
-        totalDeducted: entryMode === 'transfer' ? totalToDeduct : amount,
+        convertedAmount: convertedAmount,
+        transferFee: transferFee,
+        exchangeRate: exchangeRate,
+        chargeMode: chargeMode,
+        totalDeducted: totalDeductedFromSource,
         type: entryMode,
         categoryId: catObj.id,
         categoryName: catObj.name,
@@ -5922,28 +6054,91 @@
 
       if (editingTxId) {
         const idx = state.transactions.findIndex(t => t.id === editingTxId);
-        if (idx !== -1) state.transactions[idx] = txPayload;
+        if (idx !== -1) state.transactions[idx] = txRecord;
       } else {
-        state.transactions.unshift(txPayload);
+        state.transactions.unshift(txRecord);
       }
 
       saveState();
       closeEntryOverlay();
+      runConfirmationAnimation(true, card, entryMode === 'transfer' ? totalDeductedFromSource : amount, catObj, '', Boolean(editingTxId));
+    }
 
-      playConfirmAnimation({
-        status: 'success',
-        title: t('completed'),
-        subtitle: `${catObj.name} • ${formatMoney(amount, card.currency, true)}`,
-        icon: catObj.icon,
-        onComplete: () => {
+    function applyTransactionBalanceDirect(tx) {
+      const card = state.cards.find(c => c.id === tx.cardId);
+      if (!card) return;
+      if (tx.type === 'add') {
+        card.balance = Number(card.balance) + Number(tx.amount);
+      } else if (tx.type === 'expense') {
+        card.balance = Number(card.balance) - Number(tx.amount);
+      } else if (tx.type === 'transfer') {
+        card.balance = Number(card.balance) - Number(tx.totalDeducted ?? tx.amount);
+        const toCard = state.cards.find(c => c.id === tx.toCardId);
+        if (toCard) {
+          toCard.balance = Number(toCard.balance) + Number(tx.convertedAmount);
+        }
+      }
+    }
+
+    function runConfirmationAnimation(success, card, amount, catObj, failReason = '', isEdit = false) {
+      const backdrop = document.getElementById('confirmBackdrop');
+      const spinner = document.getElementById('confirmSpinner');
+      const avatar = document.getElementById('confirmAvatar');
+      const title = document.getElementById('confirmTitle');
+      const sub = document.getElementById('confirmSub');
+      const stage = document.getElementById('confirmStage');
+
+      stage.querySelectorAll('.confetti-piece').forEach(c => c.remove());
+      spinner.style.display = 'block';
+      avatar.className = 'ring-avatar';
+      avatar.textContent = catObj ? catObj.icon : '💸';
+      title.textContent = 'Processing...';
+      sub.textContent = `${card.name} • ${formatMoney(amount, card.currency, true)}`;
+      backdrop.classList.add('open');
+
+      setTimeout(() => {
+        spinner.style.display = 'none';
+        if (success) {
+          playApplePaySuccessSound();
+          avatar.classList.add('done');
+          avatar.textContent = '✓';
+          title.textContent = isEdit ? t('saveChangesBtn') : t('completed');
+          sub.textContent = `${formatMoney(amount, card.currency, true)} • ${card.name}`;
+          triggerHaptic();
+          spawnConfetti(stage);
           refreshAll(true);
+
           const cardEl = document.querySelector(`.wallet-card[data-card-id="${card.id}"]`);
           if (cardEl) {
             cardEl.classList.add('glow-success');
-            setTimeout(() => cardEl.classList.remove('glow-success'), 750);
+            setTimeout(() => cardEl.classList.remove('glow-success'), 950);
           }
+        } else {
+          avatar.classList.add('declined');
+          avatar.textContent = '✕';
+          title.textContent = t('txDeclined');
+          sub.textContent = failReason || t('insufficientBal');
+          triggerHaptic();
         }
-      });
+      }, 420);
+
+      setTimeout(() => {
+        backdrop.classList.remove('open');
+      }, 1150);
+    }
+
+    function spawnConfetti(container) {
+      const colors = ['#10b981', '#3b82f6', '#f59e0b', '#ec4899', '#8b5cf6'];
+      for (let i = 0; i < 16; i++) {
+        const piece = document.createElement('div');
+        piece.className = 'confetti-piece';
+        piece.style.background = colors[i % colors.length];
+        const angle = (Math.PI * 2 * i) / 16;
+        const dist = 45 + Math.random() * 45;
+        piece.style.setProperty('--tx', `${Math.cos(angle) * dist}px`);
+        piece.style.setProperty('--ty', `${Math.sin(angle) * dist - 20}px`);
+        container.appendChild(piece);
+      }
     }
 
     function openStatementModal(cardId) {
@@ -5952,14 +6147,14 @@
       triggerHaptic();
       statementCardId = cardId;
 
-      const now = new Date();
-      const firstDay = new Date(now.getFullYear(), now.getMonth(), 1);
-      document.getElementById('stmtFromDate').value = firstDay.toISOString().split('T')[0];
-      document.getElementById('stmtToDate').value = now.toISOString().split('T')[0];
+      document.getElementById('stmtCardTitle').textContent = `${card.name} (•••• ${card.digits || '4568'})`;
+      document.getElementById('stmtCardBal').textContent = `${t('currentBalance')}: ${formatMoney(card.balance, card.currency, true)}`;
+      document.getElementById('stmtFromDate').value = '';
+      document.getElementById('stmtToDate').value = '';
       document.getElementById('stmtSearchInput').value = '';
       document.getElementById('stmtTypeFilter').value = 'all';
 
-      renderStatementList();
+      renderStatementTransactions();
       document.getElementById('statementBackdrop').classList.add('open');
     }
 
@@ -5969,41 +6164,28 @@
       const searchVal = document.getElementById('stmtSearchInput').value.trim().toLowerCase();
       const typeVal = document.getElementById('stmtTypeFilter').value;
 
-      const fromDate = fromVal ? new Date(fromVal + 'T00:00:00') : null;
-      const toDate = toVal ? new Date(toVal + 'T23:59:59') : null;
-
       return state.transactions.filter(tx => {
-        const isSource = tx.cardId === card.id;
-        const isReceiver = tx.type === 'transfer' && tx.toCardId === card.id;
-        if (!isSource && !isReceiver) return false;
-
+        if (tx.cardId !== card.id && tx.toCardId !== card.id) return false;
         if (typeVal !== 'all' && tx.type !== typeVal) return false;
 
-        const txDate = new Date(tx.date);
-        if (fromDate && txDate < fromDate) return false;
-        if (toDate && txDate > toDate) return false;
+        const txDateObj = new Date(tx.date);
+        const txLocalYmd = getLocalYearMonthDay(txDateObj);
+        if (fromVal && txLocalYmd < fromVal) return false;
+        if (toVal && txLocalYmd > toVal) return false;
 
         if (searchVal) {
-          const catObj = state.categories.find(c => c.id === tx.categoryId);
-          const catName = catObj ? catObj.name : (tx.categoryName || '');
-          const hay = `${catName} ${tx.note || ''} ${tx.amount}`.toLowerCase();
-          if (!hay.includes(searchVal)) return false;
+          const cat = state.categories.find(c => c.id === tx.categoryId);
+          const catName = (cat ? cat.name : (tx.categoryName || '')).toLowerCase();
+          const noteStr = (tx.note || '').toLowerCase();
+          if (!catName.includes(searchVal) && !noteStr.includes(searchVal)) return false;
         }
         return true;
       });
     }
 
-    function renderStatementList() {
+    function renderStatementTransactions() {
       const card = state.cards.find(c => c.id === statementCardId);
       if (!card) return;
-
-      const reservedAmt = getReservedAmountOnCard(card.id);
-      const freeAmt = getFreeSpendableBalance(card);
-      document.getElementById('stmtCardTitle').textContent = `${card.name} (•••• ${card.digits || '4568'})`;
-      document.getElementById('stmtCardBal').textContent = reservedAmt > 0
-        ? `${t('currentBalance')}: ${formatMoney(card.balance, card.currency, true)} (Free: ${formatMoney(freeAmt, card.currency, true)} • Vault: ${formatMoney(reservedAmt, card.currency, true)})`
-        : `${t('currentBalance')}: ${formatMoney(card.balance, card.currency, true)}`;
-
       const list = document.getElementById('stmtTxList');
       list.innerHTML = '';
 
@@ -6014,25 +6196,19 @@
       const catBreakdown = {};
 
       filtered.forEach(tx => {
-        if (tx.type === 'add' && tx.cardId === card.id) {
+        const isIncomingTransfer = tx.type === 'transfer' && tx.toCardId === card.id && tx.cardId !== card.id;
+        if (tx.type === 'add') {
           addedSum += Number(tx.amount) || 0;
-        } else if (tx.type === 'expense' && tx.cardId === card.id) {
-          const val = Number(tx.totalDeducted ?? tx.amount) || 0;
-          expenseSum += val;
-          const catObj = state.categories.find(c => c.id === tx.categoryId);
-          const cname = (catObj && catObj.name) || tx.categoryName || 'Other';
-          const cicon = (catObj && catObj.icon) || tx.icon || '💳';
-          if (!catBreakdown[cname]) catBreakdown[cname] = { name: cname, icon: cicon, amt: 0 };
-          catBreakdown[cname].amt += val;
+        } else if (isIncomingTransfer) {
+          addedSum += Number(tx.convertedAmount) || 0;
+        } else if (tx.type === 'expense') {
+          const expAmt = Number(tx.amount) || 0;
+          expenseSum += expAmt;
+          const cat = state.categories.find(c => c.id === tx.categoryId);
+          const label = `${(cat && cat.icon) || tx.icon || '💳'} ${(cat && cat.name) || tx.categoryName || 'Expense'}`;
+          catBreakdown[label] = (catBreakdown[label] || 0) + expAmt;
         } else if (tx.type === 'transfer') {
-          if (tx.toCardId === card.id && tx.cardId !== card.id) {
-            const toC = state.cards.find(c => c.id === tx.toCardId);
-            if (!toC || toC.currency === card.currency) {
-              addedSum += Number(tx.convertedAmount) || 0;
-            }
-          } else if (tx.cardId === card.id) {
-            expenseSum += Number(tx.totalDeducted ?? tx.amount) || 0;
-          }
+          expenseSum += Number(tx.totalDeducted ?? tx.amount) || 0;
         }
       });
 
@@ -6047,14 +6223,16 @@
         netEl.style.color = netFlow >= 0 ? 'var(--emerald)' : 'var(--danger)';
       }
 
-      const stripEl = document.getElementById('stmtCatStrip');
-      if (stripEl) {
-        const topCats = Object.values(catBreakdown).sort((a, b) => b.amt - a.amt);
-        if (topCats.length === 0) {
-          stripEl.innerHTML = '';
+      const catStripEl = document.getElementById('stmtCatStrip');
+      if (catStripEl) {
+        const catEntries = Object.entries(catBreakdown).sort((a, b) => b[1] - a[1]);
+        if (catEntries.length === 0) {
+          catStripEl.style.display = 'none';
+          catStripEl.innerHTML = '';
         } else {
-          stripEl.innerHTML = topCats.map(c =>
-            `<span class="stmt-cat-chip">${c.icon} ${c.name}: ${formatMoney(c.amt, card.currency, true)}</span>`
+          catStripEl.style.display = 'flex';
+          catStripEl.innerHTML = catEntries.map(([lbl, sum]) =>
+            `<div class="stmt-cat-chip"><span>${lbl}</span><span style="color:var(--danger);">${formatMoney(sum, card.currency, true)}</span></div>`
           ).join('');
         }
       }
@@ -6066,40 +6244,38 @@
 
       filtered.forEach(tx => {
         const cat = state.categories.find(c => c.id === tx.categoryId) || { name: tx.categoryName || 'Entry', icon: tx.icon || '💳' };
-        const dStr = new Date(tx.date).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
-        const item = document.createElement('div');
-        item.className = 'tx-item';
-        item.style.padding = '10px 12px';
+        const dateStr = new Date(tx.date).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+        const row = document.createElement('div');
+        row.className = 'tx-item';
+        row.style.padding = '10px 12px';
 
         let amtLabel = '';
         if (tx.type === 'add') amtLabel = `+${formatMoney(tx.amount, card.currency, true)}`;
         else if (tx.type === 'expense') amtLabel = `−${formatMoney(tx.amount, card.currency, true)}`;
         else {
           const toCard = state.cards.find(c => c.id === tx.toCardId);
-          amtLabel = toCard
-            ? `⇄ ${formatMoney(tx.totalDeducted ?? tx.amount, card.currency, true)} ➔ ${formatMoney(tx.convertedAmount, toCard.currency, true)}`
-            : `⇄ ${formatMoney(tx.amount, card.currency, true)}`;
+          amtLabel = `⇄ ${formatMoney(tx.totalDeducted ?? tx.amount, card.currency, true)}${toCard ? ` ➔ ${formatMoney(tx.convertedAmount, toCard.currency, true)}` : ''}`;
         }
 
-        item.innerHTML = `
+        row.innerHTML = `
           <div class="tx-left">
             <div class="tx-avatar" style="width:36px;height:36px;font-size:17px;">${cat.icon}</div>
             <div class="tx-meta">
-              <div class="tx-cat" style="font-size:13px;">${cat.name}${tx.note ? ` · <span style="font-weight:500;color:var(--text-secondary)">${tx.note}</span>` : ''}</div>
-              <div class="tx-sub">${dStr}</div>
+              <div class="tx-cat" style="font-size:13px;">${cat.name}${tx.note ? ` · ${tx.note}` : ''}</div>
+              <div class="tx-sub">${dateStr}</div>
             </div>
           </div>
           <div class="tx-amount ${tx.type}" style="font-size:13px;">${amtLabel}</div>
         `;
-        item.addEventListener('click', () => {
+        row.addEventListener('click', () => {
           document.getElementById('statementBackdrop').classList.remove('open');
           openTxActionSheet(tx.id);
         });
-        list.appendChild(item);
+        list.appendChild(row);
       });
     }
 
-    function escapeHtmlPdf(str) {
+    function escapeHtml(str) {
       return String(str || '')
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
@@ -6107,250 +6283,295 @@
         .replace(/"/g, '&quot;');
     }
 
-    function openPdfReportWindow(htmlContent) {
-      const printWindow = window.open('', '_blank');
-      if (printWindow) {
-        printWindow.document.write(htmlContent);
-        printWindow.document.close();
-        printWindow.focus();
-        setTimeout(() => {
-          printWindow.print();
-        }, 350);
-      } else {
-        showToast('Please allow pop-ups to save PDF', true);
-      }
+    function formatReportAmount(amount, currencyCode) {
+      const num = Number(amount) || 0;
+      const decimals = currencyCode === 'JPY' || currencyCode === 'BDT' ? 0 : 2;
+      const formattedNum = num.toLocaleString('en-US', {
+        minimumFractionDigits: decimals,
+        maximumFractionDigits: decimals
+      });
+      return `${currencyCode || 'EUR'} ${formattedNum}`;
     }
 
-    function downloadStatementPdf() {
+    function generateStatementPdf() {
       const card = state.cards.find(c => c.id === statementCardId);
       if (!card) return;
-      triggerHaptic();
-
+      const filtered = getFilteredStatementTransactions(card);
       const fromVal = document.getElementById('stmtFromDate').value || 'Beginning';
       const toVal = document.getElementById('stmtToDate').value || 'Today';
-      const filtered = getFilteredStatementTransactions(card);
 
-      let totalIn = 0;
-      let totalOut = 0;
+      let totalAdded = 0;
+      let totalExpense = 0;
 
       const rowsHtml = filtered.map(tx => {
         const cat = state.categories.find(c => c.id === tx.categoryId) || { name: tx.categoryName || 'Entry' };
-        const dStr = new Date(tx.date).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
-        let typeText = 'Expense';
-        let amountText = '';
-
+        const dateStr = new Date(tx.date).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+        let amtText = '';
         if (tx.type === 'add') {
-          typeText = 'Added';
-          const val = Number(tx.amount) || 0;
-          totalIn += val;
-          amountText = `+${formatMoney(val, card.currency, true)}`;
+          const v = Number(tx.amount) || 0;
+          totalAdded += v;
+          amtText = `+${formatReportAmount(v, card.currency)}`;
         } else if (tx.type === 'expense') {
-          typeText = 'Expense';
-          const val = Number(tx.amount) || 0;
-          totalOut += val;
-          amountText = `-${formatMoney(val, card.currency, true)}`;
-        } else if (tx.type === 'transfer') {
-          typeText = 'Transfer';
+          const v = Number(tx.amount) || 0;
+          totalExpense += v;
+          amtText = `-${formatReportAmount(v, card.currency)}`;
+        } else {
+          const v = Number(tx.totalDeducted ?? tx.amount) || 0;
+          totalExpense += v;
           const toCard = state.cards.find(c => c.id === tx.toCardId);
-          if (tx.toCardId === card.id && tx.cardId !== card.id) {
-            const recvVal = Number(tx.convertedAmount) || 0;
-            totalIn += recvVal;
-            amountText = `+${formatMoney(recvVal, card.currency, true)} (from ${tx.sourceAmount} ${tx.currency})`;
-          } else {
-            const dedVal = Number(tx.totalDeducted ?? tx.amount) || 0;
-            totalOut += dedVal;
-            amountText = `-${formatMoney(dedVal, card.currency, true)} -> ${toCard ? formatMoney(tx.convertedAmount, toCard.currency, true) : ''}`;
-          }
+          amtText = `${formatReportAmount(v, card.currency)} -> ${toCard ? formatReportAmount(tx.convertedAmount, toCard.currency) : 'Card'}`;
         }
 
         return `
           <tr>
-            <td>${escapeHtmlPdf(dStr)}</td>
-            <td>${escapeHtmlPdf(typeText)}</td>
-            <td>${escapeHtmlPdf(cat.name)}</td>
-            <td>${escapeHtmlPdf(tx.note || '-')}</td>
-            <td style="text-align:right;font-weight:700;">${escapeHtmlPdf(amountText)}</td>
+            <td>${escapeHtml(dateStr)}</td>
+            <td>${escapeHtml(cat.name)}</td>
+            <td>${escapeHtml(tx.note || '—')}</td>
+            <td style="text-align:right;font-weight:700;">${escapeHtml(amtText)}</td>
           </tr>
         `;
       }).join('');
 
-      const html = `
+      const printHtml = `
         <!DOCTYPE html>
         <html>
         <head>
           <meta charset="UTF-8" />
-          <title>${escapeHtmlPdf(card.name)} Statement</title>
+          <title>${escapeHtml(card.name)} Statement</title>
           <style>
-            body { font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif; padding: 28px; color: #111827; }
-            .header { display: flex; justify-content: space-between; border-bottom: 2px solid #111827; padding-bottom: 14px; margin-bottom: 20px; }
-            .brand { font-size: 22px; font-weight: 800; }
-            .meta { text-align: right; font-size: 13px; color: #4b5563; }
-            .summary { display: flex; gap: 16px; margin-bottom: 22px; }
-            .box { flex: 1; background: #f3f4f6; padding: 14px; border-radius: 10px; }
-            .box-lbl { font-size: 11px; text-transform: uppercase; color: #6b7280; font-weight: 700; }
-            .box-val { font-size: 18px; font-weight: 800; margin-top: 4px; }
+            body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; padding: 28px; color: #111827; }
+            h1 { font-size: 22px; margin-bottom: 4px; }
+            .sub { color: #6b7280; font-size: 13px; margin-bottom: 18px; }
+            .summary-grid { display: flex; gap: 12px; margin-bottom: 20px; }
+            .summary-box { flex: 1; background: #f3f4f6; padding: 12px; border-radius: 10px; }
+            .summary-lbl { font-size: 11px; color: #6b7280; text-transform: uppercase; font-weight: 700; }
+            .summary-val { font-size: 16px; font-weight: 800; margin-top: 4px; }
             table { width: 100%; border-collapse: collapse; font-size: 13px; }
-            th { background: #111827; color: #fff; text-align: left; padding: 10px; }
-            td { border-bottom: 1px solid #e5e7eb; padding: 10px; }
-            .footer { margin-top: 24px; font-size: 11px; color: #6b7280; text-align: center; }
+            th, td { border-bottom: 1px solid #e5e7eb; padding: 10px 8px; text-align: left; }
+            th { background: #f9fafb; font-weight: 700; }
+            @media print { body { padding: 10px; } }
           </style>
         </head>
         <body>
-          <div class="header">
-            <div>
-              <div class="brand">PocketFlow Card Statement</div>
-              <div style="margin-top:4px;font-weight:600;">${escapeHtmlPdf(card.name)} (•••• ${escapeHtmlPdf(card.digits || '4568')}) • ${escapeHtmlPdf(card.currency)}</div>
+          <h1>${escapeHtml(card.name)} (•••• ${escapeHtml(card.digits || '4568')})</h1>
+          <div class="sub">Period: ${escapeHtml(fromVal)} to ${escapeHtml(toVal)} • Currency: ${escapeHtml(card.currency)}</div>
+          <div class="summary-grid">
+            <div class="summary-box">
+              <div class="summary-lbl">Current Balance</div>
+              <div class="summary-val">${escapeHtml(formatReportAmount(card.balance, card.currency))}</div>
             </div>
-            <div class="meta">
-              <div>Period: ${escapeHtmlPdf(fromVal)} to ${escapeHtmlPdf(toVal)}</div>
-              <div>Generated: ${escapeHtmlPdf(new Date().toLocaleDateString('en-GB'))}</div>
+            <div class="summary-box">
+              <div class="summary-lbl">Total Added</div>
+              <div class="summary-val" style="color:#059669;">+${escapeHtml(formatReportAmount(totalAdded, card.currency))}</div>
             </div>
-          </div>
-          <div class="summary">
-            <div class="box"><div class="box-lbl">Current Balance</div><div class="box-val">${escapeHtmlPdf(formatMoney(card.balance, card.currency, true))}</div></div>
-            <div class="box"><div class="box-lbl">Total Added</div><div class="box-val" style="color:#059669;">+${escapeHtmlPdf(formatMoney(totalIn, card.currency, true))}</div></div>
-            <div class="box"><div class="box-lbl">Total Outflow</div><div class="box-val" style="color:#dc2626;">-${escapeHtmlPdf(formatMoney(totalOut, card.currency, true))}</div></div>
+            <div class="summary-box">
+              <div class="summary-lbl">Total Outflow</div>
+              <div class="summary-val" style="color:#dc2626;">-${escapeHtml(formatReportAmount(totalExpense, card.currency))}</div>
+            </div>
           </div>
           <table>
             <thead>
-              <tr><th>Date</th><th>Type</th><th>Category</th><th>Note</th><th style="text-align:right;">Amount</th></tr>
+              <tr>
+                <th>Date</th>
+                <th>Category</th>
+                <th>Note</th>
+                <th style="text-align:right;">Amount</th>
+              </tr>
             </thead>
-            <tbody>${rowsHtml || '<tr><td colspan="5" style="text-align:center;padding:20px;">No transactions in selected range</td></tr>'}</tbody>
+            <tbody>
+              ${rowsHtml || '<tr><td colspan="4" style="text-align:center;color:#6b7280;">No transactions in selected range</td></tr>'}
+            </tbody>
           </table>
-          <div class="footer">PocketFlow Personal Wallet • Local Statement Export</div>
+          <script>window.onload = function() { setTimeout(function() { window.print(); }, 250); };<\/script>
         </body>
         </html>
       `;
 
-      openPdfReportWindow(html);
+      const win = window.open('', '_blank');
+      if (win) {
+        win.document.open();
+        win.document.write(printHtml);
+        win.document.close();
+      } else {
+        showToast('Please allow pop-ups to export PDF', true);
+      }
     }
 
-    function downloadAllCardsSummaryPdf() {
-      triggerHaptic();
-      const cards = state.cards || [];
-      const txs = state.transactions || [];
-
-      const totalsByCurr = {};
-      cards.forEach(c => {
+    function generateAllCardsSummaryPdf() {
+      const generatedAt = new Date().toLocaleString('en-GB');
+      const totalsByCurrency = {};
+      state.cards.forEach(c => {
         const curr = c.currency || 'EUR';
-        totalsByCurr[curr] = (totalsByCurr[curr] || 0) + (Number(c.balance) || 0);
+        totalsByCurrency[curr] = (totalsByCurrency[curr] || 0) + (Number(c.balance) || 0);
       });
-      const totalsSummaryText = Object.entries(totalsByCurr)
-        .map(([curr, val]) => formatMoney(val, curr, true))
-        .join('  •  ') || '€0.00';
 
-      const cardsRowsHtml = cards.map(c => {
-        let cIn = 0;
-        let cOut = 0;
-        txs.forEach(tx => {
-          if (tx.type === 'add' && tx.cardId === c.id) {
-            cIn += Number(tx.amount) || 0;
-          } else if (tx.type === 'expense' && tx.cardId === c.id) {
-            cOut += Number(tx.totalDeducted ?? tx.amount) || 0;
-          } else if (tx.type === 'transfer') {
-            if (tx.cardId === c.id) cOut += Number(tx.totalDeducted ?? tx.amount) || 0;
-            if (tx.toCardId === c.id && tx.cardId !== c.id) {
-              const toC = cards.find(x => x.id === tx.toCardId);
-              if (!toC || toC.currency === c.currency) cIn += Number(tx.convertedAmount) || 0;
-            }
+      const totalBadgesHtml = Object.entries(totalsByCurrency).map(([curr, amt]) => `
+        <div class="summary-box">
+          <div class="summary-lbl">Total ${escapeHtml(curr)}</div>
+          <div class="summary-val">${escapeHtml(formatReportAmount(amt, curr))}</div>
+        </div>
+      `).join('');
+
+      const cardRowsHtml = state.cards.map(c => {
+        let cardAdded = 0;
+        let cardSpent = 0;
+        let txCount = 0;
+
+        state.transactions.forEach(tx => {
+          if (tx.cardId === c.id) {
+            txCount++;
+            if (tx.type === 'add') cardAdded += Number(tx.amount) || 0;
+            if (tx.type === 'expense') cardSpent += Number(tx.amount) || 0;
+            if (tx.type === 'transfer') cardSpent += Number(tx.totalDeducted ?? tx.amount) || 0;
+          } else if (tx.type === 'transfer' && tx.toCardId === c.id) {
+            txCount++;
+            cardAdded += Number(tx.convertedAmount) || 0;
           }
         });
+
         return `
           <tr>
-            <td><strong>${escapeHtmlPdf(c.name)}</strong> (•••• ${escapeHtmlPdf(c.digits || '0000')})</td>
-            <td>${escapeHtmlPdf(c.currency)}</td>
-            <td style="text-align:right;color:#059669;font-weight:700;">+${escapeHtmlPdf(formatMoney(cIn, c.currency, true))}</td>
-            <td style="text-align:right;color:#dc2626;font-weight:700;">-${escapeHtmlPdf(formatMoney(cOut, c.currency, true))}</td>
-            <td style="text-align:right;font-weight:800;">${escapeHtmlPdf(formatMoney(c.balance, c.currency, true))}</td>
+            <td><strong>${escapeHtml(c.name)}</strong> (•••• ${escapeHtml(c.digits || '4568')})</td>
+            <td>${escapeHtml(c.currency)}</td>
+            <td>${txCount}</td>
+            <td style="color:#059669;font-weight:700;">+${escapeHtml(formatReportAmount(cardAdded, c.currency))}</td>
+            <td style="color:#dc2626;font-weight:700;">-${escapeHtml(formatReportAmount(cardSpent, c.currency))}</td>
+            <td style="text-align:right;font-weight:800;">${escapeHtml(formatReportAmount(c.balance, c.currency))}</td>
           </tr>
         `;
       }).join('');
 
-      const recentRowsHtml = txs.slice(0, 60).map(tx => {
-        const srcCard = cards.find(c => c.id === tx.cardId);
-        const curr = tx.currency || (srcCard && srcCard.currency) || 'EUR';
-        const cardLabel = srcCard ? `${srcCard.name} (${curr})` : curr;
-        const cat = state.categories.find(x => x.id === tx.categoryId) || { name: tx.categoryName || 'Entry' };
-        const dStr = new Date(tx.date).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+      const recentTxHtml = state.transactions.slice(0, 40).map(tx => {
+        const srcCard = state.cards.find(c => c.id === tx.cardId);
+        const dstCard = tx.toCardId ? state.cards.find(c => c.id === tx.toCardId) : null;
+        const cat = state.categories.find(c => c.id === tx.categoryId) || { name: tx.categoryName || 'Entry' };
+        const dateStr = new Date(tx.date).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+        const curr = (srcCard && srcCard.currency) || tx.currency || 'EUR';
 
-        let amtStr = '';
-        if (tx.type === 'add') amtStr = `+${formatMoney(tx.amount, curr, true)}`;
-        else if (tx.type === 'expense') amtStr = `-${formatMoney(tx.amount, curr, true)}`;
-        else {
-          const toC = cards.find(c => c.id === tx.toCardId);
-          amtStr = toC
-            ? `⇄ ${formatMoney(tx.totalDeducted ?? tx.amount, curr, true)} -> ${formatMoney(tx.convertedAmount, toC.currency, true)}`
-            : `⇄ ${formatMoney(tx.amount, curr, true)}`;
+        let amtText = '';
+        if (tx.type === 'add') {
+          amtText = `+${formatReportAmount(tx.amount, curr)}`;
+        } else if (tx.type === 'expense') {
+          amtText = `-${formatReportAmount(tx.amount, curr)}`;
+        } else {
+          const outAmt = Number(tx.totalDeducted ?? tx.amount) || 0;
+          amtText = `${formatReportAmount(outAmt, curr)}${dstCard ? ` -> ${formatReportAmount(tx.convertedAmount, dstCard.currency)}` : ''}`;
         }
 
         return `
           <tr>
-            <td>${escapeHtmlPdf(dStr)}</td>
-            <td>${escapeHtmlPdf(cardLabel)}</td>
-            <td>${escapeHtmlPdf(tx.type.toUpperCase())}</td>
-            <td>${escapeHtmlPdf(cat.name)}</td>
-            <td>${escapeHtmlPdf(tx.note || '-')}</td>
-            <td style="text-align:right;font-weight:700;">${escapeHtmlPdf(amtStr)}</td>
+            <td>${escapeHtml(dateStr)}</td>
+            <td>${escapeHtml(srcCard ? srcCard.name : 'Card')}${dstCard ? ` -> ${escapeHtml(dstCard.name)}` : ''}</td>
+            <td>${escapeHtml(cat.name)}</td>
+            <td>${escapeHtml(tx.note || '—')}</td>
+            <td style="text-align:right;font-weight:700;">${escapeHtml(amtText)}</td>
           </tr>
         `;
       }).join('');
 
-      const html = `
+      const printHtml = `
         <!DOCTYPE html>
         <html>
         <head>
           <meta charset="UTF-8" />
-          <title>PocketFlow — All Cards Summary</title>
+          <title>All Cards Summary Report</title>
           <style>
-            body { font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif; padding: 28px; color: #111827; }
-            .header { display: flex; justify-content: space-between; border-bottom: 2px solid #111827; padding-bottom: 14px; margin-bottom: 20px; }
-            .brand { font-size: 22px; font-weight: 800; }
-            .meta { text-align: right; font-size: 12.5px; color: #4b5563; }
-            .total-banner { background: #f3f4f6; padding: 14px 16px; border-radius: 12px; margin-bottom: 20px; }
-            .total-lbl { font-size: 11px; text-transform: uppercase; font-weight: 700; color: #6b7280; }
-            .total-val { font-size: 20px; font-weight: 800; margin-top: 4px; }
-            h3 { font-size: 15px; margin: 18px 0 10px; }
-            table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-bottom: 18px; }
-            th { background: #111827; color: #fff; text-align: left; padding: 9px 10px; }
-            td { border-bottom: 1px solid #e5e7eb; padding: 9px 10px; }
-            .footer { margin-top: 24px; font-size: 11px; color: #6b7280; text-align: center; }
+            body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; padding: 28px; color: #111827; }
+            h1 { font-size: 22px; margin-bottom: 4px; }
+            h2 { font-size: 16px; margin: 22px 0 10px; }
+            .sub { color: #6b7280; font-size: 13px; margin-bottom: 18px; }
+            .summary-grid { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
+            .summary-box { flex: 1; min-width: 150px; background: #f3f4f6; padding: 12px; border-radius: 10px; }
+            .summary-lbl { font-size: 11px; color: #6b7280; text-transform: uppercase; font-weight: 700; }
+            .summary-val { font-size: 16px; font-weight: 800; margin-top: 4px; }
+            table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-bottom: 14px; }
+            th, td { border-bottom: 1px solid #e5e7eb; padding: 9px 7px; text-align: left; }
+            th { background: #f9fafb; font-weight: 700; }
+            @media print { body { padding: 10px; } }
           </style>
         </head>
         <body>
-          <div class="header">
-            <div>
-              <div class="brand">PocketFlow — All Cards Summary</div>
-              <div style="margin-top:4px;font-weight:600;color:#4b5563;">Complete Multi-Card Wallet Report</div>
-            </div>
-            <div class="meta">
-              <div>Cards: ${cards.length} • Transactions: ${txs.length}</div>
-              <div>Generated: ${escapeHtmlPdf(new Date().toLocaleDateString('en-GB'))}</div>
-            </div>
-          </div>
-          <div class="total-banner">
-            <div class="total-lbl">Total Combined Balance Across All Cards</div>
-            <div class="total-val">${escapeHtmlPdf(totalsSummaryText)}</div>
-          </div>
-          <h3>Cards Breakdown</h3>
+          <h1>All Cards Wallet Summary Report</h1>
+          <div class="sub">Generated: ${escapeHtml(generatedAt)} • Total Cards: ${state.cards.length} • Total Transactions: ${state.transactions.length}</div>
+          <div class="summary-grid">${totalBadgesHtml}</div>
+
+          <h2>Cards Overview</h2>
           <table>
             <thead>
-              <tr><th>Card</th><th>Currency</th><th style="text-align:right;">Total In</th><th style="text-align:right;">Total Out</th><th style="text-align:right;">Balance</th></tr>
+              <tr>
+                <th>Card</th>
+                <th>Currency</th>
+                <th>Tx Count</th>
+                <th>Added</th>
+                <th>Outflow</th>
+                <th style="text-align:right;">Balance</th>
+              </tr>
             </thead>
-            <tbody>${cardsRowsHtml || '<tr><td colspan="5">No cards</td></tr>'}</tbody>
+            <tbody>${cardRowsHtml}</tbody>
           </table>
-          <h3>Recent Transactions (Up to 60)</h3>
+
+          <h2>Recent Transactions (Up to 40)</h2>
           <table>
             <thead>
-              <tr><th>Date</th><th>Card</th><th>Type</th><th>Category</th><th>Note</th><th style="text-align:right;">Amount</th></tr>
+              <tr>
+                <th>Date</th>
+                <th>Card / Route</th>
+                <th>Category</th>
+                <th>Note</th>
+                <th style="text-align:right;">Amount</th>
+              </tr>
             </thead>
-            <tbody>${recentRowsHtml || '<tr><td colspan="6" style="text-align:center;">No transactions</td></tr>'}</tbody>
+            <tbody>${recentTxHtml || '<tr><td colspan="5" style="text-align:center;color:#6b7280;">No transactions recorded</td></tr>'}</tbody>
           </table>
-          <div class="footer">PocketFlow Personal Wallet • All Cards Summary PDF</div>
+          <script>window.onload = function() { setTimeout(function() { window.print(); }, 250); };<\/script>
         </body>
         </html>
       `;
 
-      openPdfReportWindow(html);
+      const win = window.open('', '_blank');
+      if (win) {
+        win.document.open();
+        win.document.write(printHtml);
+        win.document.close();
+      } else {
+        showToast('Please allow pop-ups to export PDF', true);
+      }
+    }
+
+    function openSettingsModal() {
+      triggerHaptic();
+      showSettingsMenuHub();
+      renderSettingsCardsList();
+      renderColorSwatches('cardColorSwatches', selectedGradient, (grad, net) => {
+        selectedGradient = grad;
+        selectedNetwork = net;
+      });
+      renderThemeAndLangGrids();
+      renderSecurityTab();
+      document.getElementById('settingsBackdrop').classList.add('open');
+    }
+
+    function moveCardOrder(cardId, direction) {
+      const idx = state.cards.findIndex(c => c.id === cardId);
+      if (idx === -1) return;
+      const targetIdx = idx + direction;
+      if (targetIdx < 0 || targetIdx >= state.cards.length) return;
+
+      const currentActiveCard = state.cards[activeCardIndex];
+      const temp = state.cards[idx];
+      state.cards[idx] = state.cards[targetIdx];
+      state.cards[targetIdx] = temp;
+
+      if (currentActiveCard) {
+        const newActiveIdx = state.cards.findIndex(c => c.id === currentActiveCard.id);
+        if (newActiveIdx !== -1) activeCardIndex = newActiveIdx;
+      }
+
+      saveState();
+      renderCards();
+      renderSettingsCardsList();
+      updateSettingsMenuSubtitles();
+      triggerHaptic();
     }
 
     function openEditCardDesignModal(cardId) {
@@ -6359,115 +6580,54 @@
       triggerHaptic();
       editingDesignCardId = cardId;
       tempDesignGrad = card.gradient || CARD_DESIGNS[0].grad;
-      tempDesignNetwork = card.network || "VISA";
+      tempDesignNetwork = card.network || CARD_DESIGNS[0].defaultNetwork || "VISA";
 
-      document.getElementById('editDesignCardLabel').textContent = `${card.name} (•••• ${card.digits || '0000'}) • ${card.currency}`;
-      renderDesignSwatchGrid('editCardDesignSwatches', tempDesignGrad, (grad, net) => {
+      document.getElementById('editDesignCardLabel').textContent = `${card.name} (•••• ${card.digits || '4568'} • ${card.currency})`;
+      renderColorSwatches('editCardDesignSwatches', tempDesignGrad, (grad, net) => {
         tempDesignGrad = grad;
         tempDesignNetwork = net;
       });
       document.getElementById('editCardDesignBackdrop').classList.add('open');
     }
 
-    function renderDesignSwatchGrid(containerId, activeGrad, onSelect) {
-      const container = document.getElementById(containerId);
-      container.innerHTML = '';
-      CARD_DESIGNS.forEach(d => {
-        const sw = document.createElement('div');
-        sw.className = 'swatch' + (d.grad === activeGrad ? ' active' : '');
-        sw.style.background = d.grad;
-        sw.title = d.name;
-        sw.addEventListener('click', () => {
-          triggerHaptic();
-          container.querySelectorAll('.swatch').forEach(s => s.classList.remove('active'));
-          sw.classList.add('active');
-          onSelect(d.grad, d.defaultNetwork);
-        });
-        container.appendChild(sw);
-      });
-    }
-
-    function openSettingsModal() {
-      triggerHaptic();
-      showSettingsMenuHub();
-      renderSettingsCardsList();
-      renderDesignSwatchGrid('cardColorSwatches', selectedGradient, (grad, net) => {
-        selectedGradient = grad;
-        selectedNetwork = net;
-      });
-      renderThemeAndLangGrids();
-      renderSecurityTab();
-      updateSettingsMenuSubtitles();
-      document.getElementById('settingsBackdrop').classList.add('open');
-    }
-
-    function moveCardInOrder(index, delta) {
-      const targetIndex = index + delta;
-      if (targetIndex < 0 || targetIndex >= state.cards.length) return;
-      triggerHaptic();
-
-      const currentActiveCard = state.cards[activeCardIndex];
-      const temp = state.cards[index];
-      state.cards[index] = state.cards[targetIndex];
-      state.cards[targetIndex] = temp;
-
-      if (currentActiveCard) {
-        const newIdx = state.cards.findIndex(c => c.id === currentActiveCard.id);
-        if (newIdx !== -1) activeCardIndex = newIdx;
-      }
-
-      saveState();
-      renderCards();
-      renderSettingsCardsList();
-      updateSettingsMenuSubtitles();
-    }
-
     function renderSettingsCardsList() {
       const list = document.getElementById('settingsCardsList');
       list.innerHTML = '';
+
       state.cards.forEach((c, idx) => {
+        const designObj = CARD_DESIGNS.find(d => d.grad === c.gradient);
+        const designLabel = designObj ? designObj.name : 'Custom Design';
+        const isFirst = idx === 0;
+        const isLast = idx === state.cards.length - 1;
+
         const row = document.createElement('div');
         row.className = 'settings-card-row';
+        row.innerHTML = `
+          <div class="settings-card-info">
+            <div style="font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${c.name} •••• ${c.digits || '4568'}</div>
+            <div style="font-size:11.5px;color:var(--text-secondary);">${c.currency} • ${formatMoney(c.balance, c.currency, true)} • ${designLabel}</div>
+          </div>
+          <div class="settings-card-actions">
+            <button type="button" class="order-btn" data-move-up="${c.id}" ${isFirst ? 'disabled' : ''} title="Move Up">↑</button>
+            <button type="button" class="order-btn" data-move-down="${c.id}" ${isLast ? 'disabled' : ''} title="Move Down">↓</button>
+            <button type="button" class="design-edit-btn" data-edit-design="${c.id}">${t('designBtnLabel')}</button>
+            ${state.cards.length > 1
+              ? `<button type="button" class="order-btn" style="width:auto;padding:0 8px;background:var(--danger-bg);color:var(--danger);border-color:transparent;font-size:11px;font-weight:700;" data-del-card="${c.id}">${t('removeBtnLabel')}</button>`
+              : ''}
+          </div>
+        `;
 
-        const infoDiv = document.createElement('div');
-        infoDiv.className = 'settings-card-info';
-        infoDiv.innerHTML = `<div style="font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${c.name} (•••• ${c.digits || '4568'})</div><div style="font-size:11.5px;color:var(--text-secondary)">${c.currency} • ${formatMoney(c.balance, c.currency, true)}</div>`;
+        const upBtn = row.querySelector('[data-move-up]');
+        if (upBtn) upBtn.addEventListener('click', () => moveCardOrder(c.id, -1));
 
-        const actionsDiv = document.createElement('div');
-        actionsDiv.className = 'settings-card-actions';
+        const downBtn = row.querySelector('[data-move-down]');
+        if (downBtn) downBtn.addEventListener('click', () => moveCardOrder(c.id, 1));
 
-        const upBtn = document.createElement('button');
-        upBtn.type = 'button';
-        upBtn.className = 'order-btn';
-        upBtn.textContent = '↑';
-        upBtn.title = 'Move up';
-        upBtn.disabled = idx === 0;
-        upBtn.addEventListener('click', () => moveCardInOrder(idx, -1));
-        actionsDiv.appendChild(upBtn);
+        const editDesignBtn = row.querySelector('[data-edit-design]');
+        if (editDesignBtn) editDesignBtn.addEventListener('click', () => openEditCardDesignModal(c.id));
 
-        const downBtn = document.createElement('button');
-        downBtn.type = 'button';
-        downBtn.className = 'order-btn';
-        downBtn.textContent = '↓';
-        downBtn.title = 'Move down';
-        downBtn.disabled = idx === state.cards.length - 1;
-        downBtn.addEventListener('click', () => moveCardInOrder(idx, 1));
-        actionsDiv.appendChild(downBtn);
-
-        const designBtn = document.createElement('button');
-        designBtn.type = 'button';
-        designBtn.className = 'design-edit-btn';
-        designBtn.textContent = t('designBtnLabel');
-        designBtn.addEventListener('click', () => openEditCardDesignModal(c.id));
-        actionsDiv.appendChild(designBtn);
-
-        if (state.cards.length > 1) {
-          const delBtn = document.createElement('button');
-          delBtn.type = 'button';
-          delBtn.className = 'design-edit-btn';
-          delBtn.style.background = 'var(--danger-bg)';
-          delBtn.style.color = 'var(--danger)';
-          delBtn.textContent = t('removeBtnLabel');
+        const delBtn = row.querySelector('[data-del-card]');
+        if (delBtn) {
           delBtn.addEventListener('click', () => {
             if (!confirm(`Remove ${c.name}?`)) return;
             state.cards = state.cards.filter(item => item.id !== c.id);
@@ -6476,67 +6636,57 @@
             renderSettingsCardsList();
             refreshAll(false);
           });
-          actionsDiv.appendChild(delBtn);
         }
-
-        row.appendChild(infoDiv);
-        row.appendChild(actionsDiv);
         list.appendChild(row);
       });
     }
 
-    function openCustomCatModal() {
-      triggerHaptic();
-      document.getElementById('newCatName').value = '';
-      selectedNewIcon = ICON_LIBRARY[0];
-      const grid = document.getElementById('iconPickerGrid');
-      grid.innerHTML = '';
+    function renderColorSwatches(containerId, currentGrad, onSelect) {
+      const wrap = document.getElementById(containerId);
+      if (!wrap) return;
+      wrap.innerHTML = '';
 
-      ICON_LIBRARY.forEach(ic => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'icon-choice' + (ic === selectedNewIcon ? ' active' : '');
-        btn.textContent = ic;
-        btn.addEventListener('click', () => {
+      CARD_DESIGNS.forEach(d => {
+        const sw = document.createElement('div');
+        sw.className = 'swatch' + (currentGrad === d.grad ? ' active' : '');
+        sw.style.background = d.grad;
+        sw.title = d.name;
+        sw.addEventListener('click', () => {
           triggerHaptic();
-          selectedNewIcon = ic;
-          grid.querySelectorAll('.icon-choice').forEach(b => b.classList.remove('active'));
-          btn.classList.add('active');
+          onSelect(d.grad, d.defaultNetwork);
+          renderColorSwatches(containerId, d.grad, onSelect);
         });
-        grid.appendChild(btn);
+        wrap.appendChild(sw);
       });
-
-      document.getElementById('customCatBackdrop').classList.add('open');
     }
 
     let toastTimer = null;
-    function showToast(msg, isError = false, onUndo = null) {
+    function showToast(msg, isError = false, undoCallback = null) {
       const toast = document.getElementById('toastEl');
       const msgEl = document.getElementById('toastMsg');
       const undoBtn = document.getElementById('toastUndoBtn');
 
       msgEl.textContent = msg;
-      toast.classList.toggle('error', isError);
+      toast.className = 'toast show' + (isError ? ' error' : '');
 
-      if (onUndo) {
+      if (undoCallback) {
         undoBtn.style.display = 'inline-block';
         undoBtn.onclick = () => {
+          undoCallback();
           toast.classList.remove('show');
-          onUndo();
         };
       } else {
         undoBtn.style.display = 'none';
-        undoBtn.onclick = null;
       }
 
-      toast.classList.add('show');
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => {
         toast.classList.remove('show');
-      }, 3200);
+      }, 3600);
     }
 
     function refreshAll(animateTx = false) {
+      reconcileVaultReservesWithCards();
       applyTheme();
       applyTranslations();
       updateEyeButtonsVisual();
@@ -6544,262 +6694,85 @@
       populateHomeCategoryFilter();
       renderCards();
       renderTransactions(animateTx);
+      updateLiveExpenseBudgetBanner();
+      updateSettingsMenuSubtitles();
     }
 
     function setupEventListeners() {
-      document.querySelectorAll('#pinKeypad .pin-key[data-digit]').forEach(btn => {
-        btn.addEventListener('click', () => handlePinDigit(btn.getAttribute('data-digit')));
-      });
-      document.getElementById('pinBackspaceBtn').addEventListener('click', handlePinBackspace);
-
-      document.getElementById('pinCancelSetupBtn').addEventListener('click', () => {
-        triggerHaptic();
-        if (pinFlowMode === 'goal_unlock') {
-          pendingGoalWithdraw = null;
-          hidePinOverlay();
-          showToast('Cancelled — Vault stays locked');
-          return;
-        }
-        hidePinOverlay();
-        renderSecurityTab();
-      });
-
-      document.getElementById('pinUnlockWithRecoveryBtn').addEventListener('click', () => {
-        triggerHaptic();
-        const entered = prompt(t('recoveryPromptMsg'));
-        if (entered === null) return;
-        if (hashSecret(entered.trim()) === state.recoveryHash) {
-          if (pinFlowMode === 'goal_unlock' && pendingGoalWithdraw) {
-            const req = pendingGoalWithdraw;
-            hidePinOverlay();
-            const gObj = (state.goals || []).find(g => g.id === req.goalId);
-            const cObj = (state.cards || []).find(c => c.id === req.cardId);
-            if (gObj && cObj) {
-              finalizeGoalWithdrawal({
-                goal: gObj,
-                card: cObj,
-                amt: req.amt,
-                effectiveRate: req.effectiveRate,
-                reason: req.reason
-              });
-            }
-            return;
-          }
-          state.pinEnabled = false;
-          state.pinHash = '';
-          saveState();
-          renderSecurityTab();
-          updateSettingsMenuSubtitles();
-          hidePinOverlay();
-          showToast(t('pinOffSuccess'));
-        } else {
-          flashPinError(t('recoveryWrongMsg'));
-        }
-      });
-
-      document.getElementById('pinToggleCheckbox').addEventListener('change', (e) => {
-        triggerHaptic();
-        if (e.target.checked) {
-          e.target.checked = false;
-          showPinOverlay('setup_new');
-        } else {
-          const entered = prompt(t('recoveryPromptMsg'));
-          if (entered !== null && hashSecret(entered.trim()) === state.recoveryHash) {
-            state.pinEnabled = false;
-            state.pinHash = '';
-            saveState();
-            renderSecurityTab();
-            updateSettingsMenuSubtitles();
-            showToast(t('pinOffSuccess'));
-          } else {
-            e.target.checked = true;
-            if (entered !== null) showToast(t('recoveryWrongMsg'), true);
+      const carousel = document.getElementById('cardsCarousel');
+      carousel.addEventListener('scroll', () => {
+        const cardWidth = carousel.clientWidth * 0.85 || 320;
+        const idx = Math.round(carousel.scrollLeft / cardWidth);
+        if (idx >= 0 && idx < state.cards.length && idx !== activeCardIndex) {
+          activeCardIndex = idx;
+          syncActiveCardIndicator();
+          renderTransactions(false);
+          updateLiveExpenseBudgetBanner();
+          if (homeActivityFilter === 'selected') {
+            renderTransactions(false);
           }
         }
+      }, { passive: true });
+
+      document.querySelectorAll('.activity-filter-bar .filter-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          triggerHaptic();
+          document.querySelectorAll('.activity-filter-bar .filter-tab').forEach(t => t.classList.remove('active'));
+          tab.classList.add('active');
+          homeActivityFilter = tab.dataset.filter;
+          renderTransactions(true);
+        });
       });
 
-      document.getElementById('saveRecoveryKeyBtn').addEventListener('click', () => {
-        triggerHaptic();
-        const val = document.getElementById('recoveryKeyInput').value.trim();
-        if (!val) {
-          showToast(t('validAmountErr'), true);
-          return;
-        }
-        state.recoveryHash = hashSecret(val);
-        document.getElementById('recoveryKeyInput').value = '';
-        saveState();
-        showToast(t('recoverySavedMsg'));
+      const homeSearchInput = document.getElementById('homeSearchInput');
+      const homeSearchClear = document.getElementById('homeSearchClear');
+      homeSearchInput.addEventListener('input', () => {
+        homeSearchQuery = homeSearchInput.value;
+        homeSearchClear.style.display = homeSearchQuery.trim() ? 'flex' : 'none';
+        renderTransactions(false);
+      });
+      homeSearchClear.addEventListener('click', () => {
+        homeSearchInput.value = '';
+        homeSearchQuery = '';
+        homeSearchClear.style.display = 'none';
+        renderTransactions(false);
       });
 
-      document.getElementById('changePinBtn').addEventListener('click', () => {
-        triggerHaptic();
-        showPinOverlay('setup_new');
-      });
-
-      document.getElementById('lockNowBtn').addEventListener('click', () => {
-        triggerHaptic();
-        document.getElementById('settingsBackdrop').classList.remove('open');
-        if (!state.pinHash) {
-          showPinOverlay('setup_new');
-        } else {
-          state.pinEnabled = true;
-          saveState();
-          showPinOverlay('unlock');
-        }
+      document.getElementById('homeCatFilter').addEventListener('change', (e) => {
+        homeCategoryFilter = e.target.value;
+        renderTransactions(true);
       });
 
       document.getElementById('toggleTotalEyeBtn').addEventListener('click', toggleTotalBalanceEye);
       document.getElementById('toggleActivityEyeBtn').addEventListener('click', toggleActivityBalanceEye);
 
-      document.getElementById('settingsBtn').addEventListener('click', openSettingsModal);
-      document.getElementById('closeSettingsBtn').addEventListener('click', () => {
-        document.getElementById('settingsBackdrop').classList.remove('open');
-      });
-
-      document.querySelectorAll('.settings-menu-card[data-open-panel]').forEach(cardBtn => {
-        cardBtn.addEventListener('click', () => {
-          const panelId = cardBtn.getAttribute('data-open-panel');
-          if (panelId) openSettingsPanel(panelId);
-        });
-      });
-
-      document.getElementById('backToSettingsMenuBtn').addEventListener('click', () => {
-        triggerHaptic();
-        showSettingsMenuHub();
-      });
-
-      document.querySelectorAll('#bgModeSwitch .seg-pill-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          triggerHaptic();
-          activeBgSubTab = btn.dataset.bgmode || 'budgets';
-          initAndRenderBudgetAndGoals();
-        });
-      });
-
-      document.getElementById('budgetCurrencySelect').addEventListener('change', renderBudgetsList);
-      document.getElementById('budgetMonthInput').addEventListener('change', renderBudgetsList);
-
-      document.getElementById('newGoalCustodySelect').addEventListener('change', syncGoalCreateTargetCardOptions);
-      document.getElementById('newGoalCurrencySelect').addEventListener('change', syncGoalCreateTargetCardOptions);
-
-      document.getElementById('saveBudgetLimitBtn').addEventListener('click', () => {
-        triggerHaptic();
-        const curr = document.getElementById('budgetCurrencySelect').value || 'EUR';
-        const month = document.getElementById('budgetMonthInput').value || getLocalYearMonth(new Date());
-        const catId = document.getElementById('budgetCategorySelect').value;
-        const limitVal = parseFloat(document.getElementById('budgetLimitInput').value);
-
-        if (!catId || isNaN(limitVal) || limitVal <= 0) {
-          showToast(t('validAmountErr'), true);
-          return;
-        }
-
-        const existingIdx = (state.budgets || []).findIndex(
-          b => b.categoryId === catId && b.currency === curr && b.month === month
-        );
-        if (existingIdx !== -1) {
-          state.budgets[existingIdx].limit = limitVal;
-        } else {
-          state.budgets.push({
-            id: 'bud_' + Date.now(),
-            categoryId: catId,
-            currency: curr,
-            month: month,
-            limit: limitVal
-          });
-        }
-
-        document.getElementById('budgetLimitInput').value = '';
-        saveState();
-        renderBudgetsList();
-        updateLiveExpenseBudgetBanner();
-        updateSettingsMenuSubtitles();
-        showToast(`${curr} budget saved!`);
-      });
-
-      document.getElementById('createGoalBtn').addEventListener('click', () => {
-        triggerHaptic();
-        const name = document.getElementById('newGoalNameInput').value.trim();
-        const custody = document.getElementById('newGoalCustodySelect').value === 'cash' ? 'cash' : 'vault';
-        const curr = document.getElementById('newGoalCurrencySelect').value || 'EUR';
-        const targetVal = parseFloat(document.getElementById('newGoalTargetInput').value);
-        const pickedTargetCardId = document.getElementById('newGoalTargetCardSelect')?.value || '';
-        const defaultCardForCurr = (state.cards || []).find(c => c.currency === curr) || (state.cards && state.cards[0]);
-        const targetCardId = pickedTargetCardId || (defaultCardForCurr ? defaultCardForCurr.id : '');
-
-        if (!name || isNaN(targetVal) || targetVal <= 0) {
-          showToast(t('validAmountErr'), true);
-          return;
-        }
-
-        state.goals.push({
-          id: 'goal_' + Date.now(),
-          name,
-          custody,
-          currency: curr,
-          target: targetVal,
-          saved: 0,
-          targetCardId,
-          cardReserves: {}
-        });
-
-        document.getElementById('newGoalNameInput').value = '';
-        document.getElementById('newGoalTargetInput').value = '';
-        saveState();
-        renderGoalsList();
-        updateSettingsMenuSubtitles();
-        showToast('Savings goal created!');
-      });
-
-      document.getElementById('analyticsCardSelect').addEventListener('change', (e) => {
-        analyticsCardScope = e.target.value;
-        initAndRenderAnalytics();
-      });
-      document.getElementById('analyticsCurrencySelect').addEventListener('change', (e) => {
-        analyticsCurrencyScope = e.target.value;
-        renderAnalyticsChartsAndComparison();
-      });
-      document.querySelectorAll('#analyticsPeriodGroup .seg-pill-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          triggerHaptic();
-          analyticsPeriod = btn.dataset.period || 'monthly';
-          initAndRenderAnalytics();
-        });
-      });
-      document.querySelectorAll('#analyticsFlowGroup .seg-pill-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          triggerHaptic();
-          analyticsFlow = btn.dataset.flow || 'expense';
-          initAndRenderAnalytics();
-        });
-      });
-      document.getElementById('analyticsMonthInput').addEventListener('change', renderAnalyticsChartsAndComparison);
-      document.getElementById('analyticsDateInput').addEventListener('change', renderAnalyticsChartsAndComparison);
-
       document.getElementById('openAddBtn').addEventListener('click', () => openEntryOverlay('add'));
       document.getElementById('openExpenseBtn').addEventListener('click', () => openEntryOverlay('expense'));
       document.getElementById('openTransferBtn').addEventListener('click', () => {
         if (state.cards.length < 2) {
-          showToast('Add a second card in Settings first!', true);
+          showToast('Add at least 2 cards to transfer!', true);
           return;
         }
         openEntryOverlay('transfer');
       });
 
       document.getElementById('closeEntryBtn').addEventListener('click', closeEntryOverlay);
-      document.getElementById('submitTxBtn').addEventListener('click', handleSubmitTransaction);
+      document.getElementById('submitTxBtn').addEventListener('click', handleTransactionSubmit);
 
       document.getElementById('nativeAmountInput').addEventListener('input', () => {
-        updateTransferLiveCalculation();
+        if (entryMode === 'transfer') updateTransferLiveCalculation();
         updateLiveExpenseBudgetBanner();
       });
       document.getElementById('transferToSelect').addEventListener('change', updateTransferLiveCalculation);
+      document.getElementById('chargeModeSelect').addEventListener('change', updateTransferLiveCalculation);
       document.getElementById('manualRateInput').addEventListener('input', updateTransferLiveCalculation);
       document.getElementById('manualFeeInput').addEventListener('input', updateTransferLiveCalculation);
-      document.getElementById('chargeModeSelect').addEventListener('change', updateTransferLiveCalculation);
 
       document.getElementById('closeTxActionBtn').addEventListener('click', () => {
         document.getElementById('txActionBackdrop').classList.remove('open');
+      });
+      document.getElementById('txActionBackdrop').addEventListener('click', (e) => {
+        if (e.target.id === 'txActionBackdrop') e.target.classList.remove('open');
       });
       document.getElementById('txActionEditBtn').addEventListener('click', () => {
         const id = selectedActionTxId;
@@ -6812,60 +6785,179 @@
         if (id) deleteTransactionById(id);
       });
 
-      const carousel = document.getElementById('cardsCarousel');
-      carousel.addEventListener('scroll', () => {
-        const cardWidth = carousel.clientWidth * 0.85;
-        if (cardWidth <= 0) return;
-        const idx = Math.round(carousel.scrollLeft / cardWidth);
-        if (idx !== activeCardIndex && idx >= 0 && idx < state.cards.length) {
-          activeCardIndex = idx;
-          syncActiveCardIndicator();
-          renderTransactions(false);
-        }
-      }, { passive: true });
-
-      document.querySelectorAll('.filter-tab').forEach(tab => {
-        tab.addEventListener('click', () => {
-          triggerHaptic();
-          document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
-          tab.classList.add('active');
-          homeActivityFilter = tab.dataset.filter;
-          renderTransactions(true);
-        });
+      document.getElementById('closeCustomCatBtn').addEventListener('click', () => {
+        document.getElementById('customCatBackdrop').classList.remove('open');
       });
-
-      const homeSearchInput = document.getElementById('homeSearchInput');
-      const homeSearchClear = document.getElementById('homeSearchClear');
-      homeSearchInput.addEventListener('input', (e) => {
-        homeSearchQuery = e.target.value;
-        homeSearchClear.style.display = homeSearchQuery.trim() ? 'flex' : 'none';
-        renderTransactions(false);
-      });
-      homeSearchClear.addEventListener('click', () => {
-        homeSearchInput.value = '';
-        homeSearchQuery = '';
-        homeSearchClear.style.display = 'none';
-        renderTransactions(false);
-      });
-      document.getElementById('homeCatFilter').addEventListener('change', (e) => {
-        homeCategoryFilter = e.target.value;
-        renderTransactions(false);
+      document.getElementById('saveCustomCatBtn').addEventListener('click', () => {
+        const name = document.getElementById('newCatName').value.trim();
+        if (!name) return;
+        const newCat = { id: 'cat_' + Date.now(), name, icon: selectedNewIcon };
+        state.categories.push(newCat);
+        selectedCatId = newCat.id;
+        saveState();
+        document.getElementById('newCatName').value = '';
+        document.getElementById('customCatBackdrop').classList.remove('open');
+        renderCategoryStrip();
+        populateHomeCategoryFilter();
+        updateLiveExpenseBudgetBanner();
       });
 
       document.getElementById('closeStmtBtn').addEventListener('click', () => {
         document.getElementById('statementBackdrop').classList.remove('open');
       });
       ['stmtFromDate', 'stmtToDate', 'stmtSearchInput', 'stmtTypeFilter'].forEach(id => {
-        document.getElementById(id).addEventListener('input', renderStatementList);
-        document.getElementById(id).addEventListener('change', renderStatementList);
+        document.getElementById(id).addEventListener('input', renderStatementTransactions);
+        document.getElementById(id).addEventListener('change', renderStatementTransactions);
       });
-      document.getElementById('downloadPdfBtn').addEventListener('click', downloadStatementPdf);
-      document.getElementById('allSummaryPdfBtn').addEventListener('click', downloadAllCardsSummaryPdf);
+      document.getElementById('downloadPdfBtn').addEventListener('click', generateStatementPdf);
+
+      document.getElementById('settingsBtn').addEventListener('click', openSettingsModal);
+      document.getElementById('closeSettingsBtn').addEventListener('click', () => {
+        document.getElementById('settingsBackdrop').classList.remove('open');
+      });
+
+      document.querySelectorAll('.settings-menu-card[data-open-panel]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const panelId = btn.getAttribute('data-open-panel');
+          if (panelId) openSettingsPanel(panelId);
+        });
+      });
+
+      document.getElementById('backToSettingsMenuBtn').addEventListener('click', () => {
+        triggerHaptic();
+        showSettingsMenuHub();
+      });
+
+      document.querySelectorAll('#bgModeSwitch .seg-pill-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          triggerHaptic();
+          activeBgSubTab = btn.dataset.bgmode;
+          initAndRenderBudgetAndGoals();
+        });
+      });
+
+      document.getElementById('budgetCurrencySelect').addEventListener('change', renderBudgetsList);
+      document.getElementById('budgetMonthInput').addEventListener('change', renderBudgetsList);
+
+      document.getElementById('saveBudgetLimitBtn').addEventListener('click', () => {
+        const currency = document.getElementById('budgetCurrencySelect').value || 'EUR';
+        const month = document.getElementById('budgetMonthInput').value || getLocalYearMonth(new Date());
+        const categoryId = document.getElementById('budgetCategorySelect').value;
+        const limit = parseFloat(document.getElementById('budgetLimitInput').value);
+
+        if (!categoryId) {
+          showToast(t('selectCatFirst'), true);
+          return;
+        }
+        if (isNaN(limit) || limit <= 0) {
+          showToast(t('validAmountErr'), true);
+          return;
+        }
+
+        if (!Array.isArray(state.budgets)) state.budgets = [];
+        const existingIdx = state.budgets.findIndex(
+          b => b.categoryId === categoryId && b.currency === currency && b.month === month
+        );
+
+        const budgetEntry = {
+          id: existingIdx !== -1 ? state.budgets[existingIdx].id : ('bgt_' + Date.now()),
+          categoryId,
+          currency,
+          month,
+          limit
+        };
+
+        if (existingIdx !== -1) {
+          state.budgets[existingIdx] = budgetEntry;
+        } else {
+          state.budgets.unshift(budgetEntry);
+        }
+
+        saveState();
+        document.getElementById('budgetLimitInput').value = '';
+        renderBudgetsList();
+        updateLiveExpenseBudgetBanner();
+        updateSettingsMenuSubtitles();
+        showToast('Category budget saved!');
+      });
+
+      document.getElementById('newGoalCustodySelect').addEventListener('change', syncGoalCreateTargetCardOptions);
+      document.getElementById('newGoalCurrencySelect').addEventListener('change', syncGoalCreateTargetCardOptions);
+
+      document.getElementById('createGoalBtn').addEventListener('click', () => {
+        const name = document.getElementById('newGoalNameInput').value.trim();
+        const custody = document.getElementById('newGoalCustodySelect').value === 'cash' ? 'cash' : 'vault';
+        const currency = document.getElementById('newGoalCurrencySelect').value || 'EUR';
+        const target = parseFloat(document.getElementById('newGoalTargetInput').value);
+        const pickedTargetCardId = document.getElementById('newGoalTargetCardSelect')?.value || '';
+
+        if (!name) {
+          showToast('Please enter a goal name', true);
+          return;
+        }
+        if (isNaN(target) || target <= 0) {
+          showToast(t('validAmountErr'), true);
+          return;
+        }
+
+        const fallbackCard = (state.cards || []).find(c => c.currency === currency) || (state.cards && state.cards[0]);
+        const targetCardId = custody === 'vault' ? (pickedTargetCardId || (fallbackCard ? fallbackCard.id : '')) : '';
+
+        if (!Array.isArray(state.goals)) state.goals = [];
+        state.goals.unshift({
+          id: 'goal_' + Date.now(),
+          name,
+          custody,
+          currency,
+          target,
+          saved: 0,
+          targetCardId,
+          cardReserves: {}
+        });
+
+        saveState();
+        document.getElementById('newGoalNameInput').value = '';
+        document.getElementById('newGoalTargetInput').value = '';
+        renderGoalsList();
+        updateSettingsMenuSubtitles();
+        showToast('Savings goal created!');
+      });
+
+      document.getElementById('analyticsCardSelect').addEventListener('change', (e) => {
+        analyticsCardScope = e.target.value;
+        initAndRenderAnalytics();
+      });
+
+      document.getElementById('analyticsCurrencySelect').addEventListener('change', (e) => {
+        analyticsCurrencyScope = e.target.value;
+        renderAnalyticsChartsAndComparison();
+      });
+
+      document.querySelectorAll('#analyticsPeriodGroup .seg-pill-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          triggerHaptic();
+          analyticsPeriod = btn.dataset.period;
+          initAndRenderAnalytics();
+        });
+      });
+
+      document.querySelectorAll('#analyticsFlowGroup .seg-pill-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          triggerHaptic();
+          analyticsFlow = btn.dataset.flow;
+          initAndRenderAnalytics();
+        });
+      });
+
+      document.getElementById('analyticsMonthInput').addEventListener('change', renderAnalyticsChartsAndComparison);
+      document.getElementById('analyticsDateInput').addEventListener('change', renderAnalyticsChartsAndComparison);
 
       document.getElementById('closeEditDesignBtn').addEventListener('click', () => {
         document.getElementById('editCardDesignBackdrop').classList.remove('open');
+        editingDesignCardId = null;
       });
       document.getElementById('applyCardDesignBtn').addEventListener('click', () => {
+        if (!editingDesignCardId) return;
         const card = state.cards.find(c => c.id === editingDesignCardId);
         if (card) {
           card.gradient = tempDesignGrad;
@@ -6873,19 +6965,20 @@
           saveState();
           renderCards();
           renderSettingsCardsList();
+          showToast(t('updateDesignBtn'));
         }
         document.getElementById('editCardDesignBackdrop').classList.remove('open');
-        showToast('Card design updated!');
+        editingDesignCardId = null;
       });
 
       document.getElementById('saveNewCardBtn').addEventListener('click', () => {
         const name = document.getElementById('newCardName').value.trim();
-        const digits = document.getElementById('newCardDigits').value.trim().slice(0, 4) || '0000';
+        const digits = document.getElementById('newCardDigits').value.trim().slice(-4) || '0000';
         const currency = document.getElementById('newCardCurrency').value;
         const bal = parseFloat(document.getElementById('newCardBalance').value) || 0;
 
         if (!name) {
-          showToast('Please enter a card name', true);
+          showToast('Please enter card name', true);
           return;
         }
 
@@ -6905,47 +6998,111 @@
         document.getElementById('newCardBalance').value = '';
         renderSettingsCardsList();
         refreshAll(false);
-        showToast(`${name} card added!`);
+        showToast(`${name} added!`);
       });
 
-      document.getElementById('closeCustomCatBtn').addEventListener('click', () => {
-        document.getElementById('customCatBackdrop').classList.remove('open');
+      document.getElementById('pinToggleCheckbox').addEventListener('change', (e) => {
+        const wantEnable = e.target.checked;
+        if (wantEnable) {
+          e.target.checked = false;
+          showPinOverlay('setup_new');
+        } else {
+          if (!state.pinHash) {
+            state.pinEnabled = false;
+            saveState();
+            renderSecurityTab();
+            showToast(t('pinOffSuccess'));
+            return;
+          }
+          e.target.checked = true;
+          const enteredKey = prompt(t('recoveryPromptMsg'));
+          if (enteredKey === null) return;
+          if (hashSecret(enteredKey.trim()) === state.recoveryHash) {
+            state.pinEnabled = false;
+            state.pinHash = '';
+            saveState();
+            renderSecurityTab();
+            updateSettingsMenuSubtitles();
+            showToast(t('pinOffSuccess'));
+          } else {
+            showToast(t('recoveryWrongMsg'), true);
+          }
+        }
       });
-      document.getElementById('saveCustomCatBtn').addEventListener('click', () => {
-        const cname = document.getElementById('newCatName').value.trim();
-        if (!cname) {
-          showToast('Enter category name', true);
+
+      document.getElementById('saveRecoveryKeyBtn').addEventListener('click', () => {
+        const keyInput = document.getElementById('recoveryKeyInput');
+        const val = keyInput.value.trim();
+        if (!val || val.length < 4) {
+          showToast('Enter at least 4 characters for recovery code', true);
           return;
         }
-        const newCat = { id: 'cat_' + Date.now(), name: cname, icon: selectedNewIcon };
-        state.categories.push(newCat);
-        selectedCatId = newCat.id;
+        state.recoveryHash = hashSecret(val);
         saveState();
-        document.getElementById('customCatBackdrop').classList.remove('open');
-        renderCategoryStrip();
-        populateHomeCategoryFilter();
-        updateLiveExpenseBudgetBanner();
-        showToast(`Category "${cname}" created!`);
+        keyInput.value = '';
+        showToast(t('recoverySavedMsg'));
       });
 
-      document.getElementById('copyBackupBtn').addEventListener('click', () => {
-        const plainJson = JSON.stringify(state);
-        const encryptedStr = encryptBackupPayload(plainJson);
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(encryptedStr).then(() => {
-            showToast('Encrypted backup copied!');
-          }).catch(() => {
-            prompt('Copy this encrypted backup:', encryptedStr);
-          });
-        } else {
-          prompt('Copy this encrypted backup:', encryptedStr);
+      document.getElementById('changePinBtn').addEventListener('click', () => {
+        showPinOverlay('setup_new');
+      });
+
+      document.getElementById('lockNowBtn').addEventListener('click', () => {
+        if (!state.pinHash) {
+          showPinOverlay('setup_new');
+          return;
         }
+        state.pinEnabled = true;
+        saveState();
+        document.getElementById('settingsBackdrop').classList.remove('open');
+        showPinOverlay('unlock');
+      });
+
+      document.querySelectorAll('#pinKeypad .pin-key[data-digit]').forEach(btn => {
+        btn.addEventListener('click', () => handlePinDigit(btn.getAttribute('data-digit')));
+      });
+      document.getElementById('pinBackspaceBtn').addEventListener('click', handlePinBackspace);
+      document.getElementById('pinCancelSetupBtn').addEventListener('click', () => {
+        pendingGoalWithdraw = null;
+        hidePinOverlay();
+        renderSecurityTab();
+      });
+      document.getElementById('pinUnlockWithRecoveryBtn').addEventListener('click', () => {
+        const enteredKey = prompt(t('recoveryPromptMsg'));
+        if (enteredKey === null) return;
+        if (hashSecret(enteredKey.trim()) === state.recoveryHash) {
+          state.pinEnabled = false;
+          state.pinHash = '';
+          pendingGoalWithdraw = null;
+          saveState();
+          renderSecurityTab();
+          updateSettingsMenuSubtitles();
+          hidePinOverlay();
+          showToast(t('pinOffSuccess'));
+        } else {
+          flashPinError(t('recoveryWrongMsg'));
+        }
+      });
+
+      document.getElementById('allSummaryPdfBtn').addEventListener('click', generateAllCardsSummaryPdf);
+
+      document.getElementById('copyBackupBtn').addEventListener('click', () => {
+        const rawJson = JSON.stringify(state, null, 2);
+        const encryptedStr = encryptBackupPayload(rawJson);
+
+        const smallInput = document.getElementById('backupSmallInput');
+        if (smallInput) smallInput.value = encryptedStr;
+        setDecryptedJsonState(state);
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(encryptedStr).catch(() => {});
+        }
+        showToast('Encrypted backup copied!');
       });
 
       const backupSmallInput = document.getElementById('backupSmallInput');
       const pasteEncryptedBtn = document.getElementById('pasteEncryptedBtn');
       const decryptedJsonBtn = document.getElementById('decryptedJsonBtn');
-      const decryptedPreviewBox = document.getElementById('decryptedPreviewBox');
 
       backupSmallInput.addEventListener('input', () => {
         const val = backupSmallInput.value.trim();
@@ -6961,97 +7118,112 @@
       });
 
       pasteEncryptedBtn.addEventListener('click', async () => {
-        triggerHaptic();
         try {
+          let pasted = '';
           if (navigator.clipboard && navigator.clipboard.readText) {
-            const clipText = (await navigator.clipboard.readText() || '').trim();
-            if (clipText) {
-              backupSmallInput.value = clipText;
-              try {
-                decryptFromEncryptedInput(clipText);
-                showToast('Pasted & decrypted!');
-              } catch (decErr) {
-                clearDecryptedJsonState();
-                showToast('Pasted! Click Backup Restore to verify', false);
-              }
-              return;
-            }
+            pasted = await navigator.clipboard.readText();
           }
-        } catch (e) {}
+          if (!pasted) {
+            pasted = prompt('Paste your encrypted backup text here:') || '';
+          }
+          if (!pasted.trim()) return;
 
-        backupSmallInput.focus();
-        showToast('Long-press input & tap Paste', false);
+          backupSmallInput.value = pasted.trim();
+          decryptFromEncryptedInput(pasted.trim());
+          showToast('Encrypted text decrypted!');
+        } catch (err) {
+          clearDecryptedJsonState();
+          showToast('Invalid encrypted backup text!', true);
+        }
       });
 
       decryptedJsonBtn.addEventListener('click', () => {
-        triggerHaptic();
+        const previewBox = document.getElementById('decryptedPreviewBox');
+        const jsonArea = document.getElementById('decryptedJsonArea');
         if (!currentDecryptedJsonString) return;
-        const isOpen = decryptedPreviewBox.style.display === 'block';
-        decryptedPreviewBox.style.display = isOpen ? 'none' : 'block';
+
+        if (jsonArea) jsonArea.value = currentDecryptedJsonString;
+        if (previewBox) {
+          previewBox.style.display = previewBox.style.display === 'none' ? 'block' : 'block';
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(currentDecryptedJsonString).catch(() => {});
+        }
+        showToast('Decrypted JSON shown & copied!');
       });
 
       document.getElementById('restoreBackupBtn').addEventListener('click', () => {
-        const raw = backupSmallInput.value.trim();
-        if (!raw) {
-          showToast('Paste encrypted backup first', true);
-          return;
-        }
         try {
-          const parsed = currentParsedBackupData || decryptFromEncryptedInput(raw);
-          if (parsed && Array.isArray(parsed.cards) && parsed.cards.length > 0) {
-            if (!parsed.theme) parsed.theme = parsed.darkMode ? 'dark' : 'light';
-            if (!parsed.lang) parsed.lang = 'en';
-            const legacyHide = Boolean(parsed.hideBalances);
-            parsed.hideTotalBalance = parsed.hideTotalBalance !== undefined ? Boolean(parsed.hideTotalBalance) : legacyHide;
-            parsed.hideActivityBalances = parsed.hideActivityBalances !== undefined ? Boolean(parsed.hideActivityBalances) : legacyHide;
-            parsed.pinEnabled = Boolean(parsed.pinEnabled && parsed.pinHash);
-            parsed.recoveryHash = parsed.recoveryHash || hashSecret('0000');
-            parsed.budgets = Array.isArray(parsed.budgets) ? parsed.budgets : [];
-            const fallbackCard = parsed.cards[0];
-            parsed.goals = Array.isArray(parsed.goals)
-              ? parsed.goals.map(g => ({
-                  ...g,
-                  custody: g.custody === 'cash' ? 'cash' : 'vault',
-                  targetCardId: g.targetCardId || (parsed.cards.find(c => c.currency === g.currency) || fallbackCard).id,
-                  cardReserves: g.cardReserves && typeof g.cardReserves === 'object' ? { ...g.cardReserves } : {}
-                }))
-              : [];
-            state = parsed;
-            activeCardIndex = 0;
-            saveState();
-            refreshAll(true);
-            renderSettingsCardsList();
-            renderThemeAndLangGrids();
-            renderSecurityTab();
-            updateSettingsMenuSubtitles();
-            backupSmallInput.value = '';
-            clearDecryptedJsonState();
-            document.getElementById('settingsBackdrop').classList.remove('open');
-            showToast('Backup restored!');
-          } else {
-            showToast('Invalid backup format', true);
+          let parsed = currentParsedBackupData;
+          if (!parsed) {
+            const raw = backupSmallInput.value.trim();
+            parsed = decryptFromEncryptedInput(raw);
           }
+
+          if (!parsed || !Array.isArray(parsed.cards) || parsed.cards.length === 0) {
+            throw new Error('Invalid backup data');
+          }
+
+          const prevSnapshot = JSON.parse(JSON.stringify(state));
+          state = {
+            ...getDefaultState(),
+            ...parsed,
+            theme: parsed.theme || (parsed.darkMode ? 'dark' : 'light'),
+            lang: parsed.lang || 'en',
+            hideTotalBalance: parsed.hideTotalBalance !== undefined ? Boolean(parsed.hideTotalBalance) : Boolean(parsed.hideBalances),
+            hideActivityBalances: parsed.hideActivityBalances !== undefined ? Boolean(parsed.hideActivityBalances) : Boolean(parsed.hideBalances),
+            pinEnabled: Boolean(parsed.pinEnabled && parsed.pinHash),
+            pinHash: parsed.pinHash || '',
+            recoveryHash: parsed.recoveryHash || state.recoveryHash || hashSecret('0000'),
+            budgets: Array.isArray(parsed.budgets) ? parsed.budgets : [],
+            goals: Array.isArray(parsed.goals) ? parsed.goals : []
+          };
+          saveState();
+          activeCardIndex = 0;
+          backupSmallInput.value = '';
+          clearDecryptedJsonState();
+          refreshAll(true);
+          renderSettingsCardsList();
+          renderThemeAndLangGrids();
+          document.getElementById('settingsBackdrop').classList.remove('open');
+          showToast('Backup restored!', false, () => {
+            state = prevSnapshot;
+            saveState();
+            refreshAll(false);
+          });
         } catch (err) {
-          showToast('Could not decrypt backup!', true);
+          showToast('Invalid encrypted backup data!', true);
         }
       });
 
       document.getElementById('resetWalletBtn').addEventListener('click', () => {
-        if (!confirm('Reset ALL card balances to 0 and clear all transactions?')) return;
+        if (!confirm('Reset all card balances to 0 and clear all transactions?')) return;
+        const prevSnapshot = JSON.parse(JSON.stringify(state));
         state = getZeroedWalletState();
-        activeCardIndex = 0;
         saveState();
-        refreshAll(true);
+        activeCardIndex = 0;
+        refreshAll(false);
         renderSettingsCardsList();
-        updateSettingsMenuSubtitles();
         document.getElementById('settingsBackdrop').classList.remove('open');
-        showToast('All balances reset to 0!');
+        showToast('All balances reset to 0', false, () => {
+          state = prevSnapshot;
+          saveState();
+          refreshAll(false);
+        });
+      });
+
+      ['txActionBackdrop', 'customCatBackdrop', 'statementBackdrop', 'settingsBackdrop', 'editCardDesignBackdrop'].forEach(id => {
+        document.getElementById(id).addEventListener('click', (e) => {
+          if (e.target.id === id) {
+            e.target.classList.remove('open');
+            if (id === 'editCardDesignBackdrop') editingDesignCardId = null;
+          }
+        });
       });
     }
 
     setupEventListeners();
     refreshAll(false);
-
     if (state.pinEnabled && state.pinHash) {
       showPinOverlay('unlock');
     }
